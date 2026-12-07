@@ -193,7 +193,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(62,230,255,.06)}
 .ghud b{font-variant-numeric:tabular-nums}
 .gq{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--tc,#3ee6ff);border-radius:12px;padding:10px 14px;min-height:64px;display:grid;gap:6px;align-content:center}
 .gq p{margin:0;font-weight:700;font-size:clamp(15px,2vw,19px);line-height:1.3}
-.lvl{display:inline-block;font:700 12px Inter,sans-serif;border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px;color:#0b0d1c}.lvl.l1{background:#3ee6ff}.lvl.l2{background:#ffb84a}.lvl.l3{background:#ff4fa3}
+.lvl{display:inline-block;font:700 12px Inter,sans-serif;border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px;color:#0b0d1c}.lvl.l1{background:#3ee6ff}.lvl.l2{background:#ffb84a}.lvl.l3{background:#ff4fa3}.lvl.l4{background:#c6ff4a}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opts span{background:#0a0d1d;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px}
 .opts span b{margin-right:6px}
@@ -589,6 +589,98 @@ lang:[
 };
 TOPICS.forEach(t=>{(HARD[t.id]||[]).forEach(q=>t.qs.push(q))});
 
+/* ---------- more hand-written questions (levels 1–3) ---------- */
+const MORE={
+arch:[
+['Which holds a single value temporarily inside the CPU?','Register',['Bus','ROM','Hard disk'],'Registers are tiny, very fast storage locations inside the CPU.',1],
+['The CPU cycle stages, in order','Fetch, decode, execute',['Decode, fetch, execute','Execute, fetch, decode','Fetch, execute, store'],'Fetch the instruction, decode it, then execute it.',1],
+['1 billion cycles per second is…','1 GHz',['1 MHz','1 GB','1 Mbps'],'Giga = billion. Clock speed is measured in hertz.',1],
+['Which does NOT affect CPU performance?','Monitor size',['Clock speed','Number of cores','Cache size'],'Clock speed, cores and cache are the three factors in J277.',1],
+['Which of these is a CPU register?','Accumulator',['ALU','Control Unit','Hard disk'],'MAR, MDR, PC and the accumulator are registers.',1],
+['What is a core?','An independent processor',['A type of RAM','A cooling fan','A storage drive'],'Each core can fetch, decode and execute instructions on its own.',1],
+['In the fetch stage, which register is incremented?','Program Counter',['MAR','MDR','Accumulator'],'The PC then points to the next instruction.',2],
+['Decoding an instruction is the job of the…','Control Unit',['ALU','MAR','Cache'],'The CU works out what the instruction means.',2],
+['The result of an ALU addition is stored in the…','Accumulator',['MAR','PC','ROM'],'The accumulator holds intermediate results.',2],
+['Why do many embedded systems use low-power CPUs?','Small batteries, little heat',['To run faster','To store more','To use the internet'],'They often run on batteries with no fan.',2],
+['Fastest to access','Registers',['Cache','RAM','SSD'],'Registers are inside the CPU itself.',2],
+['Cache is checked before RAM because…','It is faster',['It is bigger','It is non-volatile','It is cheaper'],'If the data is in cache, the slower RAM is not needed.',2],
+['Why can a cache miss slow the CPU?','Must fetch from slower RAM',['Cache is deleted','The clock stops','Cores switch off'],'If data is not in cache, the CPU must wait for RAM.',3],
+['Raising clock speed too far can make the CPU…','Overheat',['Lose data','Use less power','Lose cores'],'Higher clock speeds generate more heat.',3],
+['Which stage uses the ALU?','Execute',['Fetch','Decode','Store'],'Calculations happen when the instruction is executed.',3],
+['Order of registers used to fetch an instruction','PC → MAR → MDR',['MDR → MAR → PC','MAR → PC → MDR','ACC → PC → MAR'],'The address goes from PC to MAR; the instruction arrives in the MDR.',3],
+['Why does a washing machine use an embedded system, not a PC?','Cheaper, smaller, dedicated',['Faster gaming','Bigger storage','Runs Windows'],'Embedded systems are cheap, low power and do one job well.',3],
+['More cores help most when software is…','Multi-threaded',['Single-threaded','Compiled once','Stored in ROM'],'Tasks must be split into threads to run in parallel.',3],
+['Cache holds a copy of data. Where is the original?','RAM',['ROM','The ALU','The PC'],'Cache keeps copies of frequently used data from RAM.',3],
+['A 4-core CPU runs one task 4× faster than 1 core. True?','Rarely: not all splits',['Always true','Never faster','Only if overclocked'],'Some parts of a task cannot run in parallel, and cores must coordinate.',3]],
+net:[
+['All devices are equal and share files directly','Peer-to-peer',['Client-server','Star','WAN'],'No central server; each peer manages its own files.',1],
+['A central computer provides services to others','Client-server',['Peer-to-peer','Mesh','Bus'],'Clients request; the server responds.',1],
+['Bandwidth is measured in…','Bits per second',['Hertz','Bytes stored','Pixels'],'For example, 100 Mbps.',1],
+['Device that lets wireless devices join a wired network','Wireless access point',['Firewall','DNS server','Hard drive'],'A WAP connects Wi-Fi devices to the LAN.',1],
+['Client-server: where are files usually stored?','On the server',['On every client','In the switch','In the router'],'Central storage makes backups and security easier.',2],
+['Disadvantage of peer-to-peer','No central backup',['Expensive server needed','Needs a network manager','Server is single point of failure'],'Each peer must back up its own files.',2],
+['Protocol for web pages that are not encrypted','HTTP',['HTTPS','FTP','IMAP'],'HTTPS is the secure version.',2],
+['Why are files split into packets?','Can take different routes',['To encrypt them','To compress them','To stop viruses'],'Packets travel independently and are reassembled at the end.',2],
+['Why is a server a single point of failure?','All clients rely on it',['It has no RAM','It uses Wi-Fi','It stores no data'],'If the server fails, clients lose access to services.',3],
+['A packet is corrupted on the way. Which protocol notices?','TCP',['IP','HTTP','DNS'],'TCP checks packets and asks for resends.',3],
+['A school wants central backups and security. Best model?','Client-server',['Peer-to-peer','Ad hoc','Bluetooth'],'Central control suits schools and businesses.',3],
+['More users on a busy LAN mostly reduces…','Bandwidth per user',['Clock speed','Storage','Screen size'],'Users share the available bandwidth.',3]],
+sec:[
+['Software that displays unwanted adverts','Adware',['Spyware','Firewall','Driver'],'Adware is usually annoying rather than destructive.',1],
+['Watching someone type their PIN','Shouldering',['Phishing','Brute force','DoS'],'Also called shoulder surfing.',1],
+['Which is the strongest password?','Tr7!kQ#9zL',['password','123456','qwerty'],'Long, random and mixed characters.',1],
+['Making up a story to get information is called…','Blagging',['Phishing','Spamming','Hashing'],'Also called pretexting: a form of social engineering.',2],
+['Malware that needs a host file to spread','Virus',['Worm','Trojan','Spyware'],'Viruses attach to files; worms spread on their own.',2],
+['Which attack exploits poor input validation?','SQL injection',['Shouldering','DoS','Adware'],'Unvalidated input lets attackers run database commands.',2],
+['A pen test finds staff use "password1". Best fix?','Enforce password policy',['Buy a bigger server','Defragment drives','Turn off Wi-Fi'],'Rules for length and complexity, plus regular changes.',3],
+['Why install software updates promptly?','Patches fix weaknesses',['Smaller files','More RAM','Stops all phishing'],'Updates close known vulnerabilities.',3],
+['A firewall can NOT stop…','A user opening phishing',['Blocked ports','Unauthorised traffic','Port scanning'],'Users can still be tricked by messages that get through.',3]],
+sys:[
+['Software that maintains the computer, e.g. backup','Utility software',['Application','Game','Compiler'],'Utilities keep the system running well.',1],
+['Which is a utility?','Defragmenter',['Web browser','Game','Word processor'],'Defragmenters, compression and encryption tools are utilities.',1],
+['OS function letting several people use one PC securely','User management',['File management','Compression','Paging'],'Each user has their own account and permissions.',1],
+['Two pupils can\'t see each other\'s files. Which OS function?','User management',['File management','Memory management','Peripheral management'],'Access rights are set per user.',2],
+['Lossless compression is needed for…','Program files',['Photos for the web','Music streams','Video calls'],'A single changed bit could break a program.',2],
+['A backup stored off-site protects against…','Fire or theft',['Typing errors','Slow Wi-Fi','Small RAM'],'A copy in another place survives a disaster.',3],
+['Why does the OS use time slicing?','Share the CPU fairly',['Save disk space','Encrypt files','Compress data'],'Each program gets short turns on the CPU.',3]],
+eth:[
+['Licence where you cannot see or change the code','Proprietary',['Open source','Public domain','Freeware only'],'Proprietary code is kept secret by its owner.',1],
+['Old phones dumped in landfill create…','E-waste',['Phishing','Cookies','Malware'],'E-waste can leak toxic materials.',1],
+['UK body that enforces the Data Protection Act','The ICO',['OCR','Ofsted','The BBC'],'The Information Commissioner\'s Office.',2],
+['Websites ask before storing cookies because of…','Privacy laws',['Copyright law','Computer Misuse Act','No law'],'Data protection rules require consent.',2],
+['Using a photo from the web in an advert without permission','Breaks copyright',['Breaks the DPA','Breaks the CMA','Is always legal'],'The photographer owns the copyright.',2],
+['Data centres harm the environment mainly by…','Using lots of energy',['Making noise','Using paper','Making e-waste only'],'Servers and cooling need huge amounts of electricity.',3],
+['An algorithm rejects job applicants unfairly. This is…','An ethical issue: bias',['A copyright issue','An environmental issue','Only a technical bug'],'Biased training data can lead to unfair decisions.',3],
+['Benefit of proprietary software for a business','Support and updates',['Free to modify','Free of charge','Code is visible'],'The company behind it provides support.',3]],
+lang:[
+['Example of a high-level language','Python',['Machine code','Assembly','Binary'],'Python, Java and C# are high-level.',1],
+['IDE stands for…','Integrated Dev Environment',['Internet Data Exchange','Input Device Editor','Internal Drive Engine'],'Integrated Development Environment.',1],
+['A compiler reports errors…','After translating it all',['Line by line as it runs','Never','Only to the user'],'It translates the whole program, then lists every error.',2],
+['Assembly language uses…','Mnemonics like ADD',['English sentences','Only 0s and 1s','HTML tags'],'Short codes such as ADD, SUB and LDA.',2],
+['A program is changed often during development. Translator?','Interpreter',['Compiler','Assembler','Linker'],'No need to recompile after every change.',3],
+['Why is machine code hard for humans to read?','It is all binary',['Too many colours','It uses English','It is very slow'],'It is just 0s and 1s.',3]],
+alg:[
+['Computational thinking: spotting what problems share','Pattern recognition',['Abstraction','Decomposition','Iteration'],'Similar problems can reuse similar solutions.',1],
+['Which search works on an unsorted list?','Linear search',['Binary search','Merge search','Bubble search'],'Binary search needs sorted data.',1],
+['Bubble sort is finished when…','A pass makes no swaps',['The first item is smallest','It has done 2 passes','The list is halved'],'No swaps means everything is in order.',2],
+['A disadvantage of bubble sort','Slow on large lists',['Needs sorted data','Uses lots of memory','Very hard to code'],'It may need many passes.',2],
+['Merge sort splits lists until each has…','One item',['Two items','Half the data','Sorted pairs'],'A list of one item is already sorted.',3]],
+prog:[
+['Programming construct that runs code in order','Sequence',['Selection','Iteration','Recursion'],'Instructions run one after another.',1],
+['Symbol for "not equal to" in OCR reference language','!=',['<>','=/=','=='],'OCR uses != for not equal and == for equal.',2],
+['Opening a file to add to the end of it','Append',['Read','Overwrite','Delete'],'Appending keeps existing contents.',2],
+['Generating a random number between 1 and 6 (OCR)','random(1, 6)',['rand(6)','random(0, 6)','dice(6)'],'OCR reference language: random(1, 6).',3]],
+rob:[
+['Data that checks a program works as expected','Normal data',['Erroneous data','Boundary data','Random data'],'Typical valid values.',1],
+['Making a program refuse "abc" when a number is expected','Type check',['Range check','Length check','Presence check'],'Checks the data type.',2],
+['Why use iterative testing?','Find errors early',['Skip final testing','Avoid comments','Make code longer'],'Testing each part as it is built catches problems sooner.',3]],
+bool:[
+['Output of AND when inputs are 1 and 1','1',['0','2','11'],'Both inputs are 1.',1],
+['An alarm sounds if a door OR a window is open. Gate?','OR',['AND','NOT','NAND'],'Either input triggers it.',2],
+['A light comes on only if it is dark AND motion is seen. Gate?','AND',['OR','NOT','XOR'],'Both conditions must be true.',2]]
+};
+TOPICS.forEach(t=>{(MORE[t.id]||[]).forEach(q=>{if(!t.qs.some(x=>x[0]===q[0]))t.qs.push(q)})});
+
 /* ---------- Exam Hall: original OCR-style exam questions with mark schemes ----------
    t = topic id, m = marks, q = question, c = code/table shown, ms = mark points (award up to m), ex = exact answers that auto-mark */
 const XQ=[
@@ -686,7 +778,7 @@ function gStrike(R){const HZ=250,LX=[-1.5,-.5,.5,1.5],LY=[-.55,.35,-.35,.55];
  wave();
  g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);g.recoil=Math.max(0,g.recoil-dt*5);g.flash=Math.max(0,g.flash-dt*2.5);
   if(I.px!=null){g.aim.x=I.px;g.aim.y=I.py}const k=I.keys,v=560*dt;if(k.L)g.aim.x-=v;if(k.R)g.aim.x+=v;if(k.U)g.aim.y-=v;if(k.D)g.aim.y+=v;g.aim.x=clamp(g.aim.x,8,W-8);g.aim.y=clamp(g.aim.y,8,H-8);
-  const sp=.26+Math.min(.3,R.correct*.012);
+  const sp=(.26+Math.min(.3,R.correct*.012))*(R.pace||1);
   for(const d of g.drones){if(d.flee){d.flee+=dt;d.ey-=dt*3}else if(d.alive&&!g.wave.done)d.z-=sp*dt}
   if(!g.wave.done&&g.drones.some(d=>d.alive&&d.z<=1)){g.wave.done=true;hurt();R.answer(g.wave.it,false,'Too slow!');g.drones.forEach(o=>{if(o.alive&&!o.ok)o.flee=.01});g.next=2}
   if(I.tap)shoot();
@@ -718,7 +810,7 @@ function gStrike(R){const HZ=250,LX=[-1.5,-.5,.5,1.5],LY=[-.55,.35,-.35,.55];
 /* ---------- 2. Neon Overdrive: pseudo-3D racer ---------- */
 function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180),DRAW=120,N=600,PZ=CAMH*camD;
  const segs=[];for(let i=0;i<N;i++){const ph=Math.floor(i/60)%6;segs.push({curve:[0,2.5,0,-3,1.5,-2.2][ph]*Math.sin((i%60)/60*Math.PI)})}
- const g={over:false,t:0,pos:0,speed:0,max:SEG*44,x:0,time:45,gate:null,P:[],shake:0,boost:0,sky:0,started:false,gates:0};
+ const g={over:false,t:0,pos:0,speed:0,max:SEG*44*(R.pace||1),x:0,time:45,gate:null,P:[],shake:0,boost:0,sky:0,started:false,gates:0};
  function newGate(){const it=R.deck.next(3);R.ask(it,['LEFT','MIDDLE','RIGHT']);g.gate={it,k:Math.floor((g.pos+PZ)/SEG)+330,done:false}}
  newGate();
  g.update=(dt,I)=>{g.t+=dt;const k=I.keys;if(I.tap||k.L||k.R||k.U)g.started=true;if(!g.started)return;
@@ -770,7 +862,7 @@ function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180
 function gPens(R){const Z=[{x:372,y:150},{x:588,y:150},{x:372,y:252},{x:588,y:252}],GL={x1:266,x2:694,y1:96,y2:304};
  const CROWD=Array.from({length:520},()=>({x:Math.random()*W,y:8+Math.random()*80,c:pick(['#ff4fa3','#3ee6ff','#c6ff4a','#ffffff','#ffb84a','#6b74b8']),p:Math.random()*6}));
  const g={over:false,t:0,lives:3,goals:0,state:'aim',sel:0,hover:-1,shotT:12,item:null,ball:{x:480,y:470,s:1},anim:0,P:[],net:0,msg:'',msgT:0,kp:{d:-1,p:0}};
- function setup(){g.item=R.deck.next(4);R.ask(g.item,['TOP LEFT','TOP RIGHT','BOTTOM LEFT','BOTTOM RIGHT']);g.state='aim';g.shotT=12;g.ball={x:480,y:470,s:1};g.kp={d:-1,p:0};g.pickI=-1}
+ function setup(){g.item=R.deck.next(4);R.ask(g.item,['TOP LEFT','TOP RIGHT','BOTTOM LEFT','BOTTOM RIGHT']);g.state='aim';g.shotT=12/(R.pace||1);g.ball={x:480,y:470,s:1};g.kp={d:-1,p:0};g.pickI=-1}
  function shoot(i){g.state='shot';g.anim=0;g.pickI=i;g.tgt={x:Z[i].x+(Math.random()-.5)*60,y:Z[i].y+(Math.random()-.5)*36};g.ok=i===g.item.ci;g.kp.d=g.ok?pick([0,1,2,3].filter(z=>z!==i)):i;beep(260,.06)}
  setup();
  g.update=(dt,I)=>{g.t+=dt;g.msgT=Math.max(0,g.msgT-dt);g.net=Math.max(0,g.net-dt*1.5);g.P=stepP(g.P,dt,420);
@@ -798,7 +890,7 @@ function gPens(R){const Z=[{x:372,y:150},{x:588,y:150},{x:372,y:252},{x:588,y:25
   c.strokeStyle='#ffb84a';c.lineWidth=9;c.beginPath();c.moveTo(-16,-24);c.lineTo(-42,-50);c.moveTo(16,-24);c.lineTo(42,-50);c.stroke();c.fillStyle='#c6ff4a';c.beginPath();c.arc(-44,-52,8,0,6.283);c.arc(44,-52,8,0,6.283);c.fill();c.restore();
   const b=g.ball,r=16*b.s;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(b.x,Math.max(b.y+r,b.y+r+(470-b.y)*.15),r,r*.35,0,0,6.283);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(b.x,b.y,r,0,6.283);c.fill();c.fillStyle='#222';c.beginPath();c.arc(b.x,b.y,r*.35,0,6.283);c.fill();
   drawP(c,g.P);
-  if(g.state==='aim'){c.fillStyle='rgba(0,0,0,.4)';rr(c,GL.x1,GL.y2+14,GL.x2-GL.x1,10,5);c.fill();c.fillStyle=g.shotT<4?'#ff5a6b':'#c6ff4a';rr(c,GL.x1,GL.y2+14,(GL.x2-GL.x1)*Math.max(0,g.shotT/12),10,5);c.fill()}
+  if(g.state==='aim'){c.fillStyle='rgba(0,0,0,.4)';rr(c,GL.x1,GL.y2+14,GL.x2-GL.x1,10,5);c.fill();c.fillStyle=g.shotT<4?'#ff5a6b':'#c6ff4a';rr(c,GL.x1,GL.y2+14,(GL.x2-GL.x1)*Math.max(0,g.shotT*(R.pace||1)/12),10,5);c.fill()}
   hearts(c,g.lives,3);hudBox(c,W-200,H-56,184,44);nt(c,'GOALS '+g.goals,W-30,H-34,22,'#c6ff4a','right');
   if(g.msgT>0)nt(c,g.msg,W/2,400,64,g.msg==='GOAL!'?'#c6ff4a':'#ff5a6b')};
  return g}
@@ -861,7 +953,7 @@ function gCity(R){const T=72,M=31,road=(x,y)=>x>=0&&y>=0&&x<M&&y<M&&(x%5===0||y%
     if(ok){g.drops++;R.score+=150+R.streak*20;g.time+=5;g.wanted=Math.max(0,g.wanted-1);g.cops.shift();boom(g.P,W/2,H/2,['#c6ff4a','#3ee6ff','#fff'],40,300);R.answer(g.q,true)}
     else{g.wanted=Math.min(4,g.wanted+1);spawnCop();g.shake=.3;boom(g.P,W/2,H/2,['#ff5a6b','#3e6bff'],30);R.answer(g.q,false);g.msg='WANTED LEVEL UP';g.msgT=1.6}
     placeQ();break}}
-  const csp=Math.min(380,300+R.correct*4);
+  const csp=Math.min(400,(300+R.correct*4)*(R.pace||1));
   for(const cp of g.cops){cp.rt-=dt;if(cp.rt<=0){cp.rt=.4;cp.path=bfs(tile(cp.x),tile(cp.y),tile(car.x),tile(car.y))}
    const tg=cp.path[0]||{x:car.x,y:car.y},dx=tg.x-cp.x,dy=tg.y-cp.y,d=Math.hypot(dx,dy);if(d<6&&cp.path.length)cp.path.shift();else if(d>0){cp.x+=dx/d*csp*dt;cp.y+=dy/d*csp*dt;cp.a=Math.atan2(dy,dx)}
    if(Math.hypot(cp.x-car.x,cp.y-car.y)<34){g.lives--;g.cops=[];g.wanted=0;g.shake=.6;g.msg='BUSTED!';g.msgT=2;beep(110,.4);R.flash('Busted! Answer correctly to lose the police.');if(g.lives<=0)g.over=true;break}}
@@ -888,7 +980,7 @@ function gCity(R){const T=72,M=31,road=(x,y)=>x>=0&&y>=0&&x<M&&y<M&&(x%5===0||y%
 
 /* ---------- 6. Data Snake ---------- */
 function gSnake(R){const C=40,GW=24,GH=13,OY=10;
- const g={over:false,t:0,lives:3,dir:[1,0],body:[],grow:0,acc:0,rate:.14,foods:[],q:null,P:[],flash:0,eaten:0};
+ const g={over:false,t:0,lives:3,dir:[1,0],body:[],grow:0,acc:0,rate:.14/(R.pace||1),foods:[],q:null,P:[],flash:0,eaten:0};
  const reset=()=>{g.body=[[6,6],[5,6],[4,6]];g.dir=[1,0];g.nd=[1,0]};reset();
  const free=(x,y)=>!g.body.some(b=>b[0]===x&&b[1]===y)&&!g.foods.some(f=>f.x===x&&f.y===y);
  function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);g.foods=[];const h=g.body[0];for(let k=0;k<4;k++){let x,y,n=0;do{x=1+(Math.random()*(GW-2)|0);y=1+(Math.random()*(GH-2)|0);n++}while((!free(x,y)||Math.abs(x-h[0])+Math.abs(y-h[1])<4)&&n<200);g.foods.push({x,y,k})}}
@@ -911,7 +1003,7 @@ function gSnake(R){const C=40,GW=24,GH=13,OY=10;
   hearts(c,g.lives,3,W-100,H-30);if(!g.started){c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,H-70,W,44);nt(c,'PRESS AN ARROW KEY TO START',W/2,H-48,20,'#3ee6ff')}};
  return g}
 
-const ENG=[
+const ENG1=[
  {id:'strike',name:'Byte Strike',genre:'First-person shooter',desc:'Drones carry the answers. Shoot the right one before they reach you.',ctrl:'Aim with the mouse or tap the target. Click or Space to fire.',pad:'',make:gStrike,test:(R)=>R.score>=1500,bid:'strike'},
  {id:'race',name:'Neon Overdrive',genre:'Arcade racer',desc:'Steer through the gate with the right answer to win extra time.',ctrl:'Left/Right to steer, Down to brake. On touch, hold either side.',pad:'lr',make:gRace,test:(R)=>R.correct>=10,bid:'race'},
  {id:'pens',name:'Top Bins',genre:'Football penalties',desc:'Each corner of the goal is an answer. Pick the right one to score.',ctrl:'Click or tap a corner, or use the arrow keys and Space.',pad:'',make:gPens,test:(R,g)=>g.goals>=10,bid:'pens'},
@@ -920,20 +1012,261 @@ const ENG=[
  {id:'snake',name:'Data Snake',genre:'Classic snake',desc:'Eat the right letter to grow. Wrong letters cost a life.',ctrl:'Arrow keys or buttons.',pad:'dir',make:gSnake,test:(R,g)=>g.eaten>=12,bid:'snake'}
 ];
 
+/* ---------- question generators: fresh numbers every time, so these never repeat ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const b8=n=>(n>>>0).toString(2).padStart(8,'0');
+const b4=n=>(n>>>0).toString(2).padStart(4,'0');
+const hx=n=>n.toString(16).toUpperCase();
+const places=n=>[128,64,32,16,8,4,2,1].filter(p=>n&p).join(' + ')||'0';
+function WR(a,cands){a=String(a);const out=[];for(const x of shuffle(cands.map(String)))if(x!==a&&!out.includes(x))out.push(x);let k=1;while(out.length<3){const v=isFinite(+a)&&a!==''?String(+a+k*3):a+' '+'?'.repeat(k);if(v!==a&&!out.includes(v))out.push(v);k++}return out.slice(0,3)}
+const flip=(n,bits=8)=>[n^1,n^2,n^4,n^16,n^32,n^(1<<(bits-1))].map(v=>v&((1<<bits)-1));
+const WORDS=['Computer','Network','Python','Binary','Monitor','Storage','Program','Keyboard','Variable','Function','Database','Firewall'];
+const sortedList=n=>{const s=new Set();while(s.size<n)s.add(rnd(1,60));return[...s].sort((a,b)=>a-b)};
+const randList=n=>{const s=new Set();while(s.size<n)s.add(rnd(1,30));return[...s]};
+const bubblePass=a=>{a=a.slice();for(let i=0;i<a.length-1;i++)if(a[i]>a[i+1])[a[i],a[i+1]]=[a[i+1],a[i]];return a};
+const L=a=>a.join(', ');
+const B=v=>v?1:0;
+const GEN=[
+/* 1.1 */
+{t:'arch',k:'ghz',lv:1,title:'Clock speed in cycles per second',make(){const g=pick([1.8,2.4,2.8,3.2,3.6,4.2,4.8]);return{q:`A CPU runs at ${g} GHz. How many cycles per second?`,a:g+' billion',w:WR(g+' billion',[g+' million',g*1000+' thousand',(g*10).toFixed(0)+' billion',g+' thousand']),e:`Giga means billion, so ${g} GHz = ${g} billion cycles every second.`}}},
+{t:'arch',k:'cores',lv:2,title:'Cores × clock speed',make(){const c=pick([2,4,6,8]),g=pick([2,2.5,3,3.5]);const a=+(c*g).toFixed(1);return{q:`${c} cores at ${g} GHz, all fully used. Total billion cycles per second?`,a:String(a),w:WR(a,[g,c,a*2,c+g,+(a/2).toFixed(1)]),e:`Each core does ${g} billion cycles, so ${c} × ${g} = ${a} billion (only if software uses every core).`}}},
+/* 1.2 */
+{t:'mem',k:'b2d',lv:1,title:'Binary to denary',make(){const n=rnd(5,255);return{q:`Binary ${b8(n)} in denary`,a:String(n),w:WR(n,[n+1,n-1,n+2,...flip(n)]),e:`Add the place values of the 1s: ${places(n)} = ${n}.`}}},
+{t:'mem',k:'d2b',lv:2,title:'Denary to binary',make(){const n=rnd(5,255);return{q:`Denary ${n} in 8-bit binary`,a:b8(n),w:WR(b8(n),flip(n).map(b8)),e:`${n} = ${places(n)}, so put 1s in those columns: ${b8(n)}.`}}},
+{t:'mem',k:'h2d',lv:2,title:'Hexadecimal to denary',make(){const n=rnd(17,255);const h=hx(n);return{q:`Hex ${h} in denary`,a:String(n),w:WR(n,[n+16,n-16,parseInt(h.split('').reverse().join(''),16),n+1,n-10]),e:`${h[0]} × 16 + ${parseInt(h[1],16)} = ${n}.`}}},
+{t:'mem',k:'d2h',lv:2,title:'Denary to hexadecimal',make(){const n=rnd(17,255);const h=hx(n);return{q:`Denary ${n} in hexadecimal`,a:h,w:WR(h,[h.split('').reverse().join(''),hx(n+16),hx(Math.max(1,n-16)),hx(n+1)]),e:`${n} ÷ 16 = ${Math.floor(n/16)} remainder ${n%16}, giving ${h}.`}}},
+{t:'mem',k:'h2b',lv:2,title:'Hexadecimal to binary',make(){const n=rnd(17,255),h=hx(n);return{q:`Hex ${h} in 8-bit binary`,a:b8(n),w:WR(b8(n),flip(n).map(b8)),e:`Convert each hex digit to 4 bits: ${h.padStart(2,'0').split('').map(d=>b4(parseInt(d,16))).join(' ')}.`}}},
+{t:'mem',k:'b2h',lv:3,title:'Binary to hexadecimal',make(){const n=rnd(17,255),h=hx(n);return{q:`Binary ${b8(n)} in hexadecimal`,a:h,w:WR(h,[h.split('').reverse().join(''),hx(n^16),hx(n^1),hx(n^128)]),e:`Split into nibbles ${b8(n).slice(0,4)} ${b8(n).slice(4)} → ${h}.`}}},
+{t:'mem',k:'add',lv:2,title:'Binary addition',make(){const a=rnd(10,120),b=rnd(10,120),s=a+b;return{q:`${b8(a)} + ${b8(b)} in binary`,a:b8(s),w:WR(b8(s),flip(s).map(b8)),e:`${a} + ${b} = ${s} = ${b8(s)}.`}}},
+{t:'mem',k:'ovf',lv:3,title:'Overflow in 8-bit addition',make(){const o=Math.random()<.5,a=rnd(100,200),b=o?rnd(256-a,200):rnd(10,255-a);return{q:`Adding ${b8(a)} + ${b8(b)} in an 8-bit register causes…`,a:o?'Overflow error':'No overflow',w:o?['No overflow','Underflow','Syntax error']:['Overflow error','Underflow','Syntax error'],e:`${a} + ${b} = ${a+b}${o?', more than 255, so a 9th bit is needed: overflow.':', which fits in 8 bits.'}`}}},
+{t:'mem',k:'shl',lv:2,title:'Binary shifts',make(){const left=Math.random()<.5,k=rnd(1,3);let n=left?rnd(1,255>>k):rnd(8,255);n=left?n:n;const r=left?(n<<k)&255:n>>k;return{q:`${b8(n)} shifted ${left?'left':'right'} ${k} place${k>1?'s':''}`,a:b8(r),w:WR(b8(r),[b8(left?n>>k:(n<<k)&255),b8(left?(n<<(k+1))&255:n>>(k+1)),...flip(r).map(b8)]),e:`A ${left?'left':'right'} shift of ${k} ${left?'multiplies':'divides'} by ${1<<k}: ${n} → ${r}.`}}},
+{t:'mem',k:'shx',lv:3,title:'Effect of a binary shift',make(){const k=rnd(1,4),left=Math.random()<.5;return{q:`A ${left?'left':'right'} shift of ${k} place${k>1?'s':''} does what to the number?`,a:(left?'Multiplies by ':'Divides by ')+(1<<k),w:WR((left?'Multiplies by ':'Divides by ')+(1<<k),[(left?'Divides by ':'Multiplies by ')+(1<<k),(left?'Multiplies by ':'Divides by ')+(k*2+(k===2?1:0)),(left?'Multiplies by ':'Divides by ')+(1<<(k+1)),'Adds '+k]),e:`Each place ${left?'doubles':'halves'} the value: 2^${k} = ${1<<k}.`}}},
+{t:'mem',k:'cols',lv:2,title:'Colours from colour depth',make(){const d=rnd(2,8),c=1<<d;return{q:`How many colours can a ${d}-bit colour depth show?`,a:String(c),w:WR(c,[d*2,c/2,c*2,d*d,d+2]),e:`2^${d} = ${c}.`}}},
+{t:'mem',k:'bits',lv:3,title:'Bits needed for a number of colours',make(){const c=rnd(5,250),d=Math.ceil(Math.log2(c));return{q:`Minimum colour depth (bits) to show ${c} different colours`,a:String(d),w:WR(d,[d-1,d+1,d+2,Math.max(1,d-2)]),e:`2^${d-1} = ${1<<(d-1)} is too few; 2^${d} = ${1<<d} is enough.`}}},
+{t:'mem',k:'img',lv:3,title:'Image file size',make(){const w=pick([40,50,80,100,120,200]),h=pick([20,40,50,60,100]),d=pick([1,2,4,8]),by=w*h*d/8;return{q:`Image ${w} × ${h} pixels, ${d}-bit colour depth. Size in bytes?`,a:by+' bytes',w:WR(by+' bytes',[w*h*d+' bytes',by*2+' bytes',w*h+' bytes',by/2+' bytes']),e:`${w} × ${h} × ${d} = ${w*h*d} bits ÷ 8 = ${by} bytes.`}}},
+{t:'mem',k:'snd',lv:3,title:'Sound file size',make(){const r=pick([1000,2000,4000,8000]),b=pick([8,16]),s=pick([2,3,5,10]),by=r*b*s/8;return{q:`${s} s of sound, sample rate ${r} Hz, ${b}-bit resolution. Size in bytes?`,a:by+' bytes',w:WR(by+' bytes',[r*b*s+' bytes',by*2+' bytes',r*s+' bytes',by/2+' bytes']),e:`${r} × ${b} × ${s} = ${r*b*s} bits ÷ 8 = ${by} bytes.`}}},
+{t:'mem',k:'units',lv:2,title:'Storage unit conversion',make(){const U=['bytes','KB','MB','GB','TB'],i=rnd(1,4),n=pick([2,3,4,5,8,12,25]),down=Math.random()<.5;if(down){return{q:`${n} ${U[i]} = how many ${U[i-1]}? (OCR uses 1000)`,a:String(n*1000),w:WR(n*1000,[n*1024,n*100,n*10000,n*8]),e:`Each unit is 1000 of the one below: ${n} × 1000 = ${n*1000}.`}}const v=n*1000;return{q:`${v} ${U[i-1]} = how many ${U[i]}? (OCR uses 1000)`,a:String(n),w:WR(n,[n*10,v/100,n/10,n*8]),e:`Divide by 1000: ${v} ÷ 1000 = ${n}.`}}},
+/* 2.1 */
+{t:'alg',k:'lin',lv:2,title:'Linear search comparisons',make(){const a=randList(8),p=rnd(1,8);return{q:`Linear search for ${a[p-1]} in ${L(a)}. How many items are checked?`,a:String(p),w:WR(p,[p+1,p-1,8,Math.ceil(p/2),4]),e:`It checks from the start until it reaches ${a[p-1]}, item number ${p}.`}}},
+{t:'alg',k:'bin1',lv:2,title:'Binary search: first item checked',make(){const n=pick([7,9,11]),a=sortedList(n),m=a[Math.floor((n-1)/2)];return{q:`Binary search on ${L(a)}. Which item is checked first?`,a:String(m),w:WR(m,[a[0],a[n-1],a[Math.floor(n/2)+1],a[Math.floor(n/2)-1]]),e:`The middle item (position ${Math.floor((n-1)/2)+1} of ${n}) is ${m}.`}}},
+{t:'alg',k:'bin2',lv:3,title:'Binary search: second item checked',make(){const n=pick([7,9,11]),a=sortedList(n),mid=Math.floor((n-1)/2),lo=Math.random()<.5;let l=0,h=n-1;if(lo)h=mid-1;else l=mid+1;const m2=a[Math.floor((l+h)/2)],tgt=lo?a[0]:a[n-1];return{q:`Binary search for ${tgt} in ${L(a)}. Second item checked?`,a:String(m2),w:WR(m2,[a[mid],a[0],a[n-1],a[Math.min(n-1,Math.floor((l+h)/2)+1)]]),e:`Check ${a[mid]} first; ${tgt} is ${lo?'smaller':'larger'}, so search the ${lo?'left':'right'} half, whose middle is ${m2}.`}}},
+{t:'alg',k:'bub',lv:3,title:'Bubble sort: one pass',make(){let a;do{a=randList(rnd(4,5))}while(L(bubblePass(a))===L(a));const r=bubblePass(a),s=a.slice().sort((x,y)=>x-y);return{q:`One bubble sort pass (ascending) on ${L(a)} gives`,a:L(r),w:WR(L(r),[L(s),L(a),L(bubblePass(r)),L(r.slice().reverse())]),e:`Compare each adjacent pair left to right, swapping if the left is bigger. The largest ends at the end.`}}},
+{t:'alg',k:'ins',lv:3,title:'Insertion sort steps',make(){const a=randList(5);const r=a.slice(0,3).sort((x,y)=>x-y).concat(a.slice(3)),s=a.slice().sort((x,y)=>x-y);return{q:`Insertion sort on ${L(a)}. List after the first 3 items are sorted?`,a:L(r),w:WR(L(r),[L(s),L(a),L(a.slice(0,2).sort((x,y)=>x-y).concat(a.slice(2))),L(r.slice().reverse())]),e:`Only the first three items are in order so far; the last two are untouched.`}}},
+{t:'alg',k:'mrg',lv:3,title:'Merging two sorted lists',make(){const all=sortedList(6),A=[],Bl=[];shuffle(all.slice()).forEach((v,i)=>(i%2?A:Bl).push(v));A.sort((x,y)=>x-y);Bl.sort((x,y)=>x-y);const k=rnd(2,5);return{q:`Merge ${L(A)} with ${L(Bl)}. Item number ${k} of the merged list?`,a:String(all[k-1]),w:WR(all[k-1],[all[k-2],all[k],A[0],Bl[Bl.length-1]].filter(v=>v!=null)),e:`Merged list: ${L(all)}.`}}},
+/* 2.2 */
+{t:'prog',k:'mod',lv:1,title:'MOD',make(){const a=rnd(10,60),b=rnd(3,9);return{q:`${a} MOD ${b} =`,a:String(a%b),w:WR(a%b,[Math.floor(a/b),b-a%b,a%b+1,(a/b).toFixed(1)]),e:`MOD gives the remainder: ${a} = ${Math.floor(a/b)} × ${b} + ${a%b}.`}}},
+{t:'prog',k:'div',lv:1,title:'DIV',make(){const a=rnd(10,60),b=rnd(3,9);return{q:`${a} DIV ${b} =`,a:String(Math.floor(a/b)),w:WR(Math.floor(a/b),[a%b,Math.ceil(a/b)+1,(a/b).toFixed(1),Math.floor(a/b)+1]),e:`DIV gives the whole number part of ${a} ÷ ${b}.`}}},
+{t:'prog',k:'expr',lv:2,title:'Order of operations',make(){const a=rnd(2,9),b=rnd(2,9),c=rnd(2,6);const f=pick([[`${a} + ${b} * ${c}`,a+b*c,(a+b)*c],[`(${a} + ${b}) * ${c}`,(a+b)*c,a+b*c],[`${a} * ${b} - ${c}`,a*b-c,a*(b-c)],[`${a} ^ 2 + ${b}`,a*a+b,(a+b)**2]]);return{q:`${f[0]} =`,a:String(f[1]),w:WR(f[1],[f[2],f[1]+1,f[1]-a,f[1]+c]),e:`Brackets and powers first, then * and /, then + and -.`}}},
+{t:'prog',k:'len',lv:2,title:'String length',make(){const w=pick(WORDS);return{q:`"${w}".length =`,a:String(w.length),w:WR(w.length,[w.length-1,w.length+1,w.length+2]),e:`Count every character in "${w}".`}}},
+{t:'prog',k:'sub',lv:3,title:'Substring',make(){const w=pick(WORDS),s=rnd(0,2),n=rnd(2,4),r=w.substr(s,n);return{q:`"${w}".substring(${s}, ${n}) =`,a:`"${r}"`,w:WR(`"${r}"`,[`"${w.substr(s+1,n)}"`,`"${w.substr(s,n+1)}"`,`"${w.substr(Math.max(0,s-1),n)}"`,`"${w.substr(s,n-1)}"`]),e:`Start at index ${s} (the first letter is index 0) and take ${n} characters.`}}},
+{t:'prog',k:'cast',lv:3,title:'Casting and concatenation',make(){const a=rnd(2,9),b=rnd(2,9);return pick([{q:`int("${a}") + ${b} =`,a:String(a+b),w:[`"${a}${b}"`,`${a}${b}`,'Error'],e:`int() turns "${a}" into a number, so ${a} + ${b} = ${a+b}.`},{q:`str(${a}) + "${b}" =`,a:`"${a}${b}"`,w:[String(a+b),`"${a+b}"`,'Error'],e:`Both are strings, so + joins them.`}])}},
+{t:'prog',k:'loop',lv:3,title:'Tracing a FOR loop',make(){const s=rnd(1,3),e=s+rnd(2,4),k=rnd(1,3);let t=0;for(let i=s;i<=e;i++)t+=i*k;return{q:`total = 0; for i = ${s} to ${e}: total = total + i * ${k}. Final total?`,a:String(t),w:WR(t,[t-e*k,t+(e+1)*k,t-s*k,t+k]),e:`OCR FOR loops include both ends: ${Array.from({length:e-s+1},(_,j)=>(s+j)*k).join(' + ')} = ${t}.`}}},
+{t:'prog',k:'while',lv:3,title:'Tracing a WHILE loop',make(){const n=rnd(20,100);let x=n,c=0;while(x>1){x=Math.floor(x/2);c++}return{q:`x = ${n}; count = 0; while x > 1: x = x DIV 2; count = count + 1. Final count?`,a:String(c),w:WR(c,[c-1,c+1,c+2,Math.max(1,c-2)]),e:`Halve until x is 1 or less: that takes ${c} steps.`}}},
+/* 2.3 */
+{t:'rob',k:'test',lv:2,title:'Classifying test data',make(){const lo=rnd(1,20),hi=lo+rnd(10,40),kind=pick(['Normal','Boundary','Invalid','Erroneous']);const v=kind==='Normal'?rnd(lo+2,hi-2):kind==='Boundary'?pick([lo,hi]):kind==='Invalid'?pick([lo-rnd(5,10),hi+rnd(5,10)]):`"${pick(['ten','abc','12a','—'])}"`;return{q:`Valid range ${lo} to ${hi} (whole numbers). The test value ${v} is…`,a:kind,w:['Normal','Boundary','Invalid','Erroneous'].filter(k=>k!==kind),e:'Normal: inside the range. Boundary: at the edges. Invalid: right type but outside the range. Erroneous: wrong data type.'}}},
+/* 2.4 */
+{t:'bool',k:'rows',lv:1,title:'Truth table rows',make(){const n=rnd(1,4);return{q:`Rows (excluding the heading) in a truth table with ${n} input${n>1?'s':''}`,a:String(1<<n),w:WR(1<<n,[n*2,n,(1<<n)+1,n*n+1]),e:`2^${n} = ${1<<n} combinations.`}}},
+{t:'bool',k:'ev2',lv:2,title:'Evaluating 2-input expressions',make(){const A=rnd(0,1),Bv=rnd(0,1);const f=pick([['A AND B',A&Bv],['A OR B',A|Bv],['NOT A AND B',(1-A)&Bv],['A OR NOT B',A|(1-Bv)],['NOT (A AND B)',1-(A&Bv)],['NOT (A OR B)',1-(A|Bv)],['A AND NOT B',A&(1-Bv)]]);return{q:`A = ${A}, B = ${Bv}. ${f[0]} =`,a:String(f[1]),w:[String(1-f[1]),'2','A'],e:`Work out NOT first, then AND, then OR (brackets first).`}}},
+{t:'bool',k:'ev3',lv:3,title:'Evaluating 3-input expressions',make(){const A=rnd(0,1),Bv=rnd(0,1),C=rnd(0,1);const f=pick([['(A AND B) OR C',(A&Bv)|C],['A AND (B OR C)',A&(Bv|C)],['NOT A OR (B AND C)',(1-A)|(Bv&C)],['(A OR B) AND NOT C',(A|Bv)&(1-C)],['NOT (A AND B AND C)',1-(A&Bv&C)],['(A AND NOT B) OR (B AND C)',(A&(1-Bv))|(Bv&C)]]);return{q:`A = ${A}, B = ${Bv}, C = ${C}. ${f[0]} =`,a:String(f[1]),w:[String(1-f[1]),'2','C'],e:`Evaluate the brackets first, then the outer operator.`}}},
+{t:'bool',k:'tt',lv:3,title:'Truth table output column',make(){const f=pick([['A AND B',(a,b)=>a&b],['A OR B',(a,b)=>a|b],['A AND NOT B',(a,b)=>a&(1-b)],['NOT A OR B',(a,b)=>(1-a)|b],['NOT (A OR B)',(a,b)=>1-(a|b)],['NOT (A AND B)',(a,b)=>1-(a&b)],['NOT A AND NOT B',(a,b)=>(1-a)&(1-b)]]);const out=[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>f[1](a,b)),s=L(out);
+  const alts=[L(out.map(v=>1-v)),L(out.slice().reverse()),L([out[0],out[2],out[1],out[3]]),L([1,1,1,0]),L([0,0,0,1]),L([0,1,1,1]),L([1,0,1,1]),L([0,1,0,0]),L([1,0,0,0]),L([1,1,0,1])];return{q:`Output of ${f[0]} for AB = 00, 01, 10, 11`,a:s,w:WR(s,alts),e:`Work out each row in turn: ${s}.`}}}
+];
+GEN.forEach(g=>{g.id=g.t+'-g-'+g.k});
+const GBYID={};GEN.forEach(g=>GBYID[g.id]=g);
+
+/* ---------- 7. Byte Fighter: 1v1 arcade fighter ---------- */
+function gFight(R){const FL=420,PX0=300,OX0=660,CW=222,CH=74,CY=456,CX=k=>18+k*(CW+12);
+ const OPP=[['FIREWALL','#ff5a6b'],['TROJAN','#a98bff'],['WORM','#c6ff4a'],['ROOTKIT','#ffb84a'],['BOTNET','#3ee6ff'],['ZERO-DAY','#ff4fa3']];
+ const MV=['JAB','ROUNDHOUSE','UPPERCUT','PLASMA BLAST'];
+ const g={over:false,t:0,hp:100,ohp:100,omax:100,opp:0,kos:0,q:null,sel:0,hover:-1,tq:0,locked:true,act:null,P:[],shake:0,msg:'ROUND 1',msgT:1.3,after:null,px:PX0,ox:OX0,res:null,proj:null};
+ const qT=()=>12/(R.pace||1);
+ function newQ(){g.q=R.deck.next(4);R.ask(g.q,['1','2','3','4']);g.tq=qT();g.locked=false;g.res=null}
+ newQ();g.locked=true;g.after=()=>{g.locked=false};
+ function choose(k){if(g.locked)return;g.locked=true;const ok=k===g.q.ci;g.res={k,ok};
+  if(ok){g.act={who:'p',mv:k,t:0};R.answer(g.q,true)}else{g.act={who:'o',mv:rnd(0,2),t:0};R.answer(g.q,false)}}
+ g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);g.P=stepP(g.P,dt,600);if(g.proj)g.proj.x+=950*dt;
+  if(g.msgT>0){g.msgT-=dt;if(g.msgT<=0&&g.after){const f=g.after;g.after=null;f()}return}
+  if(!g.locked){g.tq-=dt;if(I.px!=null){const h=[0,1,2,3].find(k=>I.px>CX(k)&&I.px<CX(k)+CW&&I.py>CY&&I.py<CY+CH);g.hover=h===undefined?-1:h}
+   const m=I.q.shift();if(m==='L'){g.sel=(g.sel+3)%4;g.hover=-1}if(m==='R'){g.sel=(g.sel+1)%4;g.hover=-1}
+   if(I.num)choose(I.num-1);else if(I.tap){if(I.tapPtr){if(g.hover>=0)choose(g.hover)}else choose(g.sel)}
+   if(!g.locked&&g.tq<=0){g.locked=true;g.res={k:-1,ok:false};g.act={who:'o',mv:2,t:0};R.answer(g.q,false,'Too slow!')}}
+  const a=g.act;if(a){a.t+=dt;const fwd=a.t<.28?a.t/.28:a.t<.55?1:Math.max(0,1-(a.t-.55)/.3);
+   if(a.who==='p'){g.px=PX0+(a.mv===3?0:fwd*170);if(a.mv===3&&!a.fired&&a.t>.15){a.fired=1;g.proj={x:PX0+70,y:FL-125};beep(300,.2,'sawtooth')}}else g.ox=OX0-fwd*170;
+   const ready=a.who==='p'?(a.mv===3?(g.proj&&g.proj.x>=g.ox-40):a.t>=.28):a.t>=.28;
+   if(!a.hit&&ready){a.hit=1;g.shake=.25;
+    if(a.who==='p'){const dmg=[14,18,22,26][a.mv]+Math.min(10,R.streak*2);g.ohp=Math.max(0,g.ohp-dmg);R.score+=dmg*10;g.proj=null;boom(g.P,g.ox-10,FL-130,[OPP[g.opp%6][1],'#fff','#ffe066'],30,320);beep(140+a.mv*40,.12,'square')}
+    else{const dmg=Math.round((12+g.opp*2)*(R.pace||1));g.hp=Math.max(0,g.hp-dmg);boom(g.P,g.px+10,FL-130,['#ff5a6b','#fff'],26,300);beep(100,.2,'sawtooth')}}
+   if(a.t>=(a.who==='p'&&a.mv===3?1.1:.9)){g.act=null;g.px=PX0;g.ox=OX0;
+    if(g.ohp<=0){g.kos++;R.score+=500;g.msg='K.O.!';g.msgT=1.8;beep(900,.3);g.after=()=>{g.opp++;g.omax=100+g.opp*20;g.ohp=g.omax;g.hp=Math.min(100,g.hp+30);g.msg='ROUND '+(g.opp+1);g.msgT=1.2;g.after=newQ}}
+    else if(g.hp<=0){g.msg='DEFEATED';g.msgT=2;g.after=()=>{g.over=true}}
+    else newQ()}}};
+ function fighter(c,x,face,col,pose,t){c.save();c.translate(x,FL);c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,2,50,9,0,0,6.283);c.fill();c.scale(face,1);
+  const b=pose==='ko'?0:Math.sin(t*5)*3,hipY=-78+b,shY=-138+b;if(pose==='ko'){c.translate(-60,-10);c.rotate(-1.4)}else if(pose==='hit')c.rotate(-.18);
+  c.lineCap='round';c.lineJoin='round';c.strokeStyle='#1a1f40';c.lineWidth=15;
+  c.beginPath();c.moveTo(-6,hipY);c.lineTo(-26,-38);c.lineTo(-32,0);c.stroke();c.beginPath();c.moveTo(6,hipY);if(pose==='mv1'){c.lineTo(62,-96);c.lineTo(104,-100)}else{c.lineTo(22,-40);c.lineTo(28,0)}c.stroke();
+  c.strokeStyle=col;c.lineWidth=32;c.beginPath();c.moveTo(0,hipY);c.lineTo(4,shY);c.stroke();c.fillStyle='#111';c.fillRect(-17,hipY-4,34,8);
+  const F=pose==='mv0'?[[30,-122],[100,-132]]:pose==='mv2'?[[30,-118],[46,-210]]:pose==='mv3'?[[72,-120],[78,-136]]:pose==='hit'||pose==='ko'?[[-24,-118],[-34,-150]]:[[30,-116],[46,-140]];
+  F.forEach(([fx,fy])=>{c.strokeStyle='#f1c7a0';c.lineWidth=11;c.beginPath();c.moveTo(4,shY+8);c.lineTo((4+fx)/2+(fx>40?0:-8),(shY+8+fy)/2+14);c.lineTo(fx,fy+b);c.stroke();c.fillStyle=col;c.beginPath();c.arc(fx,fy+b,10,0,6.283);c.fill()});
+  c.fillStyle='#f1c7a0';c.beginPath();c.arc(6,shY-24,17,0,6.283);c.fill();c.fillStyle=col;c.fillRect(-12,shY-34,36,7);c.fillStyle='#111';c.fillRect(15,shY-27,4,4);c.restore()}
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*20*g.shake/.25,(Math.random()-.5)*10*g.shake/.25);
+  let gr=c.createLinearGradient(0,0,0,FL);gr.addColorStop(0,'#160a33');gr.addColorStop(1,'#7a1f5c');c.fillStyle=gr;c.fillRect(-20,-20,W+40,FL+20);
+  c.fillStyle='rgba(255,79,163,.35)';c.beginPath();c.arc(W/2,FL-40,150,Math.PI,0);c.fill();
+  SKY.forEach(s=>{c.fillStyle='#14082a';c.fillRect(s.x,FL-40-s.h*.9,s.w,s.h*.9+40);c.fillStyle='rgba(255,184,74,.5)';s.win.forEach(w=>c.fillRect(s.x+w[0],FL-40-s.h*.9+w[1],3,4))});
+  gr=c.createLinearGradient(0,FL,0,H);gr.addColorStop(0,'#2a1a40');gr.addColorStop(1,'#0b0716');c.fillStyle=gr;c.fillRect(-20,FL,W+40,H-FL+20);
+  c.strokeStyle='rgba(62,230,255,.25)';c.lineWidth=1;for(let i=-10;i<=10;i++){c.beginPath();c.moveTo(W/2+i*40,FL);c.lineTo(W/2+i*140,H);c.stroke()}
+  const oc=OPP[g.opp%6][1],a=g.act;
+  const pp=a&&a.who==='p'&&!a.hit||a&&a.who==='p'&&a.t<.6?'mv'+a.mv:a&&a.who==='o'&&a.hit&&a.t<.7?'hit':g.hp<=0?'ko':'idle';
+  const op=a&&a.who==='o'&&a.t<.6?'mv'+a.mv:a&&a.who==='p'&&a.hit&&a.t<.8?'hit':g.ohp<=0?'ko':'idle';
+  fighter(c,g.ox,-1,oc,op,g.t+1);fighter(c,g.px,1,'#3ee6ff',pp,g.t);
+  if(g.proj){const r=c.createRadialGradient(g.proj.x,g.proj.y,4,g.proj.x,g.proj.y,30);r.addColorStop(0,'#fff');r.addColorStop(.4,'#3ee6ff');r.addColorStop(1,'rgba(62,230,255,0)');c.fillStyle=r;c.beginPath();c.arc(g.proj.x,g.proj.y,30,0,6.283);c.fill()}
+  drawP(c,g.P);c.restore();
+  const bar=(x,w,v,max,col,right,name)=>{c.fillStyle='rgba(0,0,0,.55)';rr(c,x-3,21,w+6,28,8);c.fill();const f=w*Math.max(0,v)/max;c.fillStyle=v/max<.3?'#ff5a6b':col;rr(c,right?x+w-f:x,24,f,22,6);c.fill();c.font='700 14px "Chakra Petch", sans-serif';c.fillStyle='#fff';c.textBaseline='top';c.textAlign=right?'right':'left';c.fillText(name,right?x+w:x,54)};
+  bar(26,370,g.hp,100,'#c6ff4a',false,'YOU');bar(W-396,370,g.ohp,g.omax,'#ffb84a',true,OPP[g.opp%6][0]+' · LV '+(g.opp+1));
+  hudBox(c,W/2-42,14,84,52);nt(c,g.msgT>0||g.locked?'–':String(Math.max(0,Math.ceil(g.tq))),W/2,40,28,g.tq<4&&!g.locked?'#ff5a6b':'#fff');
+  for(let k=0;k<4;k++){const x=CX(k),rv=g.res&&k===g.q.ci,bad=g.res&&k===g.res.k&&!g.res.ok,hl=!g.locked&&(g.hover===k||(g.hover<0&&g.sel===k));
+   c.fillStyle=rv?'rgba(30,70,20,.92)':bad?'rgba(80,20,30,.92)':hl?'rgba(50,40,10,.92)':'rgba(10,12,30,.88)';rr(c,x,CY,CW,CH,12);c.fill();c.strokeStyle=rv?'#c6ff4a':bad?'#ff5a6b':hl?'#ffb84a':'rgba(62,230,255,.5)';c.lineWidth=hl||rv||bad?3:1.5;c.stroke();
+   c.fillStyle='#3ee6ff';c.beginPath();c.arc(x+20,CY+20,13,0,6.283);c.fill();c.fillStyle='#0b0d1c';c.font='800 14px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),x+20,CY+21);
+   c.font='700 11px "Chakra Petch", sans-serif';c.fillStyle='#a7afd8';c.textAlign='left';c.fillText(MV[k],x+40,CY+18);
+   c.font='700 15px Inter, sans-serif';c.fillStyle='#fff';c.textAlign='center';const ls=wrapT(c,g.q?g.q.opts[k]:'',CW-20).slice(0,2);ls.forEach((l,i)=>c.fillText(l,x+CW/2,CY+(ls.length>1?42:48)+i*18))}
+  if(g.msgT>0)nt(c,g.msg,W/2,250,g.msg==='K.O.!'?90:60,g.msg==='DEFEATED'?'#ff5a6b':g.msg==='K.O.!'?'#ffe066':'#3ee6ff')};
+ return g}
+
+/* ---------- 8. Galaxy Defender: fixed shooter ---------- */
+function gGalaxy(R){const SH=H-46,CXS=[150,370,590,810];
+ const ST=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,v:20+Math.random()*90,s:Math.random()<.2?2:1}));
+ const INV=["..X....X..","...X..X...","..XXXXXX..",".XX.XX.XX.","XXXXXXXXXX","X.XXXXXX.X","X.X....X.X","...XX.XX.."];
+ const g={over:false,t:0,x:W/2,sh:3,bul:[],eb:[],al:[],wave:null,P:[],cool:0,next:0,ox:0,oy:0,dir:1,shake:0,cleared:0,fireT:1.4,flash:0,wn:0,reveal:-1};
+ const pos=a=>({x:a.bx+g.ox+(a.c?0:Math.sin(g.t*3+a.bx)*4),y:a.by+g.oy});
+ function wave(){const it=R.deck.next(4);R.ask(it);g.wn++;g.wave={it,done:false};g.ox=0;g.oy=0;g.dir=1;g.al=[];g.eb=[];g.reveal=-1;
+  it.opts.forEach((o,k)=>g.al.push({c:1,k,txt:o,ok:k===it.ci,bx:CXS[k],by:128,alive:true}));
+  for(let r=0;r<2;r++)for(let i=0;i<8;i++)g.al.push({c:0,bx:113+i*105,by:205+r*44,alive:true,row:r})}
+ function hurt(){g.sh--;g.shake=.35;g.flash=1;beep(110,.3,'sawtooth');boom(g.P,g.x,SH,['#ff5a6b','#ffb84a'],30);if(g.sh<=0)g.over=true}
+ wave();
+ g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);g.flash=Math.max(0,g.flash-dt*2);g.cool-=dt;const pace=R.pace||1;
+  ST.forEach(s=>{s.y+=s.v*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}});
+  const k=I.keys;if(k.L)g.x-=480*dt;if(k.R)g.x+=480*dt;if(I.px!=null&&!k.L&&!k.R)g.x+=(I.px-g.x)*Math.min(1,dt*10);g.x=clamp(g.x,30,W-30);
+  if((I.tap||k.F||k.U)&&g.cool<=0){g.bul.push({x:g.x,y:SH-26});g.cool=.26;beep(900,.03)}
+  if(!g.wave.done){g.ox+=g.dir*42*pace*dt;if(Math.abs(g.ox)>70){g.dir*=-1;g.ox=clamp(g.ox,-70,70);g.oy+=16*pace}
+   const cr=g.al.find(a=>a.c&&a.alive);if(cr&&pos(cr).y>SH-170){g.wave.done=true;hurt();R.answer(g.wave.it,false,'Too slow!');g.reveal=g.wave.it.ci;g.next=2}
+   g.fireT-=dt;if(g.fireT<=0){const sh=pick(g.al.filter(a=>a.alive));if(sh){const p=pos(sh);g.eb.push({x:p.x,y:p.y+16,v:230*pace})}g.fireT=(.9+Math.random()*.9)/pace}}
+  for(const b of g.bul){b.y-=720*dt;for(const a of g.al){if(!a.alive||b.hit)continue;const p=pos(a),hw=a.c?44:22,hh=a.c?22:16;if(Math.abs(b.x-p.x)<hw&&Math.abs(b.y-p.y)<hh){b.hit=1;a.alive=false;
+    if(!a.c){R.score+=10;boom(g.P,p.x,p.y,a.row?'#ff4fa3':'#3ee6ff',14,180);beep(300,.04);continue}
+    if(g.wave.done){R.score+=20;boom(g.P,p.x,p.y,'#a7afd8',20);continue}
+    g.wave.done=true;if(a.ok){g.cleared++;R.score+=150+R.streak*15;R.answer(g.wave.it,true);boom(g.P,p.x,p.y,['#c6ff4a','#fff','#3ee6ff'],50,360);g.al.forEach(o=>{if(o.alive){o.alive=false;const q=pos(o);boom(g.P,q.x,q.y,'#ffb84a',10,160)}});g.next=1.2;beep(1000,.12)}
+    else{boom(g.P,p.x,p.y,['#ff5a6b','#ffb84a'],40,300);hurt();R.answer(g.wave.it,false);g.reveal=g.wave.it.ci;g.next=2.2}}}}
+  g.bul=g.bul.filter(b=>!b.hit&&b.y>-20);
+  for(const e of g.eb){e.y+=e.v*dt;if(!e.hit&&e.y>SH-20&&e.y<SH+20&&Math.abs(e.x-g.x)<26){e.hit=1;hurt()}}g.eb=g.eb.filter(e=>!e.hit&&e.y<H+20);
+  if(g.wave.done&&!g.over){g.next-=dt;if(g.next<=0)wave()}g.P=stepP(g.P,dt,0)};
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*20*g.shake,(Math.random()-.5)*20*g.shake);
+  let gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#02030a');gr.addColorStop(1,'#140a35');c.fillStyle=gr;c.fillRect(-20,-20,W+40,H+40);
+  gr=c.createRadialGradient(760,140,10,760,140,260);gr.addColorStop(0,'rgba(255,79,163,.25)');gr.addColorStop(1,'rgba(255,79,163,0)');c.fillStyle=gr;c.fillRect(0,0,W,H);
+  ST.forEach(s=>{c.fillStyle=s.s>1?'#fff':'rgba(255,255,255,.6)';c.fillRect(s.x,s.y,s.s,s.s*2)});
+  c.fillStyle='#2a1f5a';c.beginPath();c.arc(90,H+120,220,0,6.283);c.fill();c.strokeStyle='rgba(62,230,255,.4)';c.lineWidth=3;c.stroke();
+  for(const a of g.al){if(!a.alive)continue;const p=pos(a);
+   if(!a.c){c.fillStyle=a.row?'#ff4fa3':'#3ee6ff';const f=Math.floor(g.t*3)%2;INV.forEach((r,j)=>{for(let i=0;i<10;i++)if(r[i]==='X'&&!(f&&j===7))c.fillRect(p.x-17+i*3.5,p.y-14+j*3.5,3.5,3.5)});continue}
+   const good=g.reveal===a.k;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(p.x,p.y+26,34,6,0,0,6.283);c.fill();
+   c.fillStyle=good?'#c6ff4a':'#8a92c8';c.beginPath();c.ellipse(p.x,p.y+4,46,15,0,0,6.283);c.fill();c.fillStyle=good?'#e8ffd6':'#bfe6ff';c.beginPath();c.ellipse(p.x,p.y-6,20,14,0,Math.PI,0);c.fill();
+   for(let i=-2;i<=2;i++){c.fillStyle=Math.floor(g.t*6+i)%2?'#ffe066':'#ff4fa3';c.beginPath();c.arc(p.x+i*15,p.y+6,3,0,6.283);c.fill()}
+   label(c,a.txt,p.x,p.y-48,{size:15,maxW:190,bd:good?'#c6ff4a':'#3ee6ff'})}
+  for(const b of g.bul){c.fillStyle='#c6ff4a';c.fillRect(b.x-2,b.y-10,4,14)}for(const e of g.eb){c.fillStyle='#ff4fa3';c.fillRect(e.x-3,e.y-6,6,12)}
+  const sx=g.x,sy=SH;c.fillStyle='rgba(255,180,80,'+(.6+Math.random()*.4)+')';c.beginPath();c.moveTo(sx-8,sy+14);c.lineTo(sx,sy+26+Math.random()*10);c.lineTo(sx+8,sy+14);c.fill();
+  c.fillStyle='#3ee6ff';c.beginPath();c.moveTo(sx,sy-24);c.lineTo(sx+26,sy+14);c.lineTo(sx+8,sy+8);c.lineTo(sx-8,sy+8);c.lineTo(sx-26,sy+14);c.closePath();c.fill();c.fillStyle='#0b0d1c';c.beginPath();c.ellipse(sx,sy-4,5,9,0,0,6.283);c.fill();
+  drawP(c,g.P);if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(-20,-20,W+40,H+40)}c.restore();
+  for(let i=0;i<3;i++){c.fillStyle=i<g.sh?'#3ee6ff':'rgba(255,255,255,.15)';const x=24+i*30,y=H-22;c.beginPath();c.moveTo(x,y-12);c.lineTo(x+11,y+6);c.lineTo(x-11,y+6);c.fill()}
+  nt(c,'WAVE '+g.wn,W-20,H-20,18,'#a7afd8','right')};
+ return g}
+
+/* ---------- 9. Maze Muncher: maze chase ---------- */
+function gMaze(R){const MZ=["###################","#........#........#","#.##.###.#.###.##.#","#.................#","#.##.#.#####.#.##.#","#....#...#...#....#","####.###.#.###.####","#.................#","#.##.###.#.###.##.#","#........#........#","###################"];
+ const C=48,OX=(W-19*C)/2,OY=(H-11*C)/2,DIR={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]},OPPd={L:'R',R:'L',U:'D',D:'U'},GS=[[1,1],[17,1],[1,9],[17,9]],GC=['#ff5a6b','#ff4fa3','#ffb84a','#a98bff'];
+ const open=(x,y)=>y>=0&&y<11&&x>=0&&x<19&&MZ[y][x]!=='#';
+ const g={over:false,t:0,lives:3,dots:new Set(),pl:null,gh:[],fr:0,q:null,ans:[],P:[],flash:0,eaten:0,ready:1.2};
+ const nG=()=>Math.min(4,2+Math.round(((R.pace||1)-1)/.12));
+ function reset(){g.pl={x:9,y:7,tx:9,ty:7,p:0,mv:false,dir:null,nd:null};g.gh=GS.slice(0,nG()).map(([x,y],i)=>({x,y,tx:x,ty:y,p:0,mv:false,dir:null,i,dead:0,hx:x,hy:y}));g.ready=1.2}
+ function fill(){g.dots=new Set();for(let y=0;y<11;y++)for(let x=0;x<19;x++)if(open(x,y))g.dots.add(x+','+y)}
+ function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);const cells=[];for(let y=0;y<11;y++)for(let x=0;x<19;x++)if(open(x,y)&&Math.abs(x-g.pl.x)+Math.abs(y-g.pl.y)>=6)cells.push([x,y]);
+  g.ans=[];for(const [x,y] of shuffle(cells)){if(g.ans.every(a=>Math.abs(a.x-x)+Math.abs(a.y-y)>=4))g.ans.push({x,y,k:g.ans.length});if(g.ans.length===4)break}}
+ reset();fill();placeQ();
+ const ppos=e=>({x:OX+(e.x+(e.tx-e.x)*e.p)*C+C/2,y:OY+(e.y+(e.ty-e.y)*e.p)*C+C/2});
+ function step(e,sp,dt,choose,arrive){if(e.mv){e.p+=sp*dt;if(e.p>=1){e.x=e.tx;e.y=e.ty;e.p=0;e.mv=false;arrive&&arrive(e)}}if(!e.mv){const d=choose(e);if(d){e.dir=d;e.tx=e.x+DIR[d][0];e.ty=e.y+DIR[d][1];e.mv=true}}}
+ function lose(){g.lives--;g.flash=1;beep(110,.4,'sawtooth');if(g.lives<=0){g.over=true;return}reset()}
+ g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);g.P=stepP(g.P,dt,0);const m=I.q.shift();const pl=g.pl;
+  if(m)pl.nd=m;else for(const d of ['L','R','U','D'])if(I.keys[d])pl.nd=d;
+  if(g.ready>0){g.ready-=dt;return}g.fr=Math.max(0,g.fr-dt);
+  if(pl.mv&&pl.nd&&pl.nd===OPPd[pl.dir]){[pl.x,pl.tx]=[pl.tx,pl.x];[pl.y,pl.ty]=[pl.ty,pl.y];pl.p=1-pl.p;pl.dir=pl.nd}
+  step(pl,5.4,dt,e=>{if(e.nd&&open(e.x+DIR[e.nd][0],e.y+DIR[e.nd][1]))return e.nd;if(e.dir&&open(e.x+DIR[e.dir][0],e.y+DIR[e.dir][1]))return e.dir;return null},e=>{
+   const k=e.x+','+e.y;if(g.dots.delete(k)){R.score+=5;if(!g.dots.size){fill();R.score+=300;beep(1200,.15)}}
+   const a=g.ans.find(a=>a.x===e.x&&a.y===e.y);if(a){const ok=a.k===g.q.ci;const p=ppos(e);if(ok){g.eaten++;g.fr=6;R.score+=150+R.streak*15;R.answer(g.q,true);boom(g.P,p.x,p.y,['#c6ff4a','#3ee6ff','#fff'],40,260);beep(1000,.12);placeQ()}else{R.answer(g.q,false);boom(g.P,p.x,p.y,['#ff5a6b','#ffb84a'],40,260);lose();if(!g.over)placeQ()}}});
+  const tgt=g.pl;for(const gh of g.gh){if(gh.dead>0){gh.dead-=dt;continue}const sp=(g.fr>0?2.6:3.5)*(R.pace||1);
+   step(gh,sp,dt,e=>{const opts=Object.keys(DIR).filter(d=>open(e.x+DIR[d][0],e.y+DIR[d][1]));let c2=opts.filter(d=>d!==OPPd[e.dir]);if(!c2.length)c2=opts;if(Math.random()<.22)return pick(c2);
+    const sc=d=>Math.abs(e.x+DIR[d][0]-tgt.x)+Math.abs(e.y+DIR[d][1]-tgt.y);return c2.sort((a,b)=>g.fr>0?sc(b)-sc(a):sc(a)-sc(b))[0]})}
+  const pp=ppos(pl);for(const gh of g.gh){if(gh.dead>0)continue;const q=ppos(gh);if(Math.hypot(q.x-pp.x,q.y-pp.y)<C*.6){if(g.fr>0){gh.dead=3;R.score+=200;boom(g.P,q.x,q.y,GC[gh.i],24,220);beep(700,.1);Object.assign(gh,{x:gh.hx,y:gh.hy,tx:gh.hx,ty:gh.hy,p:0,mv:false,dir:null})}else{lose();break}}}};
+ g.draw=c=>{c.fillStyle='#04050d';c.fillRect(0,0,W,H);
+  for(let y=0;y<11;y++)for(let x=0;x<19;x++){if(MZ[y][x]!=='#')continue;const X=OX+x*C,Y=OY+y*C;c.fillStyle='#0d1640';c.fillRect(X,Y,C,C);c.strokeStyle='#3e6bff';c.lineWidth=2;
+   if(!open(x,y-1)&&y>0);else{c.beginPath();c.moveTo(X,Y+1);c.lineTo(X+C,Y+1);c.stroke()}if(y<10&&open(x,y+1)){c.beginPath();c.moveTo(X,Y+C-1);c.lineTo(X+C,Y+C-1);c.stroke()}if(x>0&&open(x-1,y)){c.beginPath();c.moveTo(X+1,Y);c.lineTo(X+1,Y+C);c.stroke()}if(x<18&&open(x+1,y)){c.beginPath();c.moveTo(X+C-1,Y);c.lineTo(X+C-1,Y+C);c.stroke()}}
+  c.fillStyle='#ffe6b0';g.dots.forEach(k=>{const [x,y]=k.split(',').map(Number);if(g.ans.some(a=>a.x===x&&a.y===y))return;c.fillRect(OX+x*C+C/2-3,OY+y*C+C/2-3,6,6)});
+  for(const a of g.ans){const X=OX+a.x*C+C/2,Y=OY+a.y*C+C/2,p=1+Math.sin(g.t*6+a.k)*.1;c.shadowColor=LCOL[a.k];c.shadowBlur=18;c.fillStyle=LCOL[a.k];c.beginPath();c.arc(X,Y,17*p,0,6.283);c.fill();c.shadowBlur=0;c.fillStyle='#04050d';c.font='800 17px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(LET[a.k],X,Y+1)}
+  for(const gh of g.gh){if(gh.dead>0)continue;const q=ppos(gh),fr=g.fr>0,fl=fr&&g.fr<1.5&&Math.floor(g.t*8)%2;c.fillStyle=fr?(fl?'#fff':'#3e6bff'):GC[gh.i];c.beginPath();for(let i=0;i<16;i++){const an=i/16*6.283+g.t*2,r=i%2?14:20+(fr?Math.sin(g.t*10+i)*2:0);c.lineTo(q.x+Math.cos(an)*r,q.y+Math.sin(an)*r)}c.fill();
+   c.fillStyle='#fff';c.beginPath();c.arc(q.x-6,q.y-3,5,0,6.283);c.arc(q.x+6,q.y-3,5,0,6.283);c.fill();c.fillStyle='#111';const dd=DIR[gh.dir]||[0,0];c.beginPath();c.arc(q.x-6+dd[0]*2,q.y-3+dd[1]*2,2.4,0,6.283);c.arc(q.x+6+dd[0]*2,q.y-3+dd[1]*2,2.4,0,6.283);c.fill()}
+  const p=ppos(g.pl),dd=DIR[g.pl.dir]||[1,0];c.fillStyle='#3ee6ff';rr(c,p.x-17,p.y-15,34,32,9);c.fill();c.fillStyle='#ffe066';c.fillRect(p.x-2,p.y-24,4,9);c.beginPath();c.arc(p.x,p.y-25,4,0,6.283);c.fill();
+  c.fillStyle='#0b0d1c';c.fillRect(p.x-9+dd[0]*4,p.y-6+dd[1]*3,6,7);c.fillRect(p.x+3+dd[0]*4,p.y-6+dd[1]*3,6,7);c.fillRect(p.x-7,p.y+7,14,3);
+  drawP(c,g.P);if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(0,0,W,H)}
+  hearts(c,g.lives,3,W-110,H-34);if(g.ready>0)nt(c,'READY!',W/2,OY+7*C+C/2+2,26,'#ffe066');if(g.fr>0)nt(c,'BUGS SCARED '+Math.ceil(g.fr),W/2,OY+3*C+C/2+2,18,'#3ee6ff')};
+ return g}
+
+/* ---------- 10. Data Ninja: slicing game ---------- */
+function gNinja(R){const g={over:false,t:0,lives:3,items:[],halves:[],P:[],trail:[],q:null,wait:.4,done:true,slices:0,flash:0,prev:null,started:false};
+ function volley(){g.q=R.deck.next(4);R.ask(g.q,['1','2','3','4'],LCOL);g.done=false;const sp=Math.sqrt(R.pace||1);
+  g.items=shuffle([0,1,2,3]).map((k,j)=>({k,txt:g.q.opts[k],ok:k===g.q.ci,x:150+j*220+(Math.random()-.5)*50,y:H+60,vx:(Math.random()-.5)*50,vy:-(545+Math.random()*45)*sp,d:j*.5/sp,alive:true,r:48,dud:false}))}
+ function lose(){g.lives--;g.flash=1;beep(110,.3,'sawtooth');if(g.lives<=0)g.over=true}
+ function slice(it){if(!it.alive||it.d>0||it.y>H+40)return;it.alive=false;const col=LCOL[it.k];g.halves.push({x:it.x-8,y:it.y,vx:-120,vy:-80,rot:0,vr:-4,col,s:-1},{x:it.x+8,y:it.y,vx:120,vy:-60,rot:0,vr:4,col,s:1});boom(g.P,it.x,it.y,col,26,260);beep(500,.05,'triangle');
+  if(g.done){R.score+=5;return}g.done=true;g.items.forEach(i=>{if(i.d>0)i.alive=false});
+  if(it.ok){g.slices++;R.score+=120+R.streak*15;R.answer(g.q,true);g.items.forEach(i=>{if(i.alive)i.dud=true});g.wait=.8;beep(1000,.1)}
+  else{lose();R.answer(g.q,false);g.items.forEach(i=>{if(i.alive&&!i.ok)i.dud=true});g.wait=1.8}}
+ const segHit=(a,b,it)=>{const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=clamp(((it.x-a.x)*dx+(it.y-a.y)*dy)/l,0,1);return Math.hypot(a.x+dx*t-it.x,a.y+dy*t-it.y)<it.r};
+ g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);const pace=R.pace||1;
+  if(g.wait>0){g.wait-=dt;if(g.wait<=0){if(g.items.some(i=>i.alive&&!i.dud&&i.d<=0&&i.y<H+60))g.wait=.1;else volley()}}
+  for(const it of g.items){if(it.d>0){it.d-=dt;continue}it.vy+=380*pace*dt;it.x+=it.vx*dt;it.y+=it.vy*dt}
+  if(I.down&&I.px!=null){const cur={x:I.px,y:I.py,t:.22};g.trail.push(cur);if(g.prev)for(const it of g.items)if(it.alive&&it.d<=0&&segHit(g.prev,cur,it))slice(it);g.prev=cur}else g.prev=null;
+  if(I.tapPtr&&I.px!=null)for(const it of g.items)if(it.alive&&it.d<=0&&Math.hypot(it.x-I.px,it.y-I.py)<it.r)slice(it);
+  if(I.num){const it=g.items.find(i=>i.k===I.num-1);if(it)slice(it)}
+  g.trail.forEach(p=>p.t-=dt);g.trail=g.trail.filter(p=>p.t>0);
+  if(!g.done){const c=g.items.find(i=>i.ok);if(c&&c.alive&&c.d<=0&&c.vy>0&&c.y>H+50){g.done=true;c.alive=false;lose();R.answer(g.q,false,'Missed it!');g.items.forEach(i=>{if(i.alive)i.dud=true});g.wait=1.6}}
+  for(const h of g.halves){h.vy+=600*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=h.vr*dt}g.halves=g.halves.filter(h=>h.y<H+80);g.P=stepP(g.P,dt,500)};
+ g.draw=c=>{let gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a0f2e');gr.addColorStop(1,'#0a1a24');c.fillStyle=gr;c.fillRect(0,0,W,H);
+  for(let i=0;i<9;i++){const x=40+i*115;c.fillStyle='rgba(74,217,160,.07)';c.fillRect(x,0,26,H);for(let y=40;y<H;y+=90){c.fillStyle='rgba(74,217,160,.12)';c.fillRect(x-2,y,30,4)}}
+  for(const h of g.halves){c.save();c.translate(h.x,h.y);c.rotate(h.rot);c.fillStyle=h.col;c.beginPath();c.arc(0,0,44,h.s>0?-Math.PI/2:Math.PI/2,h.s>0?Math.PI/2:Math.PI*1.5);c.fill();c.fillStyle='rgba(255,255,255,.5)';c.fillRect(-2,-44,4,88);c.restore()}
+  for(const it of g.items){if(!it.alive||it.d>0)continue;c.globalAlpha=it.dud?.35:1;const reveal=g.done&&it.ok;
+   const r=c.createRadialGradient(it.x-14,it.y-16,6,it.x,it.y,it.r);r.addColorStop(0,'#fff');r.addColorStop(.25,LCOL[it.k]);r.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=r;c.beginPath();c.arc(it.x,it.y,it.r,0,6.283);c.fill();
+   if(reveal){c.strokeStyle='#c6ff4a';c.lineWidth=5;c.stroke()}c.fillStyle='#0b0d1c';c.beginPath();c.arc(it.x-it.r+8,it.y-it.r+8,13,0,6.283);c.fill();c.fillStyle=LCOL[it.k];c.font='800 14px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(it.k+1),it.x-it.r+8,it.y-it.r+9);
+   label(c,it.txt,it.x,it.y+4,{size:15,maxW:170,bd:reveal?'#c6ff4a':LCOL[it.k]});c.globalAlpha=1}
+  if(g.trail.length>1){c.lineCap='round';for(let i=1;i<g.trail.length;i++){const a=g.trail[i-1],b=g.trail[i];c.strokeStyle=`rgba(255,255,255,${b.t*4})`;c.lineWidth=2+b.t*30;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}
+  drawP(c,g.P);if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(0,0,W,H)}hearts(c,g.lives,3);
+  if(!g.items.length)nt(c,'SWIPE OR TAP THE RIGHT ANSWER · KEYS 1–4',W/2,H/2,22,'#4ad9a0')};
+ return g}
+
+const ENG2=[
+ {id:'fight',name:'Byte Fighter',genre:'1v1 fighting game',desc:'Each move is an answer. Pick right to land combos; pick wrong and the virus hits back.',ctrl:'Keys 1–4, click a move, or arrows + Space.',pad:'',make:gFight,test:(R,g)=>g.kos>=3,bid:'fight'},
+ {id:'galaxy',name:'Galaxy Defender',genre:'Space shooter',desc:'Four motherships carry answers. Blast the right one before the fleet lands.',ctrl:'Left/Right to move, Space or tap to fire.',pad:'lrfire',make:gGalaxy,test:(R,g)=>g.cleared>=10,bid:'galaxy'},
+ {id:'maze',name:'Maze Muncher',genre:'Maze chase',desc:'Grab the right letter to scare the bugs, then chase them down.',ctrl:'Arrow keys or buttons.',pad:'dir',make:gMaze,test:(R,g)=>g.eaten>=10,bid:'maze'},
+ {id:'ninja',name:'Data Ninja',genre:'Slicing game',desc:'Answers fly up. Slice the right one and leave the rest.',ctrl:'Swipe or click to slice, or keys 1–4.',pad:'',make:gNinja,test:(R,g)=>g.slices>=12,bid:'ninja'}];
+const ENG=['fight','strike','race','galaxy','pens','ninja','maze','city','mine','snake'].map(id=>ENG1.concat(ENG2).find(e=>e.id===id));
+
 /* ===== TEACHER SETTINGS ===== */
 const LOG_URL='https://script.google.com/macros/s/AKfycbyXMokOzS51MvkCZ52PjY2CMfEEYbW_URSNrneAkc26rfEQpETX2cGTsKgoGdWyyZrPbg/exec';                  // paste your Year 11 Google Apps Script web app URL here (ends in /exec)
 const GROUPS=['11A','11B','11C'];  // suggestions for the Group box; pupils can type their own
-const UNLOCK=[0,6,15,30];          // right answers in a topic needed to unlock games 1–4
+const UNLOCK=[0,0,8,16,28,40];    // right answers in a topic needed to unlock games 1–6
+const PROMOTE=[8,10];              // level up after 8 right out of the last 10 at that level
 /* ============================ */
 const KEY='bytearena-j277-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const def=()=>({name:'',group:'',exams:[],v2:0,xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
+const def=()=>({name:'',group:'',exams:[],v2:0,tl:{},th:{},xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
 let S=def();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let AC=null;
 function beep(f=440,d=.08,type='square'){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const APP_VERSION='2026-12-07d';
+const APP_VERSION='2026-12-07e';
 /* stable question ids: based on the question text, so adding or reordering questions never breaks old data */
 const hid=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
 const qid=(t,q)=>t.id+'-'+hid(q[0]);
@@ -957,58 +1290,71 @@ const BADGES=[
 ['p1','Paper 1 Pro','50% mastery in every Paper 1 topic','#5aa8ff','P1'],
 ['p2','Paper 2 Pro','50% mastery in every Paper 2 topic','#ff7ad9','P2'],
 ['gold','Gold Standard','100% mastery in any topic','#ffd84a','Au'],
-['lvl10','Veteran','Reach level 10','#c6ff4a','10']];
+['lvl10','Veteran','Reach level 10','#c6ff4a','10'],
+['fight','Knockout Artist','3 K.O.s in one Byte Fighter match','#ff5a6b','KO'],
+['galaxy','Space Ace','Clear 10 waves in Galaxy Defender','#3ee6ff','GD'],
+['maze','Maze Master','10 right letters in Maze Muncher','#ffe066','MM'],
+['ninja','Slice of Genius','12 right slices in Data Ninja','#4ad9a0','DN'],
+['elite','Elite','Reach Level 4 in any topic','#c6ff4a','L4']];
 
 /* ---------- progress helpers ---------- */
 const lvl=()=>1+Math.floor(S.xp/200);
-function tstat(t){const st=S.stats[t.id]||{};let r=0,w=0,m=0;t.qs.forEach(q=>{const s=st[qid(t,q)];if(s){r+=s[0];w+=s[1];if(s[2]===1)m++}});return{r,w,n:r+w,m,pct:Math.round(m/t.qs.length*100),acc:r+w?Math.round(r/(r+w)*100):0}}
+const itemsOf=t=>t.qs.map(x=>({id:qid(t,x),q:x[0],a:x[1],w:x[2],e:x[3],lv:x[4]||1})).concat(GEN.filter(g=>g.t===t.id).map(g=>({id:g.id,gen:g,lv:g.lv,q:g.title})));
+function tstat(t){const st=S.stats[t.id]||{},its=itemsOf(t);let r=0,w=0,m=0;its.forEach(q=>{const s=st[q.id];if(s){r+=s[0];w+=s[1];if(s[2]===1)m++}});return{r,w,n:r+w,m,tot:its.length,pct:Math.round(m/its.length*100),acc:r+w?Math.round(r/(r+w)*100):0}}
+/* each topic has a level (1–4) saved for the pupil; it rises after 8 right out of the last 10 at that level */
+function tlevel(t){if(S.tl[t.id]==null){const st=S.stats[t.id]||{},L1=itemsOf(t).filter(i=>i.lv===1);S.tl[t.id]=L1.filter(i=>st[i.id]&&st[i.id][2]===1).length/L1.length>=.8?2:1}return S.tl[t.id]}
+function lprog(t){const lv=tlevel(t),h=((S.th[t.id]||{})[Math.min(lv,3)])||[];return{lv,n:h.length,r:h.reduce((a,b)=>a+b,0)}}
 const medal=p=>p>=100?3:p>=75?2:p>=50?1:0;
 const medals=p=>`<span class="med" aria-label="${['No','Bronze','Silver','Gold'][medal(p)]} medal">${[1,2,3].map(i=>`<span class="${medal(p)>=i?'on'+i:''}"></span>`).join('')}</span>`;
 function toast(m,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3600)}
 function award(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x[0]===id);toast('Badge unlocked: '+b[1],'b');beep(784,.1);setTimeout(()=>beep(1175,.15),110);save()}
 function addXP(n){const b=lvl();S.xp+=n;if(lvl()>b){toast('Level up! Level '+lvl());beep(1200,.12)}if(lvl()>=10)award('lvl10')}
-function checkMastery(){const ps=[1,2].map(p=>TOPICS.filter(t=>t.paper===p).every(t=>tstat(t).pct>=50));if(ps[0])award('p1');if(ps[1])award('p2');if(TOPICS.some(t=>tstat(t).pct>=100))award('gold');if(Object.keys(S.played).length>=5)award('explore')}
+function checkMastery(){const ps=[1,2].map(p=>TOPICS.filter(t=>t.paper===p).every(t=>tstat(t).pct>=50));if(ps[0])award('p1');if(ps[1])award('p2');if(TOPICS.some(t=>tstat(t).pct>=100))award('gold');if(TOPICS.some(t=>(S.tl[t.id]||1)>=4))award('elite');if(Object.keys(S.played).length>=5)award('explore')}
 const curTopic=()=>TOPICS.find(t=>t.id===S.topic);
-const gamesFor=t=>{const i=TOPICS.indexOf(t);return[0,1,2,3].map(k=>ENG[(i+k)%ENG.length])};
+const gamesFor=t=>{const i=TOPICS.indexOf(t);return[0,1,2,3,4,5].map(k=>ENG[(i*3+k)%ENG.length])};
 
 /* ---------- adaptive question deck ---------- */
-/* Questions come in 3 levels. A run starts at the level the pupil has earned in this topic,
-   moves up after 4 right in a row and drops back after 2 wrong in a row. */
-function makeDeck(t){const items=t.qs.map(x=>({id:qid(t,x),q:x[0],a:x[1],w:x[2],e:x[3],lv:x[4]||1})),pools={},recent=[];
- const refill=lv=>{const st=S.stats[t.id]||{};pools[lv]=items.filter(it=>it.lv===lv).map(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;return{it,k:Math.random()*wt}}).sort((a,b)=>b.k-a.k).map(o=>o.it)};
- const st=S.stats[t.id]||{},share=lv=>{const L=items.filter(i=>i.lv===lv);return L.length?L.filter(i=>st[i.id]&&st[i.id][2]===1).length/L.length:0};
- const d={level:share(2)>=.6?3:share(1)>=.6?2:1,
-  next(n=4){let lv=d.level;if(!items.some(i=>i.lv===lv))lv=1;if(!pools[lv]||!pools[lv].length)refill(lv);let it=pools[lv].shift();if(recent.includes(it.id)&&pools[lv].length){pools[lv].push(it);it=pools[lv].shift()}recent.push(it.id);if(recent.length>4)recent.shift();
-   const opts=shuffle([it.a,...shuffle(it.w.slice()).slice(0,n-1)]);return{...it,opts,ci:opts.indexOf(it.a)}}};
+/* The deck serves questions at the topic's level, with about 1 in 5 from the level below for review.
+   Questions are not repeated until the whole level has been used; generators make new numbers every time. */
+function makeDeck(t){const items=itemsOf(t),pools={},recent=[];
+ const refill=lv=>{const st=S.stats[t.id]||{};const L=items.filter(it=>it.lv===lv);const list=[];L.forEach(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;list.push({it,k:Math.random()*wt});if(it.gen){list.push({it,k:Math.random()*wt});list.push({it,k:Math.random()*wt})}});pools[lv]=list.sort((a,b)=>b.k-a.k).map(o=>o.it)};
+ const d={level:tlevel(t),recover:0,
+  next(n=4){let lv=Math.min(d.level,3);if(d.recover&&lv>1){lv--;d.recover=0}else if(lv>1&&Math.random()<.2)lv--;if(!items.some(i=>i.lv===lv))lv=1;
+   if(!pools[lv]||!pools[lv].length)refill(lv);let it=pools[lv].shift(),tries=0;while(!it.gen&&recent.includes(it.id)&&pools[lv].length&&tries++<pools[lv].length){pools[lv].push(it);it=pools[lv].shift()}
+   recent.push(it.id);if(recent.length>12)recent.shift();
+   let q=it;if(it.gen){const o=it.gen.make();q={id:it.id,lv:it.lv,q:o.q,a:o.a,w:o.w,e:o.e}}
+   const opts=shuffle([q.a,...shuffle(q.w.slice()).slice(0,n-1)]);return{...q,opts,ci:opts.indexOf(q.a)}}};
  d.start=d.level;return d}
 
 /* ---------- a game run ---------- */
 let fbT=0;function fb(msg,cls=''){const e=$('#gfb');e.className='gfb '+cls;e.textContent=msg;clearTimeout(fbT);fbT=setTimeout(()=>{e.className='gfb';e.textContent='Pick the right answer to score.'},cls==='ok'?1800:5500)}
-const LVN=['','Level 1 · core','Level 2 · apply it','Level 3 · exam hard'];
-function newRun(t,E){const r={t,E,deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,best:0,missed:[],up:0,down:0,maxLv:1,
- ask(it,labels,cols){r.maxLv=Math.max(r.maxLv,it.lv);$('#gq').innerHTML=`<p><span class="lvl l${it.lv}">${LVN[it.lv]}</span>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
+const LVN=['','Level 1 · core','Level 2 · apply it','Level 3 · exam hard','Level 4 · elite'];
+function newRun(t,E){const deck=makeDeck(t);const r={t,E,deck,pace:1+(deck.level-1)*.12,score:0,correct:0,wrong:0,streak:0,best:0,missed:[],wrongRow:0,maxLv:deck.level,
+ ask(it,labels,cols){const shown=r.deck.level===4&&it.lv===3?4:it.lv;$('#gq').innerHTML=`<p><span class="lvl l${shown}">${LVN[shown]}</span>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
  answer(it,ok,note){const st=S.stats[t.id]||(S.stats[t.id]={}),s=st[it.id]||[0,0,0];
   const D=r.deck;let lvMsg='';
-  if(ok){r.correct++;r.streak++;r.best=Math.max(r.best,r.streak);s[0]++;s[2]=1;S.tc[t.id]=(S.tc[t.id]||0)+1;addXP(10*it.lv);award('first');if(r.streak>=10)award('streak');r.down=0;r.up++;
-   if(r.up>=4&&D.level<3){D.level++;r.up=0;lvMsg='  ·  Level up! '+LVN[D.level];beep(1200,.12)}
+  const th=S.th[t.id]||(S.th[t.id]={}),hist=th[it.lv]||(th[it.lv]=[]);hist.push(ok?1:0);if(hist.length>PROMOTE[1])hist.shift();
+  const cur=tlevel(t),h=th[Math.min(cur,3)]||[];
+  if(ok&&cur<4&&it.lv>=Math.min(cur,3)&&h.length>=PROMOTE[1]&&h.reduce((a,b)=>a+b,0)>=PROMOTE[0]){S.tl[t.id]=cur+1;D.level=cur+1;r.pace=1+cur*.12;r.maxLv=Math.max(r.maxLv,cur+1);if(cur+1<=3)th[cur+1]=[];lvMsg='  ·  LEVEL UP! '+t.code+' is now '+LVN[cur+1];toast(t.code+' '+LVN[cur+1]+' unlocked!','b');beep(1200,.15);setTimeout(()=>beep(1500,.2),140);log('level',{topic:t.code+' '+t.title,game:r.E.name,score:cur+1,extra:JSON.stringify({level:cur+1})})}
+  if(ok){r.correct++;r.streak++;r.wrongRow=0;r.best=Math.max(r.best,r.streak);s[0]++;s[2]=1;S.tc[t.id]=(S.tc[t.id]||0)+1;addXP(10*it.lv);award('first');if(r.streak>=10)award('streak');
    beep(660,.06);setTimeout(()=>beep(990,.08),70);fb('Correct: '+it.a+(r.streak>=3?`  ·  streak x${r.streak}`:'')+lvMsg,'ok')}
-  else{r.wrong++;r.streak=0;s[1]++;s[2]=0;r.up=0;r.down++;if(r.down>=2&&D.level>1){D.level--;r.down=0;lvMsg=' (Dropping to '+LVN[D.level]+'.)'}if(!r.missed.some(m=>m.id===it.id))r.missed.push(it);beep(170,.2);fb((note?note+' ':'')+'Answer: '+it.a+'. '+it.e+lvMsg,'bad')}
+  else{r.wrong++;r.streak=0;s[1]++;s[2]=0;r.wrongRow++;if(r.wrongRow>=2){D.recover=1;r.wrongRow=0}if(!r.missed.some(m=>m.id===it.id))r.missed.push(it);beep(170,.2);fb((note?note+' ':'')+'Answer: '+it.a+'. '+it.e,'bad')}
   st[it.id]=s;save()},
  flash(m){fb(m,'bad')}};return r}
 
 /* ---------- game engine ---------- */
 const cv=$('#gcv'),cx=cv.getContext('2d');let G=null,RUN=null,raf=0,last=0;
-const I={keys:{},q:[],tap:false,tapPtr:false,px:null,py:null,down:false};
+const I={keys:{},q:[],tap:false,tapPtr:false,px:null,py:null,down:false,num:0};
 function play(eid){const t=curTopic();if(!t)return;const E=ENG.find(e=>e.id===eid);RUN=newRun(t,E);G=E.make(RUN);
  S.played[t.id]=1;checkMastery();save();
  $('#gname').textContent=E.name+' · '+t.code;$('#gov').style.setProperty('--tc',t.col);$('#gend').hidden=true;fb('Pick the right answer to score.');
- Object.assign(I,{keys:{},q:[],tap:false,tapPtr:false,px:null,py:null,down:false});buildPad(E.pad);
+ Object.assign(I,{keys:{},q:[],tap:false,tapPtr:false,px:null,py:null,down:false,num:0});buildPad(E.pad);
  $('#gov').hidden=false;document.body.style.overflow='hidden';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if(G&&!G.ended){G.update(dt,I);if(G.over)endRun(false)}I.tap=false;I.tapPtr=false;if(G)G.draw(cx);
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if(G&&!G.ended){G.update(dt,I);if(G.over)endRun(false)}I.tap=false;I.tapPtr=false;I.num=0;if(G)G.draw(cx);
  $('#gscore').textContent=Math.floor(RUN.score);$('#gright').textContent=RUN.correct;$('#gwrong').textContent=RUN.wrong;if(!$('#gov').hidden)raf=requestAnimationFrame(loop)}
 function endRun(silent){if(!G||G.ended)return;G.ended=true;G.over=true;const r=RUN,n=r.correct+r.wrong,acc=n?Math.round(r.correct/n*100):0,sc=Math.floor(r.score),k=r.t.id+'|'+r.E.id,nb=sc>(S.best[k]||0);
  if(nb)S.best[k]=sc;addXP(Math.floor(sc/60));if(r.E.test(r,G))award(r.E.bid);checkMastery();save();
- if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(','),extra:JSON.stringify({mastery:tstat(r.t).pct,best:r.best,startLevel:r.deck.start,maxLevel:r.maxLv})});
+ if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(','),extra:JSON.stringify({mastery:tstat(r.t).pct,best:r.best,startLevel:r.deck.start,maxLevel:r.maxLv,level:tlevel(r.t)})});
  if(silent)return;const ge=$('#gend');
  ge.innerHTML=`<h2>${acc>=80?'Excellent run':acc>=60?'Good run':'Run over'}</h2><p class="meta">${esc(r.E.name)} · ${esc(r.t.code)} ${esc(r.t.title)}</p>
  <div class="kp"><div>Score<b>${sc}</b></div><div>Right<b>${r.correct}</b></div><div>Wrong<b>${r.wrong}</b></div><div>Accuracy<b>${acc}%</b></div><div>Best<b>${S.best[k]||0}</b></div><div>Top level<b>${r.maxLv}</b></div></div>
@@ -1018,16 +1364,16 @@ function endRun(silent){if(!G||G.ended)return;G.ended=true;G.over=true;const r=R
  ge.hidden=false;$('#gAgain').onclick=()=>play(r.E.id);$('#gBack').onclick=exitGame;$('#gAgain').focus()}
 function exitGame(){if(G&&!G.ended&&RUN&&RUN.correct+RUN.wrong>0)endRun(true);G=null;cancelAnimationFrame(raf);$('#gov').hidden=true;document.body.style.overflow='';renderAll()}
 function buildPad(type){const p=$('#pad');const b=(d,l,a)=>`<button data-d="${d}" aria-label="${a}">${l}</button>`;
- p.innerHTML=type==='lr'?b('L','◀','Steer left')+b('R','▶','Steer right'):type==='dir'?b('L','◀','Left')+b('U','▲','Up')+b('D','▼','Down')+b('R','▶','Right'):'';
- p.querySelectorAll('button').forEach(x=>{const d=x.dataset.d;x.addEventListener('pointerdown',e=>{e.preventDefault();I.keys[d]=true;I.q.push(d);I.px=null;I.tap=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>x.addEventListener(ev,()=>{I.keys[d]=false}))})}
+ p.innerHTML=type==='lr'?b('L','◀','Steer left')+b('R','▶','Steer right'):type==='lrfire'?b('L','◀','Move left')+`<button data-d="F" aria-label="Fire" style="width:auto;padding:0 26px;font:700 14px 'Chakra Petch',sans-serif">FIRE</button>`+b('R','▶','Move right'):type==='dir'?b('L','◀','Left')+b('U','▲','Up')+b('D','▼','Down')+b('R','▶','Right'):'';
+ p.querySelectorAll('button').forEach(x=>{const d=x.dataset.d;x.addEventListener('pointerdown',e=>{e.preventDefault();if(d==='F'){I.tap=true;I.tapPtr=false;I.keys.F=true;return}I.keys[d]=true;I.q.push(d);I.px=null;I.tap=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>x.addEventListener(ev,()=>{I.keys[d]=false}))})}
 const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();[I.px,I.py]=cpos(e);I.tap=true;I.tapPtr=true;I.down=true});
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||I.down)[I.px,I.py]=cpos(e)});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{I.down=false}));
 const KM={ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R',ArrowUp:'U',w:'U',W:'U',ArrowDown:'D',s:'D',S:'D'};
 window.addEventListener('keydown',e=>{if(!$('#iov').hidden&&e.key==='Escape'){closeIntel();return}if($('#gov').hidden)return;if(e.key===' '||e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='Escape'){exitGame();return}
- if(e.key===' '||e.key==='Enter'){if(!e.repeat){I.tap=true;I.tapPtr=false}return}const d=KM[e.key];if(d){I.keys[d]=true;I.px=null;if(!e.repeat||(RUN&&RUN.E.id==='mine'))I.q.push(d);if(I.q.length>3)I.q.shift()}});
-window.addEventListener('keyup',e=>{const d=KM[e.key];if(d)I.keys[d]=false});
+ if(/^[1-4]$/.test(e.key)){I.num=+e.key;return}if(e.key===' '||e.key==='Enter'){if(!e.repeat){I.tap=true;I.tapPtr=false}I.keys.F=true;return}const d=KM[e.key];if(d){I.keys[d]=true;I.px=null;if(!e.repeat||(RUN&&RUN.E.id==='mine'))I.q.push(d);if(I.q.length>3)I.q.shift()}});
+window.addEventListener('keyup',e=>{const d=KM[e.key];if(d)I.keys[d]=false;if(e.key===' '||e.key==='Enter')I.keys.F=false});
 $('#gexit').onclick=exitGame;
 
 /* ---------- logging to Google Sheets ---------- */
@@ -1045,19 +1391,19 @@ function renderTopics(){$('#joinBox').innerHTML=S.name?'':`<div class="join"><b 
  [1,2].forEach(p=>{$('#p'+p).innerHTML=TOPICS.filter(t=>t.paper===p).map(t=>{const s=tstat(t);return `<button class="tile" data-topic="${t.id}" style="--tc:${t.col}"><span class="code">${t.code}</span><b>${esc(t.title)}</b><span class="mbar"><i style="width:${s.pct}%"></i></span><span class="row"><span class="meta">${s.pct}% mastered · ${s.n} answered</span>${medals(s.pct)}</span></button>`}).join('')})}
 function renderArcade(){const t=curTopic();if(!t){$('#arcHead').innerHTML=`<h1>No topic chosen yet</h1><p class="lede">Pick a topic to load its arcade.</p><button class="btn" data-tab="topics">Choose a topic</button>`;$('#games').innerHTML='';return}
  const s=tstat(t),tc=S.tc[t.id]||0;
- $('#arcHead').innerHTML=`<div class="tban" style="--tc:${t.col}"><span class="code">${t.code}</span><div><h1>${esc(t.title)}</h1><div class="mbar" style="max-width:420px"><i style="width:${s.pct}%"></i></div><p class="meta" style="margin-top:6px">${s.pct}% mastered (${s.m}/${t.qs.length} questions) · accuracy ${s.acc}% · ${tc} right answers</p></div><div class="row"><button class="btn gh" id="intelB">Intel files</button><button class="btn gh" data-tab="topics">Change topic</button></div></div>`;
+ $('#arcHead').innerHTML=`<div class="tban" style="--tc:${t.col}"><span class="code">${t.code}</span><div><h1>${esc(t.title)}</h1><div class="mbar" style="max-width:420px"><i style="width:${s.pct}%"></i></div><p class="meta" style="margin-top:6px">${s.pct}% mastered (${s.m}/${s.tot} question types) · accuracy ${s.acc}% · ${tc} right answers</p>${(()=>{const L=lprog(t);return `<p style="margin:8px 0 0;font-weight:600"><span class="lvl l${L.lv}">${LVN[L.lv]}</span>${L.lv<4?`Next level: get ${PROMOTE[0]} of your last ${PROMOTE[1]} level-${Math.min(L.lv,3)} questions right. So far: <b>${L.r} / ${L.n}</b>`:'Top level reached: exam-hard questions at full speed.'}</p>`})()}</div><div class="row"><button class="btn gh" id="intelB">Intel files</button><button class="btn gh" data-tab="topics">Change topic</button></div></div>`;
  const gs=gamesFor(t);$('#games').innerHTML=gs.map((E,i)=>{const need=UNLOCK[i],open=tc>=need,best=S.best[t.id+'|'+E.id]||0;return `<article class="gcard" style="--tc:${t.col}"><div class="thumb"><canvas width="960" height="540" data-th="${E.id}"></canvas>${open?'':`<div class="lock"><div><span class="d">LOCKED</span>Get ${need} right answers in this topic to unlock<br><span class="meta">${tc} / ${need}</span></div></div>`}</div><div class="bd"><span class="genre">${E.genre}</span><h3>${E.name}</h3><p class="meta" style="color:var(--ink)">${E.desc}</p><p class="meta">${E.ctrl}</p><p class="meta">Best score: <b style="color:var(--cy)">${best}</b></p><button class="btn${open?'':' gh'}" ${open?`data-play="${E.id}"`:'disabled'}>${open?'Play':'Locked'}</button></div></article>`}).join('');
  const dummy={deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,ask(){},answer(){},flash(){}};
  $('#games').querySelectorAll('[data-th]').forEach(c=>{try{const E=ENG.find(e=>e.id===c.dataset.th);const g=E.make(dummy);g.draw(c.getContext('2d'))}catch(e){}});
  $('#intelB').onclick=()=>openIntel(t)}
-function openIntel(t,only){award('intel');const st=S.stats[t.id]||{};const list=t.qs.map(q=>({q,s:st[qid(t,q)]})).filter(x=>!only||(x.s&&x.s[2]===0));
- $('#ibox').innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="d" style="margin:0">Intel files: ${esc(t.code)} ${esc(t.title)}</h2><button class="btn sm gh" id="iclose">Close</button></div><p class="meta">Every question in this topic, with the answer and why. Tap one to open it.</p><div class="row" style="margin-top:10px"><button class="btn sm ${only?'gh':''}" id="iall">All (${t.qs.length})</button><button class="btn sm ${only?'':'gh'}" id="imiss">Ones I got wrong last time</button></div>
+function openIntel(t,only){award('intel');const st=S.stats[t.id]||{};const list=t.qs.map(q=>({q,s:st[qid(t,q)]})).concat(GEN.filter(g=>g.t===t.id).map(g=>{const o=g.make();return{q:['Practice set: '+g.title+'. Example: '+o.q,o.a,[],o.e+' (New numbers every time.)',g.lv],s:st[g.id]}})).filter(x=>!only||(x.s&&x.s[2]===0));
+ $('#ibox').innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="d" style="margin:0">Intel files: ${esc(t.code)} ${esc(t.title)}</h2><button class="btn sm gh" id="iclose">Close</button></div><p class="meta">Every question in this topic, with the answer and why. Tap one to open it.</p><div class="row" style="margin-top:10px"><button class="btn sm ${only?'gh':''}" id="iall">All (${itemsOf(t).length})</button><button class="btn sm ${only?'':'gh'}" id="imiss">Ones I got wrong last time</button></div>
  <div class="intel">${list.length?list.map(({q,s})=>`<details class="${s&&s[2]===0?'w':''}"><summary><span class="lvl l${q[4]||1}">L${q[4]||1}</span>${esc(q[0])}</summary><p><b>${esc(q[1])}</b>: ${esc(q[3])}</p></details>`).join(''):'<p class="meta">Nothing here yet. Questions you get wrong will appear here.</p>'}</div>`;
  $('#iov').hidden=false;$('#iclose').onclick=closeIntel;$('#iall').onclick=()=>openIntel(t,false);$('#imiss').onclick=()=>openIntel(t,true);$('#iclose').focus()}
 function closeIntel(){$('#iov').hidden=true}
 function report(){let r=0,w=0;TOPICS.forEach(t=>{const s=tstat(t);r+=s.r;w+=s.w});return `Byte Arena J277 progress\nPlayer: ${S.name||'-'} (${S.group||'-'})\nLevel ${lvl()} · ${S.xp} XP · accuracy ${r+w?Math.round(r/(r+w)*100):0}% over ${r+w} answers\n`+TOPICS.map(t=>{const s=tstat(t);return `${t.code} ${t.title}: ${s.pct}% mastered, ${s.acc}% accuracy (${s.n} answers)`}).join('\n')+`\nBadges: ${Object.keys(S.badges).length}/${BADGES.length}`}
 function renderProfile(){let r=0,w=0;TOPICS.forEach(t=>{const s=tstat(t);r+=s.r;w+=s.w});$('#profLede').textContent=`${S.name?S.name+', you are':'You are'} level ${lvl()} with ${r+w} answers and ${r+w?Math.round(r/(r+w)*100):0}% accuracy. Mastery counts questions whose most recent answer was right.`;
- $('#tstats').innerHTML=TOPICS.map(t=>{const s=tstat(t);return `<div class="st" style="--tc:${t.col}"><div class="row"><b>${t.code} ${esc(t.title)}</b>${medals(s.pct)}</div><div class="mbar"><i style="width:${s.pct}%"></i></div><div class="row"><span class="meta">${s.m}/${t.qs.length} mastered</span><span class="meta">${s.acc}% accuracy</span></div></div>`}).join('');
+ $('#tstats').innerHTML=TOPICS.map(t=>{const s=tstat(t);return `<div class="st" style="--tc:${t.col}"><div class="row"><b>${t.code} ${esc(t.title)}</b>${medals(s.pct)}</div><div class="mbar"><i style="width:${s.pct}%"></i></div><div class="row"><span class="lvl l${tlevel(t)}">${LVN[tlevel(t)]}</span><span class="meta">${s.m}/${s.tot} mastered</span><span class="meta">${s.acc}% accuracy</span></div></div>`}).join('');
  $('#badges').innerHTML=BADGES.map(([id,n,how,col,gl])=>`<div class="bdg ${S.badges[id]?'':'off'}"><div class="ic" style="background:${col}"><span>${esc(gl)}</span></div><b>${esc(n)}</b><small>${esc(how)}</small></div>`).join('');$('#rep').textContent=report()}
 function renderAll(){renderHeader();renderTopics();renderArcade();renderProfile()}
 
@@ -1092,7 +1438,7 @@ function renderDash(){const all=DATA,now=Date.now(),days=DF.days==='all'?Infinit
  <div class="kpis"><div class="kpi"><b>${plist.length}</b><span>pupils active</span></div><div class="kpi"><b>${runs.length}</b><span>games played</span></div><div class="kpi"><b>${tc+tw}</b><span>questions answered</span></div><div class="kpi"><b style="color:${accCol(tc+tw?tc/(tc+tw)*100:0)}">${tc+tw?Math.round(tc/(tc+tw)*100):0}%</b><span>accuracy</span></div></div>
  <div class="card" style="margin-top:18px"><h3>Pupils</h3><p class="meta" style="margin-bottom:8px">Click a pupil to see only their results.</p><div class="scroll"><table class="stack"><thead><tr><th>Pupil</th><th>Group</th><th>Last active</th><th class="n">Games</th><th class="n">Answered</th><th class="n">Accuracy</th><th class="n">Exam avg</th><th>Weakest topic</th></tr></thead><tbody>${plist.length?plist.map(p=>{const a=p.c+p.w?Math.round(p.c/(p.c+p.w)*100):0;return `<tr class="click" data-p="${esc(p.name+'|'+p.group)}"><td data-l="Pupil"><b>${esc(p.name)}</b></td><td data-l="Group">${esc(p.group)}</td><td data-l="Last active">${fdate(p.last)}</td><td class="n" data-l="Games">${p.runs}</td><td class="n" data-l="Answered">${p.c+p.w}</td><td class="n" data-l="Accuracy">${p.c+p.w?`<span class="pill" style="background:${accCol(a)};color:#0b0d1c">${a}%</span>`:'–'}</td><td class="n" data-l="Exam avg">${p.xmax?`<span class="pill" style="background:${accCol(p.xm/p.xmax*100)};color:#0b0d1c">${Math.round(p.xm/p.xmax*100)}%</span> <small class="meta">(${p.xn})</small>`:'–'}</td><td data-l="Weakest topic">${esc(weak(p))}</td></tr>`}).join(''):'<tr><td colspan="8" class="meta">No games or exams in this period.</td></tr>'}</tbody></table></div></div>
  <div class="dgrid" style="margin-top:18px"><div class="card"><h3>Accuracy by topic</h3>${TOPICS.map(t=>{const s=TS[t.code]||{c:0,w:0},n=s.c+s.w,a=n?Math.round(s.c/n*100):0;return `<div class="hb"><span>${t.code} ${esc(t.title)}</span><span class="tr"><i style="width:${n?a:0}%;background:${accCol(a)}"></i></span><span class="meta" style="text-align:right">${n?a+'%':'–'} <small>(${n})</small></span></div>`}).join('')}</div>
- <div class="card"><h3>Most missed questions</h3>${mlist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th class="n">Missed</th></tr></thead><tbody>${mlist.map(([id,n])=>{const x=QBYID[id],e=XBYID[id];return x?`<tr><td data-l="Question"><span class="meta">${x.t.code}</span> ${esc(x.q[0])}</td><td data-l="Answer">${esc(x.q[1])}</td><td class="n" data-l="Missed">${n}</td></tr>`:e?`<tr><td data-l="Question"><span class="meta">${e.topic.code} exam</span> ${esc(e.q)}</td><td data-l="Answer">${esc(e.ms[0])}…</td><td class="n" data-l="Missed">${n}</td></tr>`:''}).join('')}</tbody></table></div>`:'<p class="meta">No missed questions yet.</p>'}</div></div>
+ <div class="card"><h3>Most missed questions</h3>${mlist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th class="n">Missed</th></tr></thead><tbody>${mlist.map(([id,n])=>{const x=QBYID[id],e=XBYID[id],gq=GBYID[id];if(gq)return `<tr><td data-l="Question"><span class="meta">${gq.t==='arch'?'1.1':TOPICS.find(t=>t.id===gq.t).code} practice set</span> ${esc(gq.title)}</td><td data-l="Answer"><i>new numbers each time</i></td><td class="n" data-l="Missed">${n}</td></tr>`;return x?`<tr><td data-l="Question"><span class="meta">${x.t.code}</span> ${esc(x.q[0])}</td><td data-l="Answer">${esc(x.q[1])}</td><td class="n" data-l="Missed">${n}</td></tr>`:e?`<tr><td data-l="Question"><span class="meta">${e.topic.code} exam</span> ${esc(e.q)}</td><td data-l="Answer">${esc(e.ms[0])}…</td><td class="n" data-l="Missed">${n}</td></tr>`:''}).join('')}</tbody></table></div>`:'<p class="meta">No missed questions yet.</p>'}</div></div>
  <div class="card" style="margin-top:18px"><h3>Exam Hall attempts</h3><p class="meta" style="margin-bottom:8px">Pupils mark these themselves against the mark scheme, so treat them as a guide.</p><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Pupil</th><th>Paper / topic</th><th class="n">Marks</th><th class="n">%</th><th class="n">Time</th></tr></thead><tbody>${exams.slice().sort((a,b)=>b.t-a.t).slice(0,25).map(r=>{let ex={};try{ex=JSON.parse(r.extra||'{}')}catch(e){}return `<tr><td data-l="When">${fdate(r.t)}</td><td data-l="Pupil">${esc(r.name)} <span class="meta">${esc(r.group)}</span></td><td data-l="Paper / topic">${esc(r.topic)}</td><td class="n" data-l="Marks">${r.c} / ${r.c+r.w}</td><td class="n" data-l="%"><span class="pill" style="background:${accCol(r.acc)};color:#0b0d1c">${r.acc}%</span></td><td class="n" data-l="Time">${ex.mins!=null?ex.mins+' min':'–'}</td></tr>`}).join('')||'<tr><td colspan="6" class="meta">No exam attempts yet.</td></tr>'}</tbody></table></div></div>
  <div class="card" style="margin-top:18px"><h3>Recent games</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Pupil</th><th>Topic</th><th>Game</th><th class="n">Score</th><th class="n">Right / wrong</th><th class="n">Accuracy</th></tr></thead><tbody>${runs.slice().sort((a,b)=>b.t-a.t).slice(0,25).map(r=>`<tr><td data-l="When">${fdate(r.t)}</td><td data-l="Pupil">${esc(r.name)} <span class="meta">${esc(r.group)}</span></td><td data-l="Topic">${esc(r.topic)}</td><td data-l="Game">${esc(r.game)}</td><td class="n" data-l="Score">${r.score}</td><td class="n" data-l="Right / wrong">${r.c} / ${r.w}</td><td class="n" data-l="Accuracy">${r.acc}%</td></tr>`).join('')||'<tr><td colspan="7" class="meta">Nothing yet.</td></tr>'}</tbody></table></div></div>`;
  $('#fG').onchange=e=>{DF.group=e.target.value;DF.pupil='';renderDash()};$('#fP').onchange=e=>{DF.pupil=e.target.value;renderDash()};$('#fD').onchange=e=>{DF.days=e.target.value;renderDash()};
