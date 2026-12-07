@@ -193,6 +193,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(62,230,255,.06)}
 .ghud b{font-variant-numeric:tabular-nums}
 .gq{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--tc,#3ee6ff);border-radius:12px;padding:10px 14px;min-height:64px;display:grid;gap:6px;align-content:center}
 .gq p{margin:0;font-weight:700;font-size:clamp(15px,2vw,19px);line-height:1.3}
+.lvl{display:inline-block;font:700 12px Inter,sans-serif;border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px;color:#0b0d1c}.lvl.l1{background:#3ee6ff}.lvl.l2{background:#ffb84a}.lvl.l3{background:#ff4fa3}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opts span{background:#0a0d1d;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px}
 .opts span b{margin-right:6px}
@@ -455,6 +456,138 @@ const TOPICS=[
 ['Translator that does NOT create an executable file','Interpreter',['Compiler','Assembler','Linker'],'An interpreter translates each time the program runs.']]}
 ];
 TOPICS.forEach(t=>t.qs.forEach(q=>{if(!q[3])q[3]=q[0]+': '+q[1]+'.'}));
+
+/* ---------- harder questions: level 2 (apply) and level 3 (exam-hard). Format: [question, answer, [wrong], explanation, level] ---------- */
+const HARD={
+arch:[
+['A CPU runs at 3.2 GHz. Cycles per second?','3.2 billion',['3.2 million','3200','320 million'],'Giga = billion, so 3.2 GHz = 3.2 billion cycles per second.',2],
+['During fetch, the address in the PC is copied to the…','MAR',['MDR','ALU','Accumulator'],'The PC\'s address goes to the MAR so memory can be read.',2],
+['The instruction fetched from memory is placed in the…','MDR',['PC','ALU','Control Unit'],'Data or instructions coming from memory arrive in the MDR.',2],
+['Best upgrade for a program that uses only one core','Higher clock speed',['More cores','Bigger monitor','More USB ports'],'Single-threaded programs cannot use extra cores, but a faster clock helps.',2],
+['Why is cache faster to access than RAM?','Closer to/inside the CPU',['It is non-volatile','It is larger','It uses the internet'],'Cache is on or next to the CPU and uses faster memory.',2],
+['Single-threaded game: 2 cores @3 GHz or 4 cores @2 GHz?','2 cores @ 3 GHz',['4 cores @ 2 GHz','Both the same','Neither can run it'],'One thread uses one core, so the faster clock wins.',3],
+['Data from the MDR needed for a calculation goes to the…','ALU',['MAR','PC','Cache'],'The ALU performs the calculation, storing results in the accumulator.',3],
+['Von Neumann CPUs cannot fetch instruction and data together because…','Shared memory and bus',['Too few registers','There is no cache','The clock is too slow'],'Instructions and data share one memory and bus (the von Neumann bottleneck).',3],
+['Which is NOT an embedded system?','Desktop gaming PC',['Smart thermostat','Car ABS controller','Digital watch'],'A desktop PC is general purpose; the others have one dedicated job.',3],
+['When a program jumps to another instruction, the PC is…','Loaded with jump address',['Reset to 0','Cleared','Copied to the MDR'],'The PC is overwritten with the address to jump to.',3]],
+mem:[
+['Binary 10011010 in denary','154',['152','146','170'],'128 + 16 + 8 + 2 = 154.',2],
+['Denary 200 in hexadecimal','C8',['C2','8C','B8'],'200 = 12 × 16 + 8, and 12 is C.',2],
+['Hex 3F in denary','63',['36','48','61'],'3 × 16 + 15 = 63.',2],
+['0110 + 0101 in binary','1011',['1101','1001','0111'],'6 + 5 = 11, which is 1011.',2],
+['00011000 shifted left 2 places','01100000',['00000110','00110000','11000000'],'24 × 4 = 96 = 01100000.',2],
+['Bits of colour depth needed for 64 colours','6 bits',['8 bits','4 bits','64 bits'],'2⁶ = 64.',2],
+['Sound file size =','Rate × resolution × secs',['Rate + resolution','Pixels × colour depth','Rate ÷ seconds'],'Sample rate × bit depth × duration gives bits.',2],
+['10 s of sound, 1000 Hz, 8-bit samples. Size in bytes?','10 000 bytes',['80 000 bytes','1250 bytes','10 000 bits'],'10 × 1000 × 8 = 80 000 bits ÷ 8 = 10 000 bytes.',3],
+['Image 200 × 100 pixels, 2-bit colour. Size in bytes?','5000 bytes',['40 000 bytes','20 000 bytes','2500 bytes'],'200 × 100 × 2 = 40 000 bits ÷ 8 = 5000 bytes.',3],
+['Adding 1 bit to colour depth does what to the colours?','Doubles them',['Adds one','Halves them','No change'],'Each extra bit doubles the combinations.',3],
+['11001000 shifted right 3 places','00011001',['01100100','00110010','11001000'],'200 ÷ 8 = 25 = 00011001.',3],
+['Overflow happens when a result needs…','More than 8 bits',['Fewer bits','A hex digit','A negative sign'],'An 8-bit register cannot hold a 9th bit, so it overflows.',3],
+['How many GB in 4 TB (OCR uses 1000s)?','4000',['4096','400','40 000'],'1 TB = 1000 GB.',3],
+['Hex 1F + hex 01 =','20',['1G','30','2F'],'31 + 1 = 32, which is 20 in hex.',3]],
+net:[
+['Example of a wireless encryption standard','WPA2',['HTTP','DNS','MAC'],'WPA2/WPA3 encrypt Wi-Fi traffic.',2],
+['Hardware every device needs to join a network','NIC',['GPU','PSU','ROM'],'A Network Interface Card (often built in) connects the device.',2],
+['Protocol that checks packets arrive and resends lost ones','TCP',['IP','DNS','FTP'],'TCP manages reliable delivery; IP handles addressing and routing.',2],
+['Protocol that addresses and routes packets','IP',['TCP','SMTP','HTTP'],'IP gives packets their source and destination addresses.',2],
+['Fastest cable with no electrical interference','Fibre optic',['Copper cable','Wi-Fi','Bluetooth'],'Fibre uses light, so it is fast and not affected by interference.',2],
+['Which is a valid IPv4 address?','192.168.1.10',['00:1A:2B:3C:4D:5E','www.bbc.co.uk','192.168.300.1'],'IPv4 has four numbers from 0 to 255.',2],
+['Which is a MAC address?','00:1A:2B:3C:4D:5E',['192.168.1.10','https://a.com','10.0.0.256'],'MAC addresses are 48-bit, written as 6 pairs of hex digits.',2],
+['Star network: the central switch fails. Result?','Whole network down',['One device offline','Nothing happens','Only Wi-Fi stops'],'Every device depends on the switch.',3],
+['Main reason a business chooses cloud storage','Access from anywhere',['Works with no internet','Data stays in-house','It never costs money'],'Files can be reached from any connected device.',3],
+['Main disadvantage of cloud storage','Needs internet access',['Cannot share files','Uses local space','No backups possible'],'No connection means no access to your files.',3],
+['Packets arrive out of order. What allows them to be reordered?','Packet sequence numbers',['The DNS server','The MAC address','The firewall'],'Each header has a packet number.',3],
+['6 devices: which needs more cables, star or full mesh?','Full mesh',['Star','The same','Neither'],'Full mesh connects every device to every other: 15 links.',3],
+['Why is Wi-Fi often slower than Ethernet?','Signal interference',['Wi-Fi has no protocol','Ethernet uses radio','Wi-Fi uses fibre'],'Walls, distance and other devices interfere with radio signals.',3]],
+sec:[
+['A login box accepts:  \' OR 1=1 --  . What attack is this?','SQL injection',['Phishing','DoS','Brute force'],'The input changes the SQL query to bypass the password.',2],
+['Thousands of password guesses per second. Best defence?','Lock after failed tries',['Defragmentation','More RAM','Compression'],'Locking accounts makes brute force impractical.',2],
+['A botnet floods a website with traffic','DDoS attack',['SQL injection','Phishing','Spyware'],'Distributed denial of service uses many machines at once.',2],
+['Malware that secretly records keystrokes','Spyware',['Ransomware','Worm','Adware'],'Spyware (e.g. a keylogger) steals passwords as they are typed.',2],
+['Caller pretends to be IT support to get a password','Social engineering',['Brute force','SQL injection','Worm'],'Pretexting/blagging manipulates people rather than computers.',2],
+['Best defence against SQL injection','Input validation',['Firewall only','Defragmentation','Bigger server'],'Validating input and using parameterised queries stops it.',3],
+['Main benefit of security training for staff','Staff spot phishing',['Speeds up network','Removes malware','Encrypts data'],'People are the weakest link, so training reduces successful scams.',3],
+['Encrypted data is intercepted. The attacker sees…','Unreadable data',['The original data','Nothing is sent','The password'],'Without the key, ciphertext is meaningless.',3],
+['"Least privilege" means users get…','Only access they need',['Admin rights','No passwords','Full access'],'Limiting access limits the damage from mistakes or attacks.',3],
+['Two-factor authentication adds…','A second proof of ID',['A second password box','Encryption','A firewall'],'E.g. a code sent to your phone as well as a password.',3]],
+sys:[
+['Why does the OS need memory management?','Stop programs clashing',['Speed up Wi-Fi','Compress files','Install drivers'],'Each program gets its own memory space.',2],
+['Restoring from incremental backups needs…','Full + all incrementals',['Only the last one','Only the full one','No backups'],'You restore the full backup, then every incremental in order.',2],
+['Main benefit of compressing files before emailing','Faster to send',['Higher quality','More secure','Larger file'],'Smaller files transfer faster and fit attachment limits.',2],
+['A new printer will not work. What is probably missing?','Device driver',['Firewall','Compiler','Defragmenter'],'The OS needs the right driver to talk to the printer.',2],
+['Interface best for an expert managing servers','Command line',['GUI','Touch menu','Voice only'],'Commands are fast, powerful and can be scripted.',2],
+['How can one core multitask?','CPU switches quickly',['Runs all at once','Uses the GPU','Uses ROM'],'The OS gives each program short time slices.',3],
+['Why do defragmented files load faster?','Less read head movement',['Files get smaller','Files are encrypted','More RAM is added'],'Contiguous files can be read without jumping around the disk.',3],
+['Disadvantage of a GUI compared with a command line','Uses more resources',['Harder for beginners','No mouse support','Cannot open files'],'Graphics need more memory and processing.',3],
+['Utility to keep files private before sending them online','Encryption',['Defragmentation','Compression','Backup'],'Encrypted files cannot be read if intercepted.',3]],
+eth:[
+['A company sells customer data without consent. Which law?','Data Protection Act',['Computer Misuse Act','Copyright Act','No law'],'Personal data must be used fairly and lawfully.',2],
+['A pupil spreads a virus on the school network. Which law?','Computer Misuse Act',['Data Protection Act','Copyright Act','No law'],'Spreading malware is an offence under the Computer Misuse Act.',2],
+['Copying a game and selling it breaks the…','Copyright Act (CDPA)',['Computer Misuse Act','Data Protection Act','Freedom of Info Act'],'The game is protected creative work.',2],
+['Who is the "data subject" under the DPA?','Person the data is about',['The company','The government','The database'],'Data subjects have rights over their own data.',2],
+['A cause of the digital divide','Cost of devices',['Too much broadband','Free laptops','Open source software'],'Cost, location and skills all limit access.',2],
+['DPA right to see the data held about you','Right of access',['Right to hack','Right to copy','Right to encrypt'],'A subject access request lets you see your data.',3],
+['Group most affected by automation in a factory','Factory workers',['Shareholders only','Customers only','Nobody'],'Jobs may be lost or changed.',3],
+['Main ethical issue with facial recognition cameras','Privacy and consent',['Low resolution','Battery life','File size'],'People are tracked without agreeing to it.',3],
+['Benefit of open source for a developer','Can modify the code',['Guaranteed support','Code is secret','Must pay a licence'],'The source code is available to change.',3]],
+alg:[
+['Linear search, 50 items: maximum comparisons?','50',['25','6','1'],'The item could be last or missing.',2],
+['Binary search, 15 sorted items: maximum comparisons?','4',['15','8','2'],'15 → 7 → 3 → 1: at most 4 checks.',2],
+['First step of a merge sort','Split list in half',['Swap neighbours','Find the largest','Check the middle'],'Keep splitting until each list has one item.',2],
+['Insertion sort on 4, 3, 1: list after the first insertion','3, 4, 1',['1, 3, 4','4, 1, 3','3, 1, 4'],'3 is inserted before 4; 1 has not been processed yet.',2],
+['Binary search for 7 in 1, 3, 5, 7, 9, 11, 13. Items checked?','1',['4','3','7'],'7 is the middle item, so it is found first time.',2],
+['for i = 1 to 10 should print 0 to 9. The fix is…','for i = 0 to 9',['for i = 1 to 9','for i = 0 to 10','for i = 9 to 0'],'OCR for loops include both end values.',2],
+['One bubble sort pass on 4, 2, 5, 1 gives','2, 4, 1, 5',['1, 2, 4, 5','2, 1, 4, 5','4, 2, 1, 5'],'Swap 4↔2, keep 4,5, swap 5↔1.',3],
+['Why can\'t binary search be used on 8, 3, 9, 1?','List is not sorted',['List too short','Has odd numbers','Too many items'],'Binary search only works on sorted data.',3],
+['Merging 1, 4, 7 with 2, 3, 9: the third item is','3',['4','2','7'],'Merged list: 1, 2, 3, 4, 7, 9.',3],
+['Usually fastest sort for a large unsorted list','Merge sort',['Bubble sort','Insertion sort','Linear sort'],'Merge sort scales far better than bubble or insertion sort.',3],
+['x = 5. while x > 1: x = x DIV 2. Final x?','1',['0','2','2.5'],'5 → 2 → 1, then the loop stops.',3],
+['Output: for i = 1 to 3: print(i * i)','1 4 9',['1 2 3','2 4 6','3 6 9'],'1², 2², 3².',3]],
+prog:[
+['"Computer".substring(0, 4) =','Comp',['Compu','omp','ompu'],'Start at index 0, take 4 characters.',2],
+['"Hi".upper =','HI',['hi','Hi','H'],'.upper converts to capitals.',2],
+['int("7") + 3 =','10',['73','"10"','Error'],'Casting to integer makes it a number.',2],
+['str(7) + "3" =','"73"',['10','"10"','Error'],'Both are strings, so + concatenates.',2],
+['Array scores[5]: index of the last item','4',['5','6','0'],'Indexes run 0 to 4.',2],
+['20 DIV 6 + 20 MOD 6 =','5',['3','2','6'],'3 + 2 = 5.',2],
+['ASC("A") returns','65',['97','1','"A"'],'ASC gives the character code.',2],
+['SELECT * FROM Pupils WHERE Age > 15 returns','All fields, Age over 15',['Only the Age field','Ages 15 and over','Nothing'],'* means every field; > 15 excludes 15.',3],
+['x = 3, then x = x * 2 + x. Now x =','9',['12','15','6'],'3 × 2 + 3 = 9.',3],
+['Key difference between a function and a procedure','Function returns value',['Procedure returns value','No difference','Function has no name'],'Functions return a value; procedures do not.',3],
+['Main reason to use parameters','Pass values in',['Make it global','Return two outputs','Speed up the CPU'],'Parameters pass data into a subroutine.',3],
+['x = 10. if x > 5 AND x < 8 then x = 0 else x = 1. Now x =','1',['0','10','5'],'10 < 8 is false, so the else runs.',3],
+['NOT (5 > 3 AND 2 > 4) is','True',['False','5','Error'],'True AND False = False; NOT False = True.',3]],
+rob:[
+['Age must be 11–18. Which is boundary data?','18',['15','25','"abc"'],'Boundary data is at the edge of the valid range.',2],
+['Age must be 11–18. Which is erroneous data?','"twelve"',['12','11','18'],'Wrong data type, so it should be rejected.',2],
+['Age must be 11–18. Which is invalid (out of range) data?','19',['11','14','18'],'Correct type but outside the range.',2],
+['A missing closing bracket is a…','Syntax error',['Logic error','Boundary error','Runtime success'],'It breaks the rules of the language.',2],
+['Using > instead of >= is most likely a…','Logic error',['Syntax error','Format check','Validation'],'The code runs but gives the wrong result.',2],
+['Validation cannot check that a date of birth is…','Actually correct',['In the right format','Not empty','In a range'],'A valid-looking date could still be wrong.',3],
+['Why is authentication part of defensive design?','Stops unauthorised use',['Speeds up code','Removes logic errors','Saves memory'],'Only genuine users get in.',3],
+['A test plan always includes…','Expected result',['CPU speed','Author\'s age','File size'],'You compare the actual result with the expected one.',3],
+['Best check for an email address','Format check',['Range check','Length = 8','Type: integer'],'Check for the pattern, e.g. contains @ and a dot.',3]],
+bool:[
+['(1 AND 0) OR (NOT 0) =','1',['0','2','10'],'0 OR 1 = 1.',2],
+['A = 0, B = 0: NOT (A OR B) =','1',['0','2','B'],'0 OR 0 = 0, NOT 0 = 1.',2],
+['A = 1, B = 1, C = 0: (A AND B) AND C =','0',['1','2','11'],'1 AND 0 = 0.',2],
+['A = 0, B = 1, C = 1: A OR (B AND C) =','1',['0','2','3'],'B AND C = 1, so 0 OR 1 = 1.',2],
+['Which is true only when A and B are both 0?','NOT (A OR B)',['A AND B','A OR B','(NOT A) AND B'],'A OR B is 0 only when both are 0; NOT makes that 1.',2],
+['Outputs of A OR NOT B for AB = 00, 01, 10, 11','1, 0, 1, 1',['0, 1, 0, 0','1, 1, 1, 0','1, 0, 0, 1'],'NOT B is 1,0,1,0; OR with A (0,0,1,1).',3],
+['Outputs of NOT (A AND B) for AB = 00, 01, 10, 11','1, 1, 1, 0',['0, 0, 0, 1','1, 0, 0, 0','0, 1, 1, 1'],'This is a NAND gate.',3],
+['Light on if switch A is on and switch B is off','A AND NOT B',['A OR B','NOT A AND B','A AND B'],'A must be 1 and B must be 0.',3],
+['A = 1, B = 0, C = 1: NOT (A AND C) OR B =','0',['1','2','C'],'A AND C = 1, NOT 1 = 0, 0 OR 0 = 0.',3]],
+lang:[
+['A game is sold without sharing its source code. Translator?','Compiler',['Interpreter','Assembler','Editor'],'Compilers produce an executable, so the source stays private.',2],
+['A beginner wants error feedback line by line','Interpreter',['Compiler','Assembler','Linker'],'Interpreters stop at the first error.',2],
+['A device driver is likely to be written in…','Low-level language',['HTML','Pseudocode','Spreadsheet'],'Drivers need direct control of hardware.',2],
+['One assembly instruction translates into…','One machine instruction',['Many machine instructions','A whole program','A Python line'],'Assembly is a one-to-one mapping to machine code.',2],
+['Disadvantage of compiled code','Recompile after changes',['Runs slower','Shows source code','Needs an interpreter'],'Every change needs a new compile.',3],
+['Why is high-level code portable?','Translated per platform',['Runs on any CPU directly','It is machine code','Uses no memory'],'Each platform has its own translator.',3],
+['IDE feature showing variable values while paused','Variable watch',['Syntax highlighting','Auto-indent','Compiler'],'Watches help track down logic errors.',3],
+['Why might interpreted code run slower?','Translates every run',['Makes an executable','Uses binary','Skips errors'],'Each line is translated every time it runs.',3]]
+};
+TOPICS.forEach(t=>{(HARD[t.id]||[]).forEach(q=>t.qs.push(q))});
 
 /* ---------- Exam Hall: original OCR-style exam questions with mark schemes ----------
    t = topic id, m = marks, q = question, c = code/table shown, ms = mark points (award up to m), ex = exact answers that auto-mark */
@@ -800,7 +933,7 @@ let S=def();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSO
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let AC=null;
 function beep(f=440,d=.08,type='square'){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const APP_VERSION='2026-12-07c';
+const APP_VERSION='2026-12-07d';
 /* stable question ids: based on the question text, so adding or reordering questions never breaks old data */
 const hid=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
 const qid=(t,q)=>t.id+'-'+hid(q[0]);
@@ -839,17 +972,27 @@ const curTopic=()=>TOPICS.find(t=>t.id===S.topic);
 const gamesFor=t=>{const i=TOPICS.indexOf(t);return[0,1,2,3].map(k=>ENG[(i+k)%ENG.length])};
 
 /* ---------- adaptive question deck ---------- */
-function makeDeck(t){const items=t.qs.map(x=>({id:qid(t,x),q:x[0],a:x[1],w:x[2],e:x[3]}));let pool=[],lastId='';
- const refill=()=>{const st=S.stats[t.id]||{};pool=items.map(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;return{it,k:Math.random()*wt}}).sort((a,b)=>b.k-a.k).map(o=>o.it);if(pool[0]&&pool[0].id===lastId)pool.push(pool.shift())};
- return{next(n=4){if(!pool.length)refill();const it=pool.shift();lastId=it.id;const opts=shuffle([it.a,...shuffle(it.w.slice()).slice(0,n-1)]);return{...it,opts,ci:opts.indexOf(it.a)}}}}
+/* Questions come in 3 levels. A run starts at the level the pupil has earned in this topic,
+   moves up after 4 right in a row and drops back after 2 wrong in a row. */
+function makeDeck(t){const items=t.qs.map(x=>({id:qid(t,x),q:x[0],a:x[1],w:x[2],e:x[3],lv:x[4]||1})),pools={},recent=[];
+ const refill=lv=>{const st=S.stats[t.id]||{};pools[lv]=items.filter(it=>it.lv===lv).map(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;return{it,k:Math.random()*wt}}).sort((a,b)=>b.k-a.k).map(o=>o.it)};
+ const st=S.stats[t.id]||{},share=lv=>{const L=items.filter(i=>i.lv===lv);return L.length?L.filter(i=>st[i.id]&&st[i.id][2]===1).length/L.length:0};
+ const d={level:share(2)>=.6?3:share(1)>=.6?2:1,
+  next(n=4){let lv=d.level;if(!items.some(i=>i.lv===lv))lv=1;if(!pools[lv]||!pools[lv].length)refill(lv);let it=pools[lv].shift();if(recent.includes(it.id)&&pools[lv].length){pools[lv].push(it);it=pools[lv].shift()}recent.push(it.id);if(recent.length>4)recent.shift();
+   const opts=shuffle([it.a,...shuffle(it.w.slice()).slice(0,n-1)]);return{...it,opts,ci:opts.indexOf(it.a)}}};
+ d.start=d.level;return d}
 
 /* ---------- a game run ---------- */
 let fbT=0;function fb(msg,cls=''){const e=$('#gfb');e.className='gfb '+cls;e.textContent=msg;clearTimeout(fbT);fbT=setTimeout(()=>{e.className='gfb';e.textContent='Pick the right answer to score.'},cls==='ok'?1800:5500)}
-function newRun(t,E){const r={t,E,deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,best:0,missed:[],
- ask(it,labels,cols){$('#gq').innerHTML=`<p>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
+const LVN=['','Level 1 · core','Level 2 · apply it','Level 3 · exam hard'];
+function newRun(t,E){const r={t,E,deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,best:0,missed:[],up:0,down:0,maxLv:1,
+ ask(it,labels,cols){r.maxLv=Math.max(r.maxLv,it.lv);$('#gq').innerHTML=`<p><span class="lvl l${it.lv}">${LVN[it.lv]}</span>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
  answer(it,ok,note){const st=S.stats[t.id]||(S.stats[t.id]={}),s=st[it.id]||[0,0,0];
-  if(ok){r.correct++;r.streak++;r.best=Math.max(r.best,r.streak);s[0]++;s[2]=1;S.tc[t.id]=(S.tc[t.id]||0)+1;addXP(10);award('first');if(r.streak>=10)award('streak');beep(660,.06);setTimeout(()=>beep(990,.08),70);fb('Correct: '+it.a+(r.streak>=3?`  ·  streak x${r.streak}`:''),'ok')}
-  else{r.wrong++;r.streak=0;s[1]++;s[2]=0;if(!r.missed.some(m=>m.id===it.id))r.missed.push(it);beep(170,.2);fb((note?note+' ':'')+'Answer: '+it.a+'. '+it.e,'bad')}
+  const D=r.deck;let lvMsg='';
+  if(ok){r.correct++;r.streak++;r.best=Math.max(r.best,r.streak);s[0]++;s[2]=1;S.tc[t.id]=(S.tc[t.id]||0)+1;addXP(10*it.lv);award('first');if(r.streak>=10)award('streak');r.down=0;r.up++;
+   if(r.up>=4&&D.level<3){D.level++;r.up=0;lvMsg='  ·  Level up! '+LVN[D.level];beep(1200,.12)}
+   beep(660,.06);setTimeout(()=>beep(990,.08),70);fb('Correct: '+it.a+(r.streak>=3?`  ·  streak x${r.streak}`:'')+lvMsg,'ok')}
+  else{r.wrong++;r.streak=0;s[1]++;s[2]=0;r.up=0;r.down++;if(r.down>=2&&D.level>1){D.level--;r.down=0;lvMsg=' (Dropping to '+LVN[D.level]+'.)'}if(!r.missed.some(m=>m.id===it.id))r.missed.push(it);beep(170,.2);fb((note?note+' ':'')+'Answer: '+it.a+'. '+it.e+lvMsg,'bad')}
   st[it.id]=s;save()},
  flash(m){fb(m,'bad')}};return r}
 
@@ -865,10 +1008,10 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if(G&&!G.ended){
  $('#gscore').textContent=Math.floor(RUN.score);$('#gright').textContent=RUN.correct;$('#gwrong').textContent=RUN.wrong;if(!$('#gov').hidden)raf=requestAnimationFrame(loop)}
 function endRun(silent){if(!G||G.ended)return;G.ended=true;G.over=true;const r=RUN,n=r.correct+r.wrong,acc=n?Math.round(r.correct/n*100):0,sc=Math.floor(r.score),k=r.t.id+'|'+r.E.id,nb=sc>(S.best[k]||0);
  if(nb)S.best[k]=sc;addXP(Math.floor(sc/60));if(r.E.test(r,G))award(r.E.bid);checkMastery();save();
- if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(','),extra:JSON.stringify({mastery:tstat(r.t).pct,best:r.best})});
+ if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(','),extra:JSON.stringify({mastery:tstat(r.t).pct,best:r.best,startLevel:r.deck.start,maxLevel:r.maxLv})});
  if(silent)return;const ge=$('#gend');
  ge.innerHTML=`<h2>${acc>=80?'Excellent run':acc>=60?'Good run':'Run over'}</h2><p class="meta">${esc(r.E.name)} · ${esc(r.t.code)} ${esc(r.t.title)}</p>
- <div class="kp"><div>Score<b>${sc}</b></div><div>Right<b>${r.correct}</b></div><div>Wrong<b>${r.wrong}</b></div><div>Accuracy<b>${acc}%</b></div><div>Best<b>${S.best[k]||0}</b></div></div>
+ <div class="kp"><div>Score<b>${sc}</b></div><div>Right<b>${r.correct}</b></div><div>Wrong<b>${r.wrong}</b></div><div>Accuracy<b>${acc}%</b></div><div>Best<b>${S.best[k]||0}</b></div><div>Top level<b>${r.maxLv}</b></div></div>
  ${nb&&sc>0?'<p style="margin:0;color:var(--li);font-weight:700">New personal best!</p>':''}
  ${r.missed.length?`<h3 style="margin:6px 0 0" class="d">Review what you missed</h3><div class="rv">${r.missed.map(m=>`<div>${esc(m.q)}<br><b>${esc(m.a)}</b>: ${esc(m.e)}</div>`).join('')}</div>`:(n?'<p style="margin:0">No mistakes. Brilliant.</p>':'')}
  <div class="row"><button class="btn" id="gAgain">Play again</button><button class="btn gh" id="gBack">Back to arcade</button></div>`;
@@ -909,7 +1052,7 @@ function renderArcade(){const t=curTopic();if(!t){$('#arcHead').innerHTML=`<h1>N
  $('#intelB').onclick=()=>openIntel(t)}
 function openIntel(t,only){award('intel');const st=S.stats[t.id]||{};const list=t.qs.map(q=>({q,s:st[qid(t,q)]})).filter(x=>!only||(x.s&&x.s[2]===0));
  $('#ibox').innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="d" style="margin:0">Intel files: ${esc(t.code)} ${esc(t.title)}</h2><button class="btn sm gh" id="iclose">Close</button></div><p class="meta">Every question in this topic, with the answer and why. Tap one to open it.</p><div class="row" style="margin-top:10px"><button class="btn sm ${only?'gh':''}" id="iall">All (${t.qs.length})</button><button class="btn sm ${only?'':'gh'}" id="imiss">Ones I got wrong last time</button></div>
- <div class="intel">${list.length?list.map(({q,s})=>`<details class="${s&&s[2]===0?'w':''}"><summary>${esc(q[0])}</summary><p><b>${esc(q[1])}</b>: ${esc(q[3])}</p></details>`).join(''):'<p class="meta">Nothing here yet. Questions you get wrong will appear here.</p>'}</div>`;
+ <div class="intel">${list.length?list.map(({q,s})=>`<details class="${s&&s[2]===0?'w':''}"><summary><span class="lvl l${q[4]||1}">L${q[4]||1}</span>${esc(q[0])}</summary><p><b>${esc(q[1])}</b>: ${esc(q[3])}</p></details>`).join(''):'<p class="meta">Nothing here yet. Questions you get wrong will appear here.</p>'}</div>`;
  $('#iov').hidden=false;$('#iclose').onclick=closeIntel;$('#iall').onclick=()=>openIntel(t,false);$('#imiss').onclick=()=>openIntel(t,true);$('#iclose').focus()}
 function closeIntel(){$('#iov').hidden=true}
 function report(){let r=0,w=0;TOPICS.forEach(t=>{const s=tstat(t);r+=s.r;w+=s.w});return `Byte Arena J277 progress\nPlayer: ${S.name||'-'} (${S.group||'-'})\nLevel ${lvl()} · ${S.xp} XP · accuracy ${r+w?Math.round(r/(r+w)*100):0}% over ${r+w} answers\n`+TOPICS.map(t=>{const s=tstat(t);return `${t.code} ${t.title}: ${s.pct}% mastered, ${s.acc}% accuracy (${s.n} answers)`}).join('\n')+`\nBadges: ${Object.keys(S.badges).length}/${BADGES.length}`}
