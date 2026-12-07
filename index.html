@@ -58,6 +58,7 @@ input,select{font:16px Inter,sans-serif;background:#0a0d1d;color:var(--ink);bord
   <nav class="wrap tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" data-tab="topics">Topics</button>
     <button class="tab" role="tab" data-tab="arcade" id="tabArc">Arcade</button>
+    <button class="tab" role="tab" data-tab="exam">Exam Hall</button>
     <button class="tab" role="tab" data-tab="profile">My progress</button>
     <button class="tab" role="tab" data-tab="teacher">Teacher</button>
   </nav>
@@ -126,6 +127,22 @@ main{padding-block:28px 80px}
 .bdg.off{opacity:.45}.bdg.off .ic{background:#2a3366!important;color:#55608f}
 pre.rep{white-space:pre-wrap;background:#0a0d1d;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c6ff4a;margin:0}
 </style>
+<style>
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.xcard{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.xcard h3{margin:0;font:700 22px/1.2 "Chakra Petch",sans-serif}
+.xcard .genre{color:var(--cy)}
+.view a{color:var(--cy)}
+</style>
+<section class="view" id="v-exam" hidden>
+  <h1>Exam Hall</h1>
+  <p class="lede">Practise written answers the way the real exam asks for them. These are original questions in the style of OCR J277, with mark schemes. Write your answers, then mark them yourself against the mark scheme. Your marks go to your teacher.</p>
+  <div class="xgrid" id="xcards"></div>
+  <h2>Real OCR past papers</h2>
+  <p class="lede">For official past papers, mark schemes and examiners' reports, go to <a href="https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/" target="_blank" rel="noopener">OCR's J277 assessment page</a> (ocr.org.uk). Your teacher may also share recent papers with you on Teams.</p>
+  <h2>My exam history</h2><div id="xhist"></div>
+</section>
+
 <section class="view" id="v-profile" hidden>
   <h1>My progress</h1>
   <p class="lede" id="profLede"></p>
@@ -216,6 +233,20 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(62,230,255,.06)}
   </div>
 </div>
 <div class="ov" id="iov" hidden role="dialog" aria-modal="true" aria-label="Intel files"><div class="box" id="ibox"></div></div>
+<style>
+#xov .xbox{width:min(900px,100%);max-height:calc(100vh - 20px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);display:grid;gap:14px;align-content:start}
+.xhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.xhead .d{font-size:20px;margin-right:auto}
+.xnav{display:flex;flex-wrap:wrap;gap:6px}.xnav button{width:40px;height:40px;border-radius:10px;background:#0a0d1d;border:1px solid var(--line);font-weight:700}
+.xnav button.done{background:#1c2a50;border-color:var(--cy)}.xnav button.on{background:var(--cy);color:#04121a}
+.xq{display:grid;gap:10px}.xs{font-size:18px;font-weight:600;margin:0;line-height:1.4}.mk{color:var(--cy);font-weight:700;white-space:nowrap}
+#xov textarea{font:16px/1.5 Inter,sans-serif;background:#0a0d1d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;resize:vertical}
+.code{background:#0a0d1d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c6ff4a;overflow-x:auto;margin:0}
+.xm{background:#0f1430;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.ya{background:#0a0d1d;border-radius:10px;padding:10px 12px}.ya p{margin:4px 0 0;white-space:normal}
+.msch{display:grid;gap:6px}.pt{display:flex;gap:10px;align-items:flex-start;background:var(--pan2);border-radius:8px;padding:8px 10px;font-size:15px}
+.pt input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+</style>
+<div class="ov" id="xov" hidden role="dialog" aria-modal="true" aria-label="Exam"><div class="xbox" id="xbox"></div></div>
 <div id="toasts" aria-live="polite"></div>
 <script>
 {
@@ -424,6 +455,68 @@ const TOPICS=[
 ['Translator that does NOT create an executable file','Interpreter',['Compiler','Assembler','Linker'],'An interpreter translates each time the program runs.']]}
 ];
 TOPICS.forEach(t=>t.qs.forEach(q=>{if(!q[3])q[3]=q[0]+': '+q[1]+'.'}));
+
+/* ---------- Exam Hall: original OCR-style exam questions with mark schemes ----------
+   t = topic id, m = marks, q = question, c = code/table shown, ms = mark points (award up to m), ex = exact answers that auto-mark */
+const XQ=[
+{t:'arch',m:2,q:'Describe the purpose of the Program Counter (PC) in the fetch-execute cycle.',ms:['Holds/stores an address','…of the next instruction to be fetched','Is incremented after each fetch']},
+{t:'arch',m:3,q:'Explain how increasing the number of cores could improve the performance of a CPU.',ms:['Each core can process instructions independently','More than one instruction can be processed at the same time / in parallel','Tasks can be split between the cores','Improvement depends on software being written to use multiple cores']},
+{t:'arch',m:4,q:'Describe the purpose of the Arithmetic Logic Unit (ALU) and the Control Unit (CU).',ms:['ALU carries out arithmetic/calculations','ALU carries out logical operations/comparisons','CU decodes instructions','CU sends control signals / coordinates the movement of data','CU manages the fetch-execute cycle']},
+{t:'arch',m:2,q:'Give two examples of embedded systems.',ms:['Washing machine controller','Microwave / oven controller','Car engine management system','Central heating / smart thermostat','Any other device with a dedicated single function']},
+{t:'arch',m:3,q:'Explain why the size of a CPU\'s cache affects its performance.',ms:['Cache is faster to access than RAM','Cache stores frequently used data/instructions','A larger cache can hold more data close to the CPU','So the CPU waits less / fewer slower RAM fetches']},
+{t:'mem',m:1,q:'Convert the 8-bit binary number 01101100 into denary.',ms:['108'],ex:['108']},
+{t:'mem',m:1,q:'Convert the denary number 45 into 8-bit binary.',ms:['00101101'],ex:['00101101','101101']},
+{t:'mem',m:1,q:'Convert the hexadecimal number B7 into 8-bit binary.',ms:['10110111'],ex:['10110111']},
+{t:'mem',m:2,q:'Explain one difference between RAM and ROM.',ms:['RAM is volatile, ROM is non-volatile','RAM can be read and written, ROM is read-only','RAM holds programs/data in use, ROM holds the boot-up instructions (BIOS)']},
+{t:'mem',m:3,q:'Explain why a computer may need virtual memory, and one drawback of using it.',ms:['Used when RAM is full','Part of secondary storage is used as if it were RAM','Data is swapped between RAM and secondary storage','Drawback: slower, because secondary storage is slower than RAM']},
+{t:'mem',m:4,q:'A student is choosing secondary storage for a new laptop. Compare solid state storage with magnetic storage.',ms:['Solid state has faster access speeds','Solid state is more durable / no moving parts','Solid state is more expensive per GB','Magnetic gives higher capacity for the price','Solid state uses less power / is quieter','Magnetic can be damaged if dropped']},
+{t:'mem',m:2,q:'Calculate the file size, in bytes, of an image that is 100 pixels wide, 50 pixels high and has a colour depth of 8 bits. Show your working.',ms:['100 × 50 × 8 = 40 000 bits','40 000 ÷ 8 = 5000 bytes'],ex:['5000','5000bytes','5000b']},
+{t:'mem',m:2,q:'Describe the difference between lossy and lossless compression.',ms:['Lossy permanently removes data','Lossless keeps all the data / the original can be restored','Lossy usually gives a smaller file','Lossless is used where data must be exact, e.g. text or programs']},
+{t:'net',m:2,q:'State two differences between a LAN and a WAN.',ms:['A LAN covers a small geographical area, a WAN a large one','A LAN\'s hardware is usually owned by the organisation, a WAN uses third-party/leased lines','A LAN is usually faster']},
+{t:'net',m:4,q:'Describe two advantages of using a star topology.',ms:['If one cable/device fails only that device is affected','Easy to add new devices','Fewer data collisions as the switch sends data only to the recipient','Faults are easy to find']},
+{t:'net',m:3,q:'Explain the role of the Domain Name System (DNS) when a user types a web address.',ms:['Translates the domain name/URL into an IP address','The request is sent to a DNS server which looks up the address','The IP address is returned so the web server can be contacted']},
+{t:'net',m:3,q:'Describe what is meant by a protocol and give two examples.',ms:['A set of rules for how devices communicate / data is transmitted','Example 1: e.g. HTTP, HTTPS, TCP/IP, FTP','Example 2: e.g. SMTP, IMAP, POP']},
+{t:'net',m:4,q:'Discuss the factors that can affect the performance of a network.',ms:['Bandwidth available','Number of users/devices sharing the network','Transmission media, e.g. wired is faster than wireless','Interference with wireless signals','Distance / signal strength','Errors or collisions causing data to be resent']},
+{t:'net',m:2,q:'Explain one benefit of dividing network protocols into layers.',ms:['Each layer is self-contained / has its own purpose','One layer can be changed without affecting the others','Easier to develop, maintain or troubleshoot','Allows manufacturers to follow standards']},
+{t:'sec',m:2,q:'Describe what is meant by phishing.',ms:['A fake email/message/website pretending to be from a trusted organisation','Tricks the user into giving personal details such as passwords or bank details']},
+{t:'sec',m:2,q:'Explain how a firewall helps to protect a network.',ms:['Monitors incoming and outgoing traffic','Blocks traffic that does not meet set rules / unauthorised access']},
+{t:'sec',m:4,q:'A school stores pupil data on its network. Identify two threats to the network and, for each, describe a way to prevent it.',ms:['Threat 1 identified, e.g. malware / brute force / SQL injection / phishing','Matching prevention, e.g. anti-malware / strong passwords / input validation / staff training','Threat 2 identified, e.g. data interception / DoS / social engineering','Matching prevention, e.g. encryption / firewall / user access levels']},
+{t:'sec',m:2,q:'Explain why data is encrypted before it is sent across a network.',ms:['Data is scrambled using a key','If intercepted it cannot be understood without the key']},
+{t:'sec',m:2,q:'Describe what penetration testing is.',ms:['An authorised, simulated attack on a system','To find weaknesses/vulnerabilities before real attackers do']},
+{t:'sys',m:4,q:'Describe four functions of an operating system.',ms:['Memory management: allocates RAM to programs','Peripheral management: uses drivers to control devices','User management: accounts, passwords, access rights','File management: organising, naming, moving, deleting files','Provides a user interface','Multitasking: shares the CPU between programs']},
+{t:'sys',m:3,q:'Explain what defragmentation does and why it can improve performance.',ms:['Files on a hard disk become split into fragments across the disk','Defragmentation moves fragments so each file is stored together / contiguously','Free space is grouped together','The read/write head moves less, so files are accessed faster']},
+{t:'sys',m:2,q:'Give one advantage and one disadvantage of a full backup compared with an incremental backup.',ms:['Advantage: quicker/simpler to restore, as only one backup is needed','Disadvantage: takes longer to make / uses more storage']},
+{t:'sys',m:2,q:'State why a device driver is needed.',ms:['Allows the operating system to communicate with a hardware device','Translates OS instructions into commands the specific device understands']},
+{t:'eth',m:2,q:'A pupil guesses a teacher\'s password and logs into their account. Identify the law that has been broken and the offence.',ms:['Computer Misuse Act (1990)','Unauthorised access to computer material']},
+{t:'eth',m:4,q:'Discuss the environmental impacts of the increasing use of smartphones.',ms:['E-waste: old phones dumped, toxic materials can leak','Mining rare metals damages the environment','Energy used in manufacturing, charging and data centres','Positive: less paper / fewer journeys (e.g. video calls)','Recycling or refurbishing can reduce the impact']},
+{t:'eth',m:3,q:'Describe three principles of the Data Protection Act 2018.',ms:['Used fairly, lawfully and transparently','Used only for specified purposes','Adequate, relevant and limited to what is needed','Accurate and kept up to date','Kept no longer than necessary','Kept secure']},
+{t:'eth',m:2,q:'Give one advantage and one disadvantage of a school using open source software.',ms:['Advantage: usually free / can be modified to suit needs','Disadvantage: may have less official support / updates']},
+{t:'alg',m:3,q:'Describe how a binary search finds an item in a sorted list.',ms:['Compare the middle item with the target','If it matches, the item is found','If the target is smaller, discard the upper half (or the lower half if larger)','Repeat with the remaining half until found or no items are left']},
+{t:'alg',m:4,q:'Show the first pass of a bubble sort on the list below, sorting into ascending order.',c:'5, 2, 8, 1',ms:['Compare 5 and 2, swap → 2, 5, 8, 1','Compare 5 and 8, no swap','Compare 8 and 1, swap → 2, 5, 1, 8','End of first pass: the largest item (8) is in place']},
+{t:'alg',m:2,q:'Explain what is meant by abstraction, using an example.',ms:['Removing unnecessary detail to focus on what is important','A suitable example, e.g. a tube map ignores exact distances']},
+{t:'alg',m:2,q:'State one advantage and one disadvantage of merge sort compared with bubble sort.',ms:['Advantage: faster / more efficient on large lists','Disadvantage: uses more memory / more complex to code']},
+{t:'alg',m:1,q:'State the output of this algorithm.',c:'total = 0\nfor i = 1 to 4\n    total = total + i\nnext i\nprint(total)',ms:['10'],ex:['10']},
+{t:'alg',m:2,q:'Identify two flowchart symbols and state what each is used for.',ms:['Diamond: decision','Parallelogram: input/output','Rectangle: process','Rounded rectangle: start/end (terminator)']},
+{t:'prog',m:1,q:'State the value of x after this line runs.',c:'x = 17 MOD 5',ms:['2'],ex:['2']},
+{t:'prog',m:4,q:'Write an algorithm that asks the user to enter a password, and keeps asking until they enter "letmein". It should then output "Access granted".',ms:['Inputs the password','Uses a loop (WHILE or DO…UNTIL)','Loop condition checks password is not "letmein"','Asks again inside the loop','Outputs "Access granted" after the loop']},
+{t:'prog',m:3,q:'Write an SQL statement to show the name and score of every player with a score greater than 50, from a table called Players.',ms:['SELECT name, score','FROM Players','WHERE score > 50']},
+{t:'prog',m:2,q:'Explain the difference between a local variable and a global variable.',ms:['A local variable is declared in a subroutine and can only be used there','A global variable can be used anywhere in the program','Local variables avoid accidental changes / name clashes']},
+{t:'prog',m:2,q:'Explain why a programmer might use a function rather than repeating the same code.',ms:['Code can be reused / called many times','Less code, so easier to maintain/test/debug','A function can return a value']},
+{t:'prog',m:4,q:'Write an algorithm that uses a FOR loop to output the 5 times table from 5 to 50.',ms:['Uses a FOR loop','Loop runs 10 times (1 to 10)','Multiplies the counter by 5','Outputs each value inside the loop']},
+{t:'prog',m:2,q:'State the most suitable data type for (a) a phone number and (b) whether a user is logged in.',ms:['(a) String, because of the leading zero / it is not used in calculations','(b) Boolean']},
+{t:'rob',m:4,q:'A program asks for a user\'s age, which must be between 11 and 18. Describe two validation checks that could be used.',ms:['Range check','…that the age is between 11 and 18','Presence check / type check','…that something was entered / it is a whole number']},
+{t:'rob',m:3,q:'Give one example each of normal, boundary and erroneous test data for an age that must be between 11 and 18.',ms:['Normal: e.g. 14','Boundary: 11 or 18 (or 10/19)','Erroneous: e.g. "abc" or "twelve"']},
+{t:'rob',m:2,q:'Describe the difference between a syntax error and a logic error.',ms:['A syntax error breaks the rules of the language, so the program will not run/translate','A logic error lets the program run but gives an incorrect output']},
+{t:'rob',m:2,q:'Describe two ways to make a program easier to maintain.',ms:['Comments','Indentation','Meaningful variable/subroutine names','Using subroutines','Using constants']},
+{t:'bool',m:4,q:'Complete the output column P for P = A AND NOT B. Type the four outputs from top to bottom.',c:' A | B | P\n 0 | 0 | ?\n 0 | 1 | ?\n 1 | 0 | ?\n 1 | 1 | ?',ms:['Row 0,0 → 0','Row 0,1 → 0','Row 1,0 → 1','Row 1,1 → 0'],ex:['0010']},
+{t:'bool',m:3,q:'An alarm (Z) sounds if the door is open (D) AND the alarm is set (S), OR if the window is broken (W). Write the Boolean expression for Z.',ms:['D AND S','… OR W','Correct brackets: Z = (D AND S) OR W']},
+{t:'bool',m:1,q:'State the output of NOT (1 OR 0).',ms:['0'],ex:['0']},
+{t:'bool',m:2,q:'State how many rows a truth table with 3 inputs needs, and explain why.',ms:['8','There are 2³ possible combinations of inputs']},
+{t:'lang',m:4,q:'Compare a compiler with an interpreter.',ms:['Compiler translates the whole program at once, interpreter line by line','Compiler produces an executable file, interpreter does not','Compiled code runs faster once translated','Interpreter stops at the first error, which helps debugging','Compiler reports all errors after translation','Compiled programs hide the source code']},
+{t:'lang',m:2,q:'Give two reasons why most programs are written in high-level languages.',ms:['Easier to read, write and understand','Portable: can run on different hardware','Easier to debug','One statement can represent many machine code instructions']},
+{t:'lang',m:3,q:'Describe three features of an IDE that help programmers.',ms:['Editor, e.g. auto-indent, colour coding, auto-complete','Error diagnostics: highlights and explains errors','Run-time environment: run and test code','Translator built in','Breakpoints / stepping through code']},
+{t:'lang',m:2,q:'Explain why a translator is needed.',ms:['The CPU can only execute machine code','A translator converts high-level or assembly code into machine code']}
+];
 
 /* ---------- drawing helpers ---------- */
 const W=960,H=540;
@@ -702,12 +795,19 @@ const UNLOCK=[0,6,15,30];          // right answers in a topic needed to unlock 
 const KEY='bytearena-j277-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const def=()=>({name:'',group:'',xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
+const def=()=>({name:'',group:'',exams:[],v2:0,xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
 let S=def();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let AC=null;
 function beep(f=440,d=.08,type='square'){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const QBYID={};TOPICS.forEach(t=>t.qs.forEach((q,i)=>{QBYID[t.id+'-'+i]={t,q}}));
+const APP_VERSION='2026-12-07c';
+/* stable question ids: based on the question text, so adding or reordering questions never breaks old data */
+const hid=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
+const qid=(t,q)=>t.id+'-'+hid(q[0]);
+const QBYID={};TOPICS.forEach(t=>t.qs.forEach((q,i)=>{const x={t,q};QBYID[qid(t,q)]=x;if(!QBYID[t.id+'-'+i])QBYID[t.id+'-'+i]=x}));
+XQ.forEach(x=>{x.topic=TOPICS.find(t=>t.id===x.t);x.id='x-'+x.t+'-'+hid(x.q)});
+const XBYID={};XQ.forEach(x=>XBYID[x.id]=x);
+if(!S.v2){for(const t of TOPICS){const st=S.stats[t.id];if(!st)continue;const n={};for(const k in st){const m=k.match(/-(\d+)$/);n[m&&t.qs[+m[1]]?qid(t,t.qs[+m[1]]):k]=st[k]}S.stats[t.id]=n}S.v2=1;save()}
 
 /* ---------- badges ---------- */
 const BADGES=[
@@ -728,7 +828,7 @@ const BADGES=[
 
 /* ---------- progress helpers ---------- */
 const lvl=()=>1+Math.floor(S.xp/200);
-function tstat(t){const st=S.stats[t.id]||{};let r=0,w=0,m=0;t.qs.forEach((_,i)=>{const s=st[t.id+'-'+i];if(s){r+=s[0];w+=s[1];if(s[2]===1)m++}});return{r,w,n:r+w,m,pct:Math.round(m/t.qs.length*100),acc:r+w?Math.round(r/(r+w)*100):0}}
+function tstat(t){const st=S.stats[t.id]||{};let r=0,w=0,m=0;t.qs.forEach(q=>{const s=st[qid(t,q)];if(s){r+=s[0];w+=s[1];if(s[2]===1)m++}});return{r,w,n:r+w,m,pct:Math.round(m/t.qs.length*100),acc:r+w?Math.round(r/(r+w)*100):0}}
 const medal=p=>p>=100?3:p>=75?2:p>=50?1:0;
 const medals=p=>`<span class="med" aria-label="${['No','Bronze','Silver','Gold'][medal(p)]} medal">${[1,2,3].map(i=>`<span class="${medal(p)>=i?'on'+i:''}"></span>`).join('')}</span>`;
 function toast(m,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3600)}
@@ -739,7 +839,7 @@ const curTopic=()=>TOPICS.find(t=>t.id===S.topic);
 const gamesFor=t=>{const i=TOPICS.indexOf(t);return[0,1,2,3].map(k=>ENG[(i+k)%ENG.length])};
 
 /* ---------- adaptive question deck ---------- */
-function makeDeck(t){const items=t.qs.map((x,i)=>({id:t.id+'-'+i,q:x[0],a:x[1],w:x[2],e:x[3]}));let pool=[],lastId='';
+function makeDeck(t){const items=t.qs.map(x=>({id:qid(t,x),q:x[0],a:x[1],w:x[2],e:x[3]}));let pool=[],lastId='';
  const refill=()=>{const st=S.stats[t.id]||{};pool=items.map(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;return{it,k:Math.random()*wt}}).sort((a,b)=>b.k-a.k).map(o=>o.it);if(pool[0]&&pool[0].id===lastId)pool.push(pool.shift())};
  return{next(n=4){if(!pool.length)refill();const it=pool.shift();lastId=it.id;const opts=shuffle([it.a,...shuffle(it.w.slice()).slice(0,n-1)]);return{...it,opts,ci:opts.indexOf(it.a)}}}}
 
@@ -765,7 +865,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if(G&&!G.ended){
  $('#gscore').textContent=Math.floor(RUN.score);$('#gright').textContent=RUN.correct;$('#gwrong').textContent=RUN.wrong;if(!$('#gov').hidden)raf=requestAnimationFrame(loop)}
 function endRun(silent){if(!G||G.ended)return;G.ended=true;G.over=true;const r=RUN,n=r.correct+r.wrong,acc=n?Math.round(r.correct/n*100):0,sc=Math.floor(r.score),k=r.t.id+'|'+r.E.id,nb=sc>(S.best[k]||0);
  if(nb)S.best[k]=sc;addXP(Math.floor(sc/60));if(r.E.test(r,G))award(r.E.bid);checkMastery();save();
- if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(',')});
+ if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(','),extra:JSON.stringify({mastery:tstat(r.t).pct,best:r.best})});
  if(silent)return;const ge=$('#gend');
  ge.innerHTML=`<h2>${acc>=80?'Excellent run':acc>=60?'Good run':'Run over'}</h2><p class="meta">${esc(r.E.name)} · ${esc(r.t.code)} ${esc(r.t.title)}</p>
  <div class="kp"><div>Score<b>${sc}</b></div><div>Right<b>${r.correct}</b></div><div>Wrong<b>${r.wrong}</b></div><div>Accuracy<b>${acc}%</b></div><div>Best<b>${S.best[k]||0}</b></div></div>
@@ -788,7 +888,7 @@ window.addEventListener('keyup',e=>{const d=KM[e.key];if(d)I.keys[d]=false});
 $('#gexit').onclick=exitGame;
 
 /* ---------- logging to Google Sheets ---------- */
-function log(ev,d){if(!LOG_URL||!S.name)return;S.queue.push(Object.assign({name:S.name,group:S.group,event:ev,topic:'',game:'',score:'',correct:'',wrong:'',acc:'',missed:''},d||{}));if(S.queue.length>300)S.queue=S.queue.slice(-300);save();flush()}
+function log(ev,d){if(!LOG_URL||!S.name)return;S.queue.push(Object.assign({name:S.name,group:S.group,event:ev,topic:'',game:'',score:'',correct:'',wrong:'',acc:'',missed:'',version:APP_VERSION,extra:''},d||{}));if(S.queue.length>300)S.queue=S.queue.slice(-300);save();flush()}
 let flushing=false;
 async function flush(){if(flushing||!LOG_URL||!S.queue.length||!navigator.onLine)return;flushing=true;const batch=S.queue.slice(0,25);let ok=false;
  try{await fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(batch)});ok=true}catch(e){}
@@ -796,7 +896,7 @@ async function flush(){if(flushing||!LOG_URL||!S.queue.length||!navigator.onLine
 window.addEventListener('online',flush);
 
 /* ---------- views ---------- */
-function showTab(t){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='teacher')renderTeacher();window.scrollTo({top:0})}
+function showTab(t){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='teacher')renderTeacher();if(t==='exam')renderExam();window.scrollTo({top:0})}
 function renderHeader(){$('#who').textContent=S.name?S.name+' · '+S.group:'Not signed in';$('#lvl').textContent=lvl();$('#xpb').style.width=(S.xp%200)/2+'%';$('#mute').textContent=S.mute?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',S.mute)}
 function renderTopics(){$('#joinBox').innerHTML=S.name?'':`<div class="join"><b class="d" style="font-size:20px">Sign in to start</b><form id="joinF" novalidate><div><label for="jn">First name</label><input id="jn" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div><label for="jg">Group</label><input id="jg" maxlength="6" list="jgl" autocomplete="off" placeholder="e.g. 11A"><datalist id="jgl">${GROUPS.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div><button class="btn">Start</button></form><p class="err" id="jerr" role="alert"></p><p class="meta">Only your first name and group are saved, so your teacher can see your progress.</p></div>`;
  [1,2].forEach(p=>{$('#p'+p).innerHTML=TOPICS.filter(t=>t.paper===p).map(t=>{const s=tstat(t);return `<button class="tile" data-topic="${t.id}" style="--tc:${t.col}"><span class="code">${t.code}</span><b>${esc(t.title)}</b><span class="mbar"><i style="width:${s.pct}%"></i></span><span class="row"><span class="meta">${s.pct}% mastered · ${s.n} answered</span>${medals(s.pct)}</span></button>`}).join('')})}
@@ -807,7 +907,7 @@ function renderArcade(){const t=curTopic();if(!t){$('#arcHead').innerHTML=`<h1>N
  const dummy={deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,ask(){},answer(){},flash(){}};
  $('#games').querySelectorAll('[data-th]').forEach(c=>{try{const E=ENG.find(e=>e.id===c.dataset.th);const g=E.make(dummy);g.draw(c.getContext('2d'))}catch(e){}});
  $('#intelB').onclick=()=>openIntel(t)}
-function openIntel(t,only){award('intel');const st=S.stats[t.id]||{};const list=t.qs.map((q,i)=>({q,s:st[t.id+'-'+i]})).filter(x=>!only||(x.s&&x.s[2]===0));
+function openIntel(t,only){award('intel');const st=S.stats[t.id]||{};const list=t.qs.map(q=>({q,s:st[qid(t,q)]})).filter(x=>!only||(x.s&&x.s[2]===0));
  $('#ibox').innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="d" style="margin:0">Intel files: ${esc(t.code)} ${esc(t.title)}</h2><button class="btn sm gh" id="iclose">Close</button></div><p class="meta">Every question in this topic, with the answer and why. Tap one to open it.</p><div class="row" style="margin-top:10px"><button class="btn sm ${only?'gh':''}" id="iall">All (${t.qs.length})</button><button class="btn sm ${only?'':'gh'}" id="imiss">Ones I got wrong last time</button></div>
  <div class="intel">${list.length?list.map(({q,s})=>`<details class="${s&&s[2]===0?'w':''}"><summary>${esc(q[0])}</summary><p><b>${esc(q[1])}</b>: ${esc(q[3])}</p></details>`).join(''):'<p class="meta">Nothing here yet. Questions you get wrong will appear here.</p>'}</div>`;
  $('#iov').hidden=false;$('#iclose').onclick=closeIntel;$('#iall').onclick=()=>openIntel(t,false);$('#imiss').onclick=()=>openIntel(t,true);$('#iclose').focus()}
@@ -822,8 +922,9 @@ function renderAll(){renderHeader();renderTopics();renderArcade();renderProfile(
 let DATA=null,DF={group:'',pupil:'',days:'7'},SAMPLE=false;
 function sampleRows(){const names=['Amira','Ben','Chloe','Dev','Ella','Finn','Grace','Hassan','Isla','Jay','Kai','Lily'],rows=[],now=Date.now();
  names.forEach((n,ni)=>{const grp=ni%2?'11B':'11A',skill=.45+Math.random()*.45,runs=3+(Math.random()*10|0);for(let k=0;k<runs;k++){const t=pick(TOPICS),E=pick(ENG),tot=4+(Math.random()*14|0),c=Math.round(tot*clamp(skill+(Math.random()-.5)*.25,0,1)),miss=[];for(let i=0;i<tot-c;i++)miss.push(t.id+'-'+(Math.random()*t.qs.length|0));
-  rows.push([new Date(now-Math.random()*9*864e5).toISOString(),n,grp,'run',t.code+' '+t.title,E.name,c*130+(Math.random()*200|0),c,tot-c,Math.round(c/tot*100),[...new Set(miss)].join(',')])}});return rows}
-function parse(rows){return rows.map(r=>({t:new Date(r[0]),name:String(r[1]||''),group:String(r[2]||''),ev:String(r[3]||''),topic:String(r[4]||''),code:String(r[4]||'').split(' ')[0],game:String(r[5]||''),score:+r[6]||0,c:+r[7]||0,w:+r[8]||0,acc:+r[9]||0,missed:String(r[10]||'').split(',').filter(Boolean)})).filter(r=>r.name&&r.name!=='TEST'&&!isNaN(r.t))}
+  rows.push([new Date(now-Math.random()*9*864e5).toISOString(),n,grp,'run',t.code+' '+t.title,E.name,c*130+(Math.random()*200|0),c,tot-c,Math.round(c/tot*100),[...new Set(miss)].join(',')])}
+  if(Math.random()<.7){const mx=48+(Math.random()*6|0),mk=Math.round(mx*clamp(skill+(Math.random()-.5)*.2,0,1));rows.push([new Date(now-Math.random()*6*864e5).toISOString(),n,grp,'exam',pick(['Mock Paper 1','Mock Paper 2']),'Exam Hall',mk,mk,mx-mk,Math.round(mk/mx*100),pick(XQ).id,APP_VERSION,JSON.stringify({mins:30+(Math.random()*25|0)})])}});return rows}
+function parse(rows){return rows.map(r=>({t:new Date(r[0]),name:String(r[1]||''),group:String(r[2]||''),ev:String(r[3]||''),topic:String(r[4]||''),code:String(r[4]||'').split(' ')[0],game:String(r[5]||''),score:+r[6]||0,c:+r[7]||0,w:+r[8]||0,acc:+r[9]||0,missed:String(r[10]||'').split(',').filter(Boolean),ver:String(r[11]||''),extra:String(r[12]||'')})).filter(r=>r.name&&r.name!=='TEST'&&!isNaN(r.t))}
 const fdate=d=>d.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 const accCol=a=>a>=70?'#c6ff4a':a>=50?'#ffb84a':'#ff5a6b';
 function renderTeacher(){const tb=$('#tbody');if(DATA){renderDash();return}
@@ -834,26 +935,81 @@ function renderTeacher(){const tb=$('#tbody');if(DATA){renderDash();return}
 function renderDash(){const all=DATA,now=Date.now(),days=DF.days==='all'?Infinity:+DF.days;
  const groups=[...new Set(all.map(r=>r.group))].sort(),inG=all.filter(r=>(!DF.group||r.group===DF.group)&&(now-r.t)<=days*864e5),pupils=[...new Set(inG.map(r=>r.name+'|'+r.group))].sort();
  const rows=inG.filter(r=>!DF.pupil||r.name+'|'+r.group===DF.pupil),runs=rows.filter(r=>r.ev==='run');
- const P={};runs.forEach(r=>{const k=r.name+'|'+r.group,p=P[k]||(P[k]={name:r.name,group:r.group,runs:0,c:0,w:0,last:r.t,tp:{}});p.runs++;p.c+=r.c;p.w+=r.w;if(r.t>p.last)p.last=r.t;const tp=p.tp[r.code]||(p.tp[r.code]={c:0,w:0});tp.c+=r.c;tp.w+=r.w});
+ const exams=rows.filter(r=>r.ev==='exam');
+ const P={},gp=r=>{const k=r.name+'|'+r.group;return P[k]||(P[k]={name:r.name,group:r.group,runs:0,c:0,w:0,last:r.t,tp:{},xn:0,xm:0,xmax:0})};
+ runs.forEach(r=>{const p=gp(r);p.runs++;p.c+=r.c;p.w+=r.w;if(r.t>p.last)p.last=r.t;const tp=p.tp[r.code]||(p.tp[r.code]={c:0,w:0});tp.c+=r.c;tp.w+=r.w});
+ exams.forEach(r=>{const p=gp(r);p.xn++;p.xm+=r.c;p.xmax+=r.c+r.w;if(r.t>p.last)p.last=r.t});
  const plist=Object.values(P).sort((a,b)=>b.last-a.last);const tc=runs.reduce((a,r)=>a+r.c,0),tw=runs.reduce((a,r)=>a+r.w,0);
  const TS={};runs.forEach(r=>{const s=TS[r.code]||(TS[r.code]={c:0,w:0});s.c+=r.c;s.w+=r.w});
- const MC={};runs.forEach(r=>r.missed.forEach(id=>MC[id]=(MC[id]||0)+1));const mlist=Object.entries(MC).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const MC={};runs.concat(exams).forEach(r=>r.missed.forEach(id=>MC[id]=(MC[id]||0)+1));const mlist=Object.entries(MC).sort((a,b)=>b[1]-a[1]).slice(0,10);
  const weak=p=>{const e=Object.entries(p.tp).filter(([,s])=>s.c+s.w>=4).map(([k,s])=>[k,s.c/(s.c+s.w)]).sort((a,b)=>a[1]-b[1])[0];if(!e)return'–';const t=TOPICS.find(t=>t.code===e[0]);return `${e[0]} ${t?t.title:''} (${Math.round(e[1]*100)}%)`};
  const opt=(v,l,s)=>`<option value="${esc(v)}"${v===s?' selected':''}>${esc(l)}</option>`;
  $('#tbody').innerHTML=`${SAMPLE?'<p><span class="sample">Sample data: made-up pupils to preview the dashboard</span></p>':''}
  <div class="dtool"><label>Group<select id="fG">${opt('','All groups',DF.group)}${groups.map(g=>opt(g,g,DF.group)).join('')}</select></label><label>Pupil<select id="fP">${opt('','All pupils',DF.pupil)}${pupils.map(p=>opt(p,p.replace('|',' · '),DF.pupil)).join('')}</select></label><label>Period<select id="fD">${opt('1','Last 24 hours',DF.days)}${opt('7','Last 7 days',DF.days)}${opt('30','Last 30 days',DF.days)}${opt('all','All time',DF.days)}</select></label><label>&nbsp;<span class="row"><button class="btn sm" id="fR">Refresh</button><button class="btn sm gh" id="fX">Sign out</button></span></label></div>
  <div class="kpis"><div class="kpi"><b>${plist.length}</b><span>pupils active</span></div><div class="kpi"><b>${runs.length}</b><span>games played</span></div><div class="kpi"><b>${tc+tw}</b><span>questions answered</span></div><div class="kpi"><b style="color:${accCol(tc+tw?tc/(tc+tw)*100:0)}">${tc+tw?Math.round(tc/(tc+tw)*100):0}%</b><span>accuracy</span></div></div>
- <div class="card" style="margin-top:18px"><h3>Pupils</h3><p class="meta" style="margin-bottom:8px">Click a pupil to see only their results.</p><div class="scroll"><table class="stack"><thead><tr><th>Pupil</th><th>Group</th><th>Last active</th><th class="n">Games</th><th class="n">Answered</th><th class="n">Accuracy</th><th>Weakest topic</th></tr></thead><tbody>${plist.length?plist.map(p=>{const a=p.c+p.w?Math.round(p.c/(p.c+p.w)*100):0;return `<tr class="click" data-p="${esc(p.name+'|'+p.group)}"><td data-l="Pupil"><b>${esc(p.name)}</b></td><td data-l="Group">${esc(p.group)}</td><td data-l="Last active">${fdate(p.last)}</td><td class="n" data-l="Games">${p.runs}</td><td class="n" data-l="Answered">${p.c+p.w}</td><td class="n" data-l="Accuracy"><span class="pill" style="background:${accCol(a)};color:#0b0d1c">${a}%</span></td><td data-l="Weakest topic">${esc(weak(p))}</td></tr>`}).join(''):'<tr><td colspan="7" class="meta">No games played in this period.</td></tr>'}</tbody></table></div></div>
+ <div class="card" style="margin-top:18px"><h3>Pupils</h3><p class="meta" style="margin-bottom:8px">Click a pupil to see only their results.</p><div class="scroll"><table class="stack"><thead><tr><th>Pupil</th><th>Group</th><th>Last active</th><th class="n">Games</th><th class="n">Answered</th><th class="n">Accuracy</th><th class="n">Exam avg</th><th>Weakest topic</th></tr></thead><tbody>${plist.length?plist.map(p=>{const a=p.c+p.w?Math.round(p.c/(p.c+p.w)*100):0;return `<tr class="click" data-p="${esc(p.name+'|'+p.group)}"><td data-l="Pupil"><b>${esc(p.name)}</b></td><td data-l="Group">${esc(p.group)}</td><td data-l="Last active">${fdate(p.last)}</td><td class="n" data-l="Games">${p.runs}</td><td class="n" data-l="Answered">${p.c+p.w}</td><td class="n" data-l="Accuracy">${p.c+p.w?`<span class="pill" style="background:${accCol(a)};color:#0b0d1c">${a}%</span>`:'–'}</td><td class="n" data-l="Exam avg">${p.xmax?`<span class="pill" style="background:${accCol(p.xm/p.xmax*100)};color:#0b0d1c">${Math.round(p.xm/p.xmax*100)}%</span> <small class="meta">(${p.xn})</small>`:'–'}</td><td data-l="Weakest topic">${esc(weak(p))}</td></tr>`}).join(''):'<tr><td colspan="8" class="meta">No games or exams in this period.</td></tr>'}</tbody></table></div></div>
  <div class="dgrid" style="margin-top:18px"><div class="card"><h3>Accuracy by topic</h3>${TOPICS.map(t=>{const s=TS[t.code]||{c:0,w:0},n=s.c+s.w,a=n?Math.round(s.c/n*100):0;return `<div class="hb"><span>${t.code} ${esc(t.title)}</span><span class="tr"><i style="width:${n?a:0}%;background:${accCol(a)}"></i></span><span class="meta" style="text-align:right">${n?a+'%':'–'} <small>(${n})</small></span></div>`}).join('')}</div>
- <div class="card"><h3>Most missed questions</h3>${mlist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th class="n">Missed</th></tr></thead><tbody>${mlist.map(([id,n])=>{const x=QBYID[id];return x?`<tr><td data-l="Question"><span class="meta">${x.t.code}</span> ${esc(x.q[0])}</td><td data-l="Answer">${esc(x.q[1])}</td><td class="n" data-l="Missed">${n}</td></tr>`:''}).join('')}</tbody></table></div>`:'<p class="meta">No missed questions yet.</p>'}</div></div>
+ <div class="card"><h3>Most missed questions</h3>${mlist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th class="n">Missed</th></tr></thead><tbody>${mlist.map(([id,n])=>{const x=QBYID[id],e=XBYID[id];return x?`<tr><td data-l="Question"><span class="meta">${x.t.code}</span> ${esc(x.q[0])}</td><td data-l="Answer">${esc(x.q[1])}</td><td class="n" data-l="Missed">${n}</td></tr>`:e?`<tr><td data-l="Question"><span class="meta">${e.topic.code} exam</span> ${esc(e.q)}</td><td data-l="Answer">${esc(e.ms[0])}…</td><td class="n" data-l="Missed">${n}</td></tr>`:''}).join('')}</tbody></table></div>`:'<p class="meta">No missed questions yet.</p>'}</div></div>
+ <div class="card" style="margin-top:18px"><h3>Exam Hall attempts</h3><p class="meta" style="margin-bottom:8px">Pupils mark these themselves against the mark scheme, so treat them as a guide.</p><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Pupil</th><th>Paper / topic</th><th class="n">Marks</th><th class="n">%</th><th class="n">Time</th></tr></thead><tbody>${exams.slice().sort((a,b)=>b.t-a.t).slice(0,25).map(r=>{let ex={};try{ex=JSON.parse(r.extra||'{}')}catch(e){}return `<tr><td data-l="When">${fdate(r.t)}</td><td data-l="Pupil">${esc(r.name)} <span class="meta">${esc(r.group)}</span></td><td data-l="Paper / topic">${esc(r.topic)}</td><td class="n" data-l="Marks">${r.c} / ${r.c+r.w}</td><td class="n" data-l="%"><span class="pill" style="background:${accCol(r.acc)};color:#0b0d1c">${r.acc}%</span></td><td class="n" data-l="Time">${ex.mins!=null?ex.mins+' min':'–'}</td></tr>`}).join('')||'<tr><td colspan="6" class="meta">No exam attempts yet.</td></tr>'}</tbody></table></div></div>
  <div class="card" style="margin-top:18px"><h3>Recent games</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Pupil</th><th>Topic</th><th>Game</th><th class="n">Score</th><th class="n">Right / wrong</th><th class="n">Accuracy</th></tr></thead><tbody>${runs.slice().sort((a,b)=>b.t-a.t).slice(0,25).map(r=>`<tr><td data-l="When">${fdate(r.t)}</td><td data-l="Pupil">${esc(r.name)} <span class="meta">${esc(r.group)}</span></td><td data-l="Topic">${esc(r.topic)}</td><td data-l="Game">${esc(r.game)}</td><td class="n" data-l="Score">${r.score}</td><td class="n" data-l="Right / wrong">${r.c} / ${r.w}</td><td class="n" data-l="Accuracy">${r.acc}%</td></tr>`).join('')||'<tr><td colspan="7" class="meta">Nothing yet.</td></tr>'}</tbody></table></div></div>`;
  $('#fG').onchange=e=>{DF.group=e.target.value;DF.pupil='';renderDash()};$('#fP').onchange=e=>{DF.pupil=e.target.value;renderDash()};$('#fD').onchange=e=>{DF.days=e.target.value;renderDash()};
  $('#fX').onclick=()=>{DATA=null;SAMPLE=false;renderTeacher()};
  $('#fR').onclick=async()=>{if(SAMPLE||!DATA.key){DATA=parse(sampleRows());renderDash();return}const k=DATA.key;try{const j=await(await fetch(LOG_URL+'?key='+encodeURIComponent(k))).json();if(j.ok){DATA=parse(j.rows||[]);DATA.key=k;renderDash();toast('Results refreshed')}}catch(e){toast('Could not refresh')}};
  document.querySelectorAll('tr[data-p]').forEach(tr=>tr.onclick=()=>{DF.pupil=tr.dataset.p;renderDash()})}
 
+
+/* ---------- Exam Hall ---------- */
+const OCR_URL='https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/';
+let X=null,xT=0;
+const xnorm=v=>String(v||'').toLowerCase().replace(/[\s,]/g,'');
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function mockSet(paper){const by=TOPICS.filter(t=>t.paper===paper).map(t=>shuffle(XQ.filter(x=>x.t===t.id)));const out=[];let mk=0,i=0;while(mk<48&&by.some(a=>a.length)){const a=by[i%by.length];if(a.length){const x=a.shift();out.push(x);mk+=x.m}i++}return out.sort((a,b)=>TOPICS.indexOf(a.topic)-TOPICS.indexOf(b.topic))}
+function renderExam(){const card=(lab,h,d,btn)=>`<article class="xcard"><span class="genre">${lab}</span><h3>${h}</h3><p class="meta">${d}</p>${btn}</article>`;
+ $('#xcards').innerHTML=card('Mock paper','Paper 1: Computer systems','About 48 marks · about 53 minutes · topics 1.1 to 1.6. A new mix of questions each time.','<button class="btn" data-x="p1">Start mock</button>')+
+ card('Mock paper','Paper 2: Algorithms and programming','About 48 marks · about 53 minutes · topics 2.1 to 2.5. A new mix of questions each time.','<button class="btn" data-x="p2">Start mock</button>')+
+ card('Topic practice','One topic, every question','Answer all the exam questions for one topic, then mark them.',`<label class="meta" for="xt">Topic</label><select id="xt">${TOPICS.map(t=>`<option value="${t.id}"${t.id===S.topic?' selected':''}>${t.code} ${esc(t.title)} (${XQ.filter(x=>x.t===t.id).length} questions)</option>`).join('')}</select><button class="btn gh" data-x="topic">Start practice</button>`);
+ $('#xhist').innerHTML=S.exams.length?`<div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Paper / topic</th><th class="n">Marks</th><th class="n">%</th></tr></thead><tbody>${S.exams.slice(0,15).map(e=>`<tr><td data-l="When">${fdate(new Date(e.d))}</td><td data-l="Paper / topic">${esc(e.title)}</td><td class="n" data-l="Marks">${e.marks} / ${e.max}</td><td class="n" data-l="%"><span class="pill" style="background:${accCol(e.marks/e.max*100)};color:#0b0d1c">${Math.round(e.marks/e.max*100)}%</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="meta">No exam attempts yet.</p>'}
+function startExam(kind){if(!S.name){showTab('topics');toast('Sign in with your first name and group first');return}
+ let items,title;if(kind==='topic'){const t=TOPICS.find(t=>t.id===$('#xt').value);items=XQ.filter(x=>x.t===t.id);title=t.code+' '+t.title}else{items=mockSet(kind==='p1'?1:2);title=kind==='p1'?'Mock Paper 1':'Mock Paper 2'}
+ const max=items.reduce((a,x)=>a+x.m,0);X={kind,title,items:items.map(x=>({x,ans:'',tick:[]})),i:0,start:Date.now(),stage:'answer',max,target:Math.round(max*1.1)*60,leave:0};
+ $('#xov').hidden=false;document.body.style.overflow='hidden';clearInterval(xT);xT=setInterval(()=>{const e=$('#xtime');if(e&&X&&X.stage==='answer'){const el=(Date.now()-X.start)/1000;e.textContent=fmtT(el)+' / '+fmtT(X.target);e.style.color=el>X.target?'var(--red)':''}},1000);renderX()}
+function closeExam(){clearInterval(xT);X=null;$('#xov').hidden=true;document.body.style.overflow='';renderAll();renderExam()}
+function xMarks(it){if(it.x.ex)return it.x.ex.map(xnorm).includes(xnorm(it.ans))?it.x.m:0;return Math.min(it.x.m,it.tick.length)}
+function renderX(){const b=$('#xbox');
+ if(X.stage==='answer'){const it=X.items[X.i],x=it.x,n=X.items.length;
+  b.innerHTML=`<div class="xhead"><b class="d">${esc(X.title)}</b><span class="meta">Time <b id="xtime">${fmtT((Date.now()-X.start)/1000)} / ${fmtT(X.target)}</b></span><span class="meta">${X.max} marks</span><button class="btn sm" id="xfin">Finish and mark</button><button class="btn sm gh" id="xquit">${X.leave?'Tap again to leave':'Leave'}</button></div>
+  <div class="xnav">${X.items.map((t,k)=>`<button data-xi="${k}" class="${k===X.i?'on':''} ${t.ans.trim()?'done':''}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>
+  <div class="xq"><p class="meta">Question ${X.i+1} of ${n} · ${esc(x.topic.code)} ${esc(x.topic.title)}</p><p class="xs">${esc(x.q)} <span class="mk">[${x.m} mark${x.m>1?'s':''}]</span></p>${x.c?`<pre class="code">${esc(x.c)}</pre>`:''}
+  <label for="xa" class="sr">Your answer</label><textarea id="xa" rows="${Math.max(3,x.m*2)}" placeholder="Write your answer here. Aim for one clear point per mark.">${esc(it.ans)}</textarea>
+  <div class="row"><button class="btn gh" id="xprev" ${X.i?'':'disabled'}>Previous</button><button class="btn" id="xnext">${X.i<n-1?'Next question':'Finish and mark'}</button></div></div>`;
+  $('#xa').oninput=e=>{it.ans=e.target.value;const nb=b.querySelector(`[data-xi="${X.i}"]`);nb&&nb.classList.toggle('done',!!it.ans.trim())};$('#xa').focus();
+  $('#xprev').onclick=()=>{X.i--;renderX()};$('#xnext').onclick=()=>{if(X.i<n-1){X.i++;renderX()}else{X.stage='mark';renderX()}};
+  $('#xfin').onclick=()=>{X.stage='mark';renderX()};$('#xquit').onclick=()=>{if(X.leave)closeExam();else{X.leave=1;renderX();setTimeout(()=>{if(X){X.leave=0;const q=$('#xquit');q&&(q.textContent='Leave')}},3000)}};
+  b.querySelectorAll('[data-xi]').forEach(e=>e.onclick=()=>{X.i=+e.dataset.xi;renderX()});return}
+ if(X.stage==='mark'){X.mins=Math.round((Date.now()-X.start)/60000);
+  const tot=()=>X.items.reduce((a,it)=>a+xMarks(it),0);
+  b.innerHTML=`<div class="xhead"><b class="d">Mark your answers</b><span class="meta">Total <b id="xtot">${tot()}</b> / ${X.max}</span><button class="btn sm pk" id="xsub">Submit my marks</button></div>
+  <p class="meta">Tick each mark scheme point your answer clearly makes. You get one mark per point, up to the marks for the question. Be honest: these marks go to your teacher. Questions with one exact answer are marked for you.</p>
+  ${X.items.map((it,k)=>{const x=it.x,auto=!!x.ex,got=xMarks(it);return `<div class="xm" data-k="${k}"><p class="xs"><b>${k+1}.</b> ${esc(x.q)} <span class="mk">[${x.m}]</span></p>${x.c?`<pre class="code">${esc(x.c)}</pre>`:''}<div class="ya"><span class="meta">Your answer</span><p>${it.ans.trim()?esc(it.ans).replace(/\n/g,'<br>'):'<i class="meta">No answer</i>'}</p></div>
+   <div class="msch"><span class="meta">Mark scheme${auto?` · auto-marked: ${got?'<b style="color:var(--li)">correct</b>':'<b style="color:var(--red)">not correct</b>'}`:''}</span>${x.ms.map((m,j)=>auto?`<div class="pt">${esc(m)}</div>`:`<label class="pt"><input type="checkbox" data-k="${k}" data-j="${j}" ${it.tick.includes(j)?'checked':''}> ${esc(m)}</label>`).join('')}</div>
+   <p class="meta">Marks: <b data-got="${k}">${got}</b> / ${x.m}${!auto&&x.ms.length>x.m?` (any ${x.m} of the ${x.ms.length} points)`:''}</p></div>`}).join('')}
+  <div class="row"><button class="btn pk" id="xsub2">Submit my marks</button><button class="btn gh" id="xback">Back to my answers</button></div>`;
+  b.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{const it=X.items[+cb.dataset.k],j=+cb.dataset.j;it.tick=cb.checked?[...new Set([...it.tick,j])]:it.tick.filter(v=>v!==j);b.querySelector(`[data-got="${cb.dataset.k}"]`).textContent=xMarks(it);$('#xtot').textContent=tot()});
+  $('#xsub').onclick=$('#xsub2').onclick=submitExam;$('#xback').onclick=()=>{X.stage='answer';renderX()};b.scrollTop=0;return}
+ const pct=Math.round(X.marks/X.max*100),byT={};X.items.forEach(it=>{const k=it.x.topic.code,o=byT[k]||(byT[k]={t:it.x.topic,g:0,m:0});o.g+=xMarks(it);o.m+=it.x.m});
+ const miss=X.items.filter(it=>xMarks(it)<it.x.m);
+ b.innerHTML=`<div class="xhead"><b class="d">${esc(X.title)}: results</b></div><div class="gend" style="position:static;background:none;padding:0"><div class="kp"><div>Marks<b>${X.marks} / ${X.max}</b></div><div>Percentage<b style="color:${accCol(pct)}">${pct}%</b></div><div>Time<b>${X.mins} min</b></div></div></div>
+  <h3 class="d">By topic</h3>${Object.values(byT).map(o=>`<div class="hb"><span>${o.t.code} ${esc(o.t.title)}</span><span class="tr"><i style="width:${o.g/o.m*100}%;background:${accCol(o.g/o.m*100)}"></i></span><span class="meta" style="text-align:right">${o.g}/${o.m}</span></div>`).join('')}
+  ${miss.length?`<h3 class="d">Where you lost marks</h3><div class="rv">${miss.map(it=>`<div>${esc(it.x.q)} <span class="meta">(${xMarks(it)}/${it.x.m})</span><br>${it.x.ms.map(m=>'<b>•</b> '+esc(m)).join('<br>')}</div>`).join('')}</div>`:'<p>Full marks. Outstanding.</p>'}
+  <div class="row" style="margin-top:14px"><button class="btn" id="xdone">Done</button><a class="btn gh" href="${OCR_URL}" target="_blank" rel="noopener">OCR past papers</a></div>`;
+ $('#xdone').onclick=closeExam}
+function submitExam(){X.marks=X.items.reduce((a,it)=>a+xMarks(it),0);X.stage='done';const pct=Math.round(X.marks/X.max*100),byT={};X.items.forEach(it=>{const k=it.x.topic.code;byT[k]=byT[k]||[0,0];byT[k][0]+=xMarks(it);byT[k][1]+=it.x.m});
+ S.exams.unshift({d:Date.now(),title:X.title,marks:X.marks,max:X.max});S.exams=S.exams.slice(0,40);addXP(X.marks*5);save();
+ log('exam',{topic:X.title,game:'Exam Hall',score:X.marks,correct:X.marks,wrong:X.max-X.marks,acc:pct,missed:X.items.filter(it=>xMarks(it)<it.x.m).map(it=>it.x.id).join(','),extra:JSON.stringify({type:X.kind,max:X.max,mins:X.mins,self:true,byTopic:byT})});
+ toast('Marks saved: '+X.marks+' / '+X.max);renderX();$('#xbox').scrollTop=0}
+
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-topic],[data-play]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-topic],[data-play],[data-x]');if(!t)return;if(t.dataset.x){startExam(t.dataset.x);return}
  if(t.dataset.tab)showTab(t.dataset.tab);
  else if(t.dataset.topic){if(!S.name){toast('Sign in with your first name and group first');const j=$('#jn');j&&j.focus();return}S.topic=t.dataset.topic;save();renderArcade();showTab('arcade')}
  else if(t.dataset.play)play(t.dataset.play)});
