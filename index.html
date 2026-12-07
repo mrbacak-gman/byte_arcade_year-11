@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byte Arena J277</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: competitive esports arcade for Year 11 revision; sharp and confident, never babyish
+   IDEA: a games console library where every cartridge is a J277 topic
+   PICTURE: the topic library itself, then live canvas games with the answers built into play
+   COLOUR+TYPE: deep indigo, electric cyan, hot pink, lime for correct; Chakra Petch display, Inter text
+   LAYOUT: sticky header + tabs, topic library by paper, topic arcade cards, overlays for play */
+:root{color-scheme:dark;--bg:#0b0d1c;--pan:#141933;--pan2:#1c2346;--line:#2a3366;--ink:#eef1ff;--mut:#a7afd8;--cy:#3ee6ff;--pk:#ff4fa3;--li:#c6ff4a;--red:#ff5a6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.d{font-family:"Chakra Petch",Inter,sans-serif;letter-spacing:.01em}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,14px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meta{color:var(--mut);font-size:14px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--cy);color:#04121a;font-weight:800;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 6px 18px rgba(62,230,255,.25);transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.pk{background:var(--pk);color:#1a0010;box-shadow:0 6px 18px rgba(255,79,163,.3)}
+.btn.gh{background:var(--pan2);color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+input,select{font:16px Inter,sans-serif;background:#0a0d1d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(11,13,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:10px}
+.logo{font-size:20px;font-weight:700;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--cy),var(--pk),var(--li),var(--cy));box-shadow:0 0 16px rgba(62,230,255,.5)}
+.logo small{font:600 12px Inter,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.xp{width:70px;height:6px;border-radius:9px;background:#0a0d1d;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk))}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:10px 14px;min-height:44px;font-weight:600;white-space:nowrap;flex:none}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--cy)}
+.tab:disabled{opacity:.4}
+.mute{background:var(--pan);border:1px solid var(--line);border-radius:999px;min-height:36px;padding:4px 12px;font-size:14px}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <span class="logo d"><i></i>BYTE ARENA <small>OCR J277</small></span>
+    <span class="chip" id="who">Not signed in</span>
+    <span class="chip">Lv <b id="lvl">1</b><span class="xp"><i id="xpb" style="width:0"></i></span></span>
+    <button class="mute" id="mute" aria-pressed="false">Sound on</button>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-tab="topics">Topics</button>
+    <button class="tab" role="tab" data-tab="arcade" id="tabArc">Arcade</button>
+    <button class="tab" role="tab" data-tab="profile">My progress</button>
+    <button class="tab" role="tab" data-tab="teacher">Teacher</button>
+  </nav>
+</header>
+
+<style>
+main{padding-block:28px 80px}
+.view h1{font:700 clamp(28px,4vw,44px)/1.05 "Chakra Petch",sans-serif;margin:0 0 10px;text-wrap:balance}
+.view h2{font:700 20px/1.2 "Chakra Petch",sans-serif;margin:30px 0 12px}
+.lede{color:var(--mut);max-width:66ch;margin:0 0 22px}
+.join{background:linear-gradient(135deg,#1b2350,#2a1450);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;margin-bottom:26px;max-width:720px}
+.join form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:end}
+.join label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.err{color:#ff9aa6;font-weight:600;margin:0;min-height:1.2em}
+@media(max-width:520px){.join form{grid-template-columns:1fr 1fr}.join form .btn{grid-column:1/-1}}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tile{position:relative;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:grid;gap:10px;overflow:hidden;transition:transform .15s,border-color .15s}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tc)}
+.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
+.tile .code{font:700 34px/1 "Chakra Petch",sans-serif;color:var(--tc)}
+.tile b{font-size:18px;line-height:1.25}
+.mbar{height:8px;border-radius:9px;background:#0a0d1d;overflow:hidden}.mbar i{display:block;height:100%;background:var(--tc)}
+.tile .row{justify-content:space-between}
+.med{display:flex;gap:4px}.med span{width:14px;height:14px;border-radius:50%;background:#2a3366}
+.med .on1{background:#d08a4b}.med .on2{background:#c9d1e8}.med .on3{background:#ffd84a}
+</style>
+<main>
+<div class="wrap">
+<section class="view" id="v-topics" hidden>
+  <h1>Pick a topic. Your arcade loads with it.</h1>
+  <p class="lede">Every game is built from the topic you choose. You only score by picking the right answers, and every mistake shows you the correct one. New games unlock as you get more right.</p>
+  <div id="joinBox"></div>
+  <h2>Paper 1: Computer systems</h2><div class="lib" id="p1"></div>
+  <h2>Paper 2: Computational thinking, algorithms and programming</h2><div class="lib" id="p2"></div>
+</section>
+
+<style>
+.tban{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(120deg,var(--pan2),var(--pan));border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:16px;padding:18px 20px;margin-bottom:22px}
+.tban .code{font:700 48px/1 "Chakra Petch",sans-serif;color:var(--tc)}
+.tban h1{margin:0 0 6px;font-size:clamp(22px,3vw,32px)}
+@media(max-width:700px){.tban{grid-template-columns:1fr}.tban .code{font-size:36px}}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.gcard{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;background:#000}.thumb canvas{display:block;width:100%;aspect-ratio:16/9}
+.lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(6,8,20,.78);padding:14px;font-weight:600}
+.lock .d{display:block;color:var(--pk);font-size:18px;margin-bottom:4px}
+.gcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gcard h3{margin:0;font:700 21px/1.2 "Chakra Petch",sans-serif}
+.genre{font-size:13px;font-weight:600;color:var(--tc);text-transform:none}
+.gcard .btn{margin-top:auto}
+</style>
+<section class="view" id="v-arcade" hidden>
+  <div id="arcHead"></div>
+  <div class="games" id="games"></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.st{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.st .row{justify-content:space-between;font-size:14px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.bdg{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;display:grid;gap:4px;justify-items:center}
+.bdg .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font:700 18px "Chakra Petch",sans-serif;color:#0b0d1c;transform:rotate(45deg)}
+.bdg .ic span{transform:rotate(-45deg)}
+.bdg b{font-size:15px;margin-top:8px}.bdg small{color:var(--mut);font-size:13px}
+.bdg.off{opacity:.45}.bdg.off .ic{background:#2a3366!important;color:#55608f}
+pre.rep{white-space:pre-wrap;background:#0a0d1d;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c6ff4a;margin:0}
+</style>
+<section class="view" id="v-profile" hidden>
+  <h1>My progress</h1>
+  <p class="lede" id="profLede"></p>
+  <h2>Topic mastery</h2><div class="stats" id="tstats"></div>
+  <h2>Badges</h2><div class="badges" id="badges"></div>
+  <h2>Progress report</h2>
+  <pre class="rep" id="rep"></pre>
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="copyRep">Copy report</button><span class="meta" id="copyMsg"></span></div>
+</section>
+
+<style>
+.login{max-width:520px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.dtool{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.dtool label{font-size:13px;font-weight:600;color:var(--mut);display:grid;gap:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 34px/1.1 "Chakra Petch",sans-serif;color:var(--cy)}
+.kpi span{color:var(--mut);font-size:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:hidden}
+.card h3{margin:0 0 10px;font:700 18px "Chakra Petch",sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:rgba(62,230,255,.06)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 120px 60px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.hb .tr{height:10px;border-radius:9px;background:#0a0d1d;overflow:hidden}.hb .tr i{display:block;height:100%}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.sample{display:inline-block;background:#3a2a0a;color:#ffd84a;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-teacher" hidden>
+  <h1>Teacher dashboard</h1>
+  <p class="lede">See who has been playing, how accurate they are and which questions the class keeps missing. Results come from your Google Sheet.</p>
+  <div id="tbody"></div>
+</section>
+</div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:rgba(4,5,14,.94);display:grid;place-items:center;padding:10px;overflow:auto}
+.ov[hidden]{display:none}
+.gbox{width:min(1100px,100%,calc((100vh - 250px)*16/9));min-width:min(320px,100%);display:flex;flex-direction:column;gap:8px}
+.ghud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px}
+.ghud .d{font-size:18px;margin-right:auto}
+.ghud b{font-variant-numeric:tabular-nums}
+.gq{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--tc,#3ee6ff);border-radius:12px;padding:10px 14px;min-height:64px;display:grid;gap:6px;align-content:center}
+.gq p{margin:0;font-weight:700;font-size:clamp(15px,2vw,19px);line-height:1.3}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts span{background:#0a0d1d;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px}
+.opts span b{margin-right:6px}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.6)}
+#gcv{display:block;width:100%;height:auto;touch-action:none}
+.gfb{min-height:46px;border-radius:10px;padding:8px 12px;font-size:15px;display:flex;align-items:center;background:var(--pan);border:1px solid var(--line);color:var(--mut)}
+.gfb.ok{background:#173a12;border-color:#3f8a2a;color:#e8ffd6}.gfb.bad{background:#3f1520;border-color:#8a2a3c;color:#ffe3e8}
+.pad{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pad:empty{display:none}
+.pad button{width:68px;height:54px;border-radius:12px;font-size:22px;background:var(--pan2);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.gend{position:absolute;inset:0;background:rgba(6,8,20,.94);overflow:auto;padding:clamp(14px,3vw,30px);display:grid;align-content:start;gap:12px}
+.gend[hidden]{display:none}
+.gend h2{margin:0;font:700 clamp(24px,4vw,40px)/1.05 "Chakra Petch",sans-serif}
+.gend .kp{display:flex;flex-wrap:wrap;gap:16px}
+.gend .kp div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.gend .kp b{display:block;font:700 26px "Chakra Petch",sans-serif;color:var(--cy)}
+.rv{display:grid;gap:8px}
+.rv div{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;font-size:14px}
+.rv b{color:var(--li)}
+#iov .box{width:min(860px,100%);max-height:calc(100vh - 20px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px)}
+.intel{display:grid;gap:8px;margin-top:12px}
+.intel details{background:#0f1430;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.intel summary{cursor:pointer;font-weight:600}
+.intel p{margin:8px 0 0;color:var(--mut)}.intel p b{color:var(--li)}
+.intel .w summary::after{content:" · missed";color:var(--red);font-size:13px}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:90;display:grid;gap:8px;max-width:min(360px,calc(100vw - 28px))}
+.toast{background:var(--pan2);border:1px solid var(--cy);border-radius:12px;padding:10px 14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pop .3s}
+.toast.b{border-color:var(--li);color:var(--li)}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+</style>
+<div class="ov" id="gov" hidden role="dialog" aria-modal="true" aria-label="Game">
+  <div class="gbox">
+    <div class="ghud"><span class="d" id="gname">Game</span><span>Score <b id="gscore">0</b></span><span>Right <b id="gright">0</b></span><span>Wrong <b id="gwrong">0</b></span><button class="btn sm gh" id="gexit">Exit</button></div>
+    <div class="gq" id="gq"><p>Loading…</p></div>
+    <div class="stage"><canvas id="gcv" width="960" height="540"></canvas><div class="gend" id="gend" hidden></div></div>
+    <div class="gfb" id="gfb" aria-live="polite">Pick the right answer to score.</div>
+    <div class="pad" id="pad"></div>
+  </div>
+</div>
+<div class="ov" id="iov" hidden role="dialog" aria-modal="true" aria-label="Intel files"><div class="box" id="ibox"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+{
+/* ---------- OCR J277 question bank: [question, answer, [wrong answers], explanation] ---------- */
+const TOPICS=[
+{id:'arch',code:'1.1',paper:1,title:'Systems architecture',col:'#3ee6ff',qs:[
+['Register that holds the address of the next instruction','Program Counter',['MAR','MDR','Accumulator'],'The PC holds the address of the next instruction to be fetched. It increments after each fetch.'],
+['Register that holds the address being read from or written to','MAR',['MDR','Program Counter','Accumulator'],'The Memory Address Register holds the address in memory that is about to be used.'],
+['Register that holds data fetched from or going to memory','MDR',['MAR','Program Counter','ALU'],'The Memory Data Register holds the data or instruction just fetched, or data waiting to be written.'],
+['Register that stores the results of calculations','Accumulator',['MAR','Program Counter','Cache'],'The accumulator holds results from the ALU while they are being worked on.'],
+['CPU part that carries out calculations and logic','ALU',['Control Unit','Cache','MAR'],'The Arithmetic Logic Unit does maths and logical comparisons.'],
+['CPU part that decodes instructions and sends control signals','Control Unit',['ALU','Accumulator','Cache'],'The CU decodes instructions and coordinates data moving around the CPU.'],
+['Small, very fast memory inside the CPU for frequently used data','Cache',['RAM','ROM','Virtual memory'],'Cache is faster than RAM and stores data and instructions the CPU uses often.'],
+['Clock speed is measured in…','Hertz (GHz)',['Bytes (GB)','Bits per second','Pixels'],'Clock speed is cycles per second. 3 GHz = 3 billion cycles per second.'],
+['Main benefit of more CPU cores','More tasks at once',['More storage space','A faster internet','Bigger screen'],'Each core can process instructions, so more cores can work in parallel.'],
+['Architecture where data and instructions share the same memory','Von Neumann',['Embedded','Client-server','Peer-to-peer'],'Von Neumann architecture stores data and instructions together in memory.'],
+['A computer built into a larger device to do one job','Embedded system',['Server','Desktop PC','Mainframe'],'Embedded systems are dedicated to one task, e.g. a washing machine controller.'],
+['Which is an embedded system?','Washing machine chip',['Gaming PC','Laptop','Web server'],'A washing machine controller has one dedicated function, so it is embedded.'],
+['First stage of the fetch-execute cycle','Fetch',['Decode','Execute','Store'],'The cycle is fetch, decode, execute, repeated billions of times a second.'],
+['Why might doubling cores NOT double speed?','Software may not use them',['Cores slow the clock','RAM gets smaller','Cache is deleted'],'Programs must be written to split work between cores to benefit.'],
+['Larger cache generally means…','Fewer slow RAM fetches',['Less storage','Slower clock','More heat only'],'More cache means more data is close to the CPU, so it waits less for RAM.'],
+['Purpose of the CPU','Process instructions',['Store files long term','Display images','Connect to Wi-Fi'],'The CPU fetches, decodes and executes instructions to process data.']]},
+
+{id:'mem',code:'1.2',paper:1,title:'Memory and storage',col:'#c6ff4a',qs:[
+['Volatile main memory that holds running programs','RAM',['ROM','SSD','Hard disk'],'RAM is volatile: it loses its contents when power is lost.'],
+['Non-volatile memory holding the boot-up instructions','ROM',['RAM','Cache','Virtual memory'],'ROM stores the BIOS/boot program and cannot easily be changed.'],
+['Part of secondary storage used when RAM is full','Virtual memory',['Cache','ROM','Registers'],'Virtual memory swaps data to storage. It is much slower than RAM.'],
+['Number of bits in a byte','8',['4','16','1024'],'1 byte = 8 bits. A nibble is 4 bits.'],
+['1 kilobyte (as used by OCR) =','1000 bytes',['100 bytes','8 bits','1000 bits'],'OCR J277 uses 1 KB = 1000 bytes, 1 MB = 1000 KB, and so on.'],
+['Binary 1010 in denary','10',['12','5','1010'],'8 + 2 = 10.'],
+['Denary 255 in 8-bit binary','11111111',['10000000','11111110','01111111'],'255 is the largest number an 8-bit byte can hold.'],
+['Hex F in denary','15',['16','6','10'],'Hex digits go 0–9 then A=10 to F=15.'],
+['Hex 2A in denary','42',['32','210','24'],'2 × 16 + 10 = 42.'],
+['A binary shift LEFT by 1 place…','Multiplies by 2',['Divides by 2','Adds 1','Inverts the bits'],'Each left shift doubles the number. Right shift halves it.'],
+['Storage with no moving parts','Solid state',['Magnetic','Optical','Floppy disk'],'SSDs use flash memory, so they are fast, quiet and durable.'],
+['Which is optical storage?','Blu-ray disc',['SSD','Hard disk','USB stick'],'Optical storage is read with a laser: CD, DVD, Blu-ray.'],
+['Colours available with a 3-bit colour depth','8',['3','6','16'],'2³ = 8 colours.'],
+['Image file size in bits =','W × H × colour depth',['W + H + depth','W × H only','Depth ÷ pixels'],'Multiply the number of pixels by the bits per pixel.'],
+['Sound quality improves with a higher…','Sample rate',['Clock speed','Pixel count','Bandwidth'],'More samples per second gives a closer match to the original sound.'],
+['Lossy compression…','Removes data forever',['Keeps all data','Makes files bigger','Encrypts the file'],'Lossy permanently discards data. Lossless can rebuild the original exactly.'],
+['Character set that uses 7 bits','ASCII',['Unicode','Hexadecimal','Binary'],'ASCII uses 7 bits: 128 characters.'],
+['Why use Unicode instead of ASCII?','More characters',['Smaller files','Faster CPU','Fewer bits always'],'Unicode covers many languages and symbols, including emoji.']]},
+
+{id:'net',code:'1.3',paper:1,title:'Networks and topologies',col:'#ffb84a',qs:[
+['Network covering a small area like one school','LAN',['WAN','Internet','DNS'],'Local Area Network: one site, infrastructure usually owned by the organisation.'],
+['Network covering a large geographical area','WAN',['LAN','PAN','Switch'],'Wide Area Network: links LANs across distances, often using leased lines.'],
+['Device that forwards data between different networks','Router',['Switch','NIC','Modem cable'],'Routers direct packets between networks using IP addresses.'],
+['Device that connects devices on a LAN using MAC addresses','Switch',['Router','Firewall','DNS server'],'A switch sends frames only to the device they are addressed to.'],
+['Topology where every device connects to a central switch','Star',['Mesh','Bus','Ring'],'Star: if one cable fails only that device is affected.'],
+['Topology where devices connect to many other devices','Mesh',['Star','Bus','Line'],'Mesh has no single point of failure because there are many routes.'],
+['Protocol for secure web pages','HTTPS',['FTP','SMTP','POP'],'HTTPS encrypts web traffic using SSL/TLS.'],
+['Protocol used to SEND email','SMTP',['IMAP','POP','HTTP'],'Simple Mail Transfer Protocol sends email between servers.'],
+['Email protocol that keeps messages on the server','IMAP',['POP','SMTP','FTP'],'IMAP syncs mail across devices. POP downloads and usually deletes it.'],
+['Converts domain names into IP addresses','DNS',['DHCP','HTTP','MAC'],'The Domain Name System looks up the IP address for a web address.'],
+['Unique hardware address of a network card','MAC address',['IP address','URL','Port number'],'MAC addresses are set by the manufacturer and are unique.'],
+['Protocol for transferring files between computers','FTP',['SMTP','IMAP','DNS'],'File Transfer Protocol moves files to and from servers.'],
+['Main benefit of using protocol layers','Change one layer alone',['No protocols needed','Faster CPUs','Free internet'],'Layers are independent, so one can be changed without affecting the others.'],
+['Which would SLOW a network down?','Many users at once',['Using a switch','Fewer devices','Higher bandwidth'],'More users share the same bandwidth, causing congestion.'],
+['Storing files on remote servers over the internet','The cloud',['A LAN','ROM','Virtual memory'],'Cloud storage is accessible anywhere but needs an internet connection.'],
+['What does a packet header contain?','Destination address',['The whole file','The CPU speed','A virus scan'],'Headers include source and destination IP addresses and packet number.'],
+['Wireless networking standard','Wi-Fi',['Ethernet','Fibre','SMTP'],'Wi-Fi uses radio waves; Ethernet uses cables.']]},
+
+{id:'sec',code:'1.4',paper:1,title:'Network security',col:'#ff5a6b',qs:[
+['Fake emails tricking people into giving personal details','Phishing',['Brute force','DoS attack','SQL injection'],'Phishing pretends to be a trusted organisation to steal data.'],
+['Trying every possible password combination','Brute force attack',['Phishing','Worm','Shouldering'],'Brute force uses trial and error. Strong passwords and lockouts stop it.'],
+['Flooding a server with requests so it cannot respond','Denial of service',['Phishing','Trojan','Encryption'],'A DoS attack overloads a server so real users cannot access it.'],
+['Typing code into a web form to access a database','SQL injection',['Phishing','Brute force','Spyware'],'Input validation and parameterised queries prevent SQL injection.'],
+['Malware that encrypts files and demands payment','Ransomware',['Worm','Adware','Firewall'],'Ransomware locks your data until a ransom is paid.'],
+['Malware disguised as legitimate software','Trojan',['Worm','Virus scan','Firewall'],'Trojans trick users into installing them.'],
+['Malware that copies itself across networks on its own','Worm',['Trojan','Phishing','Spyware'],'Worms self-replicate without needing a host file.'],
+['Blocks unauthorised traffic in or out of a network','Firewall',['Router only','Compression','Defrag'],'A firewall checks traffic against rules and blocks suspicious data.'],
+['Paying experts to simulate an attack on your system','Penetration testing',['Phishing','Brute force','Defragging'],'Pen testing finds weaknesses before real attackers do.'],
+['Scrambling data so it cannot be understood if stolen','Encryption',['Compression','Validation','Backup'],'Encrypted data needs a key to be read.'],
+['Manipulating people into revealing information','Social engineering',['Brute force','Encryption','Packet sniffing'],'People are often the weakest point in security.'],
+['Limiting which files each user can open','User access levels',['Encryption','Compression','Cache'],'Access levels give users only the permissions they need.'],
+['Best everyday defence against brute force','Strong passwords',['Bigger monitor','More RAM','Faster Wi-Fi'],'Long, complex passwords take far longer to guess.'],
+['Software that detects and removes malware','Anti-malware',['Firewall only','Defragmenter','Compiler'],'Anti-malware scans files for known threats and quarantines them.'],
+['Example of physical security','Locked server room',['Encryption','Password','Firewall'],'Physical security stops people touching the hardware.'],
+['Best protection against data interception','Encryption',['Defragmentation','Compression','Cache'],'Intercepted data is useless if it is encrypted.']]},
+
+{id:'sys',code:'1.5',paper:1,title:'Systems software',col:'#a98bff',qs:[
+['Software that manages hardware and provides a user interface','Operating system',['Compiler','Web browser','Device driver'],'The OS manages memory, files, users, peripherals and multitasking.'],
+['OS function that shares RAM between programs','Memory management',['File management','User management','Defragmentation'],'The OS allocates and frees memory so programs do not clash.'],
+['OS function that controls printers and keyboards','Peripheral management',['Memory management','Encryption','Compression'],'The OS uses drivers to communicate with peripherals.'],
+['OS function handling usernames and passwords','User management',['File management','Peripheral management','Multitasking'],'User management controls accounts and access rights.'],
+['OS function that organises files into folders','File management',['User management','Memory management','Compression'],'File management handles naming, moving, saving and deleting.'],
+['Software that lets the OS talk to a specific device','Device driver',['Compiler','Utility','Firewall'],'Drivers translate OS commands for a particular piece of hardware.'],
+['Utility that reorganises scattered files on a hard disk','Defragmentation',['Compression','Encryption','Backup'],'Defragging puts file pieces together so the disk reads faster.'],
+['Why should you NOT defragment an SSD?','No benefit, extra wear',['It deletes files','It is illegal','It encrypts data'],'SSDs have no moving parts, and extra writes shorten their life.'],
+['Utility that reduces file size','Compression',['Defragmentation','Encryption','Driver'],'Compression saves storage space and speeds up transfers.'],
+['Backup that copies only changes since the last backup','Incremental',['Full','Physical','Cloud only'],'Incremental backups are fast but restoring needs every backup.'],
+['Backup that copies everything every time','Full backup',['Incremental','Defrag','Compression'],'Full backups are simple to restore but slow and use lots of space.'],
+['Interface with windows, icons, menus and pointer','GUI',['Command line','BIOS','Compiler'],'Graphical User Interfaces are easy for beginners.'],
+['Interface where commands are typed in','Command line',['GUI','Touchscreen','Menu'],'Command lines are powerful and quick for experts.'],
+['Running several programs at once','Multitasking',['Defragmenting','Compiling','Booting'],'The OS switches the CPU between programs very quickly.'],
+['Utility that scrambles files so others cannot read them','Encryption software',['Compression','Defragmenter','Driver'],'Encryption software protects files if a device is lost or stolen.']]},
+
+{id:'eth',code:'1.6',paper:1,title:'Ethical, legal and environmental',col:'#4ad9a0',qs:[
+['Law that makes hacking illegal','Computer Misuse Act',['Data Protection Act','Copyright Act','Freedom of Info Act'],'The Computer Misuse Act 1990 covers unauthorised access and malware.'],
+['Law that controls how personal data is stored','Data Protection Act',['Computer Misuse Act','Copyright Act','Highway Code'],'The DPA 2018 sets rules for organisations handling personal data.'],
+['Law protecting software and creative work from copying','Copyright Act (CDPA)',['Computer Misuse Act','Data Protection Act','Privacy Act'],'The Copyright, Designs and Patents Act 1988 protects creators.'],
+['Software whose source code anyone can view and change','Open source',['Proprietary','Shareware','Malware'],'Open source is usually free, and users can modify it.'],
+['Software whose code is secret and needs a paid licence','Proprietary',['Open source','Freeware','Public domain'],'Proprietary software is owned by a company and comes with support.'],
+['Gap between people with and without access to technology','Digital divide',['Data protection','E-waste','Cloud computing'],'Cost, location and age can all widen the digital divide.'],
+['Environmental problem caused by throwing away old devices','E-waste',['Phishing','Digital divide','Cookies'],'E-waste can contain toxic metals that harm the environment.'],
+['Under the DPA, data should be kept…','No longer than needed',['Forever','On paper only','Publicly'],'Organisations must not keep personal data longer than necessary.'],
+['Logging into a friend\'s account without permission breaks…','Computer Misuse Act',['Copyright Act','Data Protection Act','No law'],'Unauthorised access is an offence even if no damage is done.'],
+['Ethical concern about AI decision-making','Bias in decisions',['Too much colour','Small file sizes','Slow typing'],'AI trained on biased data can make unfair decisions.'],
+['Positive environmental effect of technology','Less travel (video calls)',['More e-waste','More energy use','Rare metals mined'],'Remote meetings reduce fuel use and emissions.'],
+['Example of a privacy concern','Location tracking',['Fast CPUs','Defragmenting','Open source'],'Apps and devices can collect where you go without you noticing.'],
+['Copying and sharing software without a licence','Software piracy',['Open source','Encryption','Compression'],'Piracy breaks the Copyright, Designs and Patents Act.'],
+['Who must follow the Data Protection Act?','Anyone storing personal data',['Only the police','Only schools','Nobody'],'Any organisation that processes personal data must comply.'],
+['Cultural impact of technology','How people communicate',['CPU clock speed','File compression','Binary shifts'],'Social media and messaging have changed how people interact.']]},
+
+{id:'alg',code:'2.1',paper:2,title:'Algorithms',col:'#ff7ad9',qs:[
+['Breaking a problem down into smaller parts','Decomposition',['Abstraction','Iteration','Validation'],'Smaller problems are easier to solve and test.'],
+['Removing unnecessary detail to focus on what matters','Abstraction',['Decomposition','Selection','Casting'],'A tube map is an abstraction: it ignores exact distances.'],
+['Search that checks each item in turn','Linear search',['Binary search','Bubble sort','Merge sort'],'Linear search works on unsorted lists but is slow on big lists.'],
+['Search that needs sorted data and halves the list each time','Binary search',['Linear search','Insertion sort','Bubble sort'],'Binary search checks the middle item and discards half the list.'],
+['Sort that compares and swaps adjacent pairs','Bubble sort',['Merge sort','Insertion sort','Binary search'],'Bubble sort makes passes until no swaps are needed.'],
+['Sort that splits a list into single items then merges them','Merge sort',['Bubble sort','Insertion sort','Linear search'],'Merge sort is efficient on large lists but uses more memory.'],
+['Sort that builds a sorted list one item at a time','Insertion sort',['Merge sort','Bubble sort','Binary search'],'Each item is inserted into the correct place in the sorted part.'],
+['Flowchart symbol for a decision','Diamond',['Rectangle','Parallelogram','Oval'],'Decisions have Yes/No branches coming out of a diamond.'],
+['Flowchart symbol for input or output','Parallelogram',['Diamond','Rectangle','Circle'],'Inputs and outputs use a parallelogram.'],
+['Flowchart symbol for start and end','Rounded rectangle',['Diamond','Parallelogram','Square'],'Terminators (start/stop) are rounded rectangles.'],
+['Binary search on 2, 5, 8, 12, 16: first item checked','8',['2','16','12'],'The middle item is checked first.'],
+['Structured English-like way of writing algorithms','Pseudocode',['Machine code','Assembly','HTML'],'Pseudocode is not a real language, so syntax errors do not matter.'],
+['Table used to track variable values through an algorithm','Trace table',['Truth table','Hash table','Spreadsheet'],'Trace tables help find logic errors.'],
+['Faster search for a large sorted list','Binary search',['Linear search','Bubble search','Random search'],'Binary search needs far fewer comparisons on big sorted lists.'],
+['Result of one bubble sort pass on 3, 1, 2','1, 2, 3',['3, 2, 1','1, 3, 2','2, 1, 3'],'3↔1 swap gives 1,3,2, then 3↔2 swap gives 1,2,3.'],
+['Flowchart symbol for a process','Rectangle',['Diamond','Parallelogram','Oval'],'Processes like calculations use a rectangle.']]},
+
+{id:'prog',code:'2.2',paper:2,title:'Programming fundamentals',col:'#5aa8ff',qs:[
+['Data type for 3.14','Real / float',['Integer','Boolean','Character'],'Numbers with a decimal point are real (float).'],
+['Data type for True or False','Boolean',['String','Integer','Real'],'Booleans have only two possible values.'],
+['Data type for a single letter like "A"','Character',['Boolean','Real','Integer'],'A character is one symbol. A string is several.'],
+['Data type for whole numbers','Integer',['Real','String','Boolean'],'Integers have no decimal part.'],
+['Construct that repeats code','Iteration',['Selection','Sequence','Casting'],'Loops (FOR, WHILE) are iteration.'],
+['Construct that makes a decision with IF','Selection',['Iteration','Sequence','Abstraction'],'Selection chooses which code to run based on a condition.'],
+['17 MOD 5 =','2',['3','3.4','5'],'MOD gives the remainder: 17 = 3 × 5 + 2.'],
+['17 DIV 5 =','3',['2','3.4','85'],'DIV gives the whole number part of division.'],
+['2 ^ 3 =','8',['6','5','9'],'^ means "to the power of": 2 × 2 × 2.'],
+['Loop that runs a set number of times','FOR loop',['WHILE loop','IF statement','SWITCH'],'FOR loops are count-controlled.'],
+['Loop that runs while a condition is true','WHILE loop',['FOR loop','IF statement','Function'],'WHILE loops are condition-controlled.'],
+['Converting "5" into the number 5 is called…','Casting',['Iteration','Concatenation','Validation'],'int("5") casts a string to an integer.'],
+['A named value that cannot change while running','Constant',['Variable','Array','Parameter'],'Constants make code easier to update and read.'],
+['Variable that only exists inside a subroutine','Local variable',['Global variable','Constant','Array'],'Local variables avoid accidental changes elsewhere in the program.'],
+['Subroutine that returns a value','Function',['Procedure','Variable','Loop'],'Functions return a value. Procedures do not.'],
+['Index of the first item in an array (OCR)','0',['1','-1','10'],'OCR arrays are zero-indexed.'],
+['"Hello".length =','5',['4','6','1'],'Count the characters: H-e-l-l-o.'],
+['Data structure with rows and columns','2D array',['Variable','Constant','Boolean'],'Access items with two indexes, e.g. grid[1,2].'],
+['SQL keyword that chooses which columns to show','SELECT',['WHERE','FROM','ORDER'],'SELECT name, age FROM pupils…'],
+['SQL keyword that filters rows','WHERE',['SELECT','FROM','TABLE'],'…WHERE age > 15 keeps only matching rows.'],
+['Joining two strings together','Concatenation',['Casting','Iteration','Selection'],'"Hello " + "World" concatenates two strings.']]},
+
+{id:'rob',code:'2.3',paper:2,title:'Producing robust programs',col:'#ffd84a',qs:[
+['Checking that input is sensible and reasonable','Validation',['Verification','Compilation','Encryption'],'Validation checks data follows rules. It cannot check that data is true.'],
+['Checking data is entered correctly, e.g. typing it twice','Verification',['Validation','Casting','Iteration'],'Double entry and visual checks are verification.'],
+['Check that an age is between 11 and 18','Range check',['Length check','Presence check','Format check'],'Range checks make sure a value is within limits.'],
+['Check that a field has not been left blank','Presence check',['Range check','Type check','Length check'],'Presence checks stop empty inputs.'],
+['Check that a postcode matches a pattern','Format check',['Range check','Presence check','Length check'],'Format checks compare input to a pattern like LL99 9LL.'],
+['Check that a password has at least 8 characters','Length check',['Range check','Format check','Presence check'],'Length checks count characters.'],
+['Error that breaks the rules of the language','Syntax error',['Logic error','Runtime crash only','Validation'],'Syntax errors stop the program from running or translating.'],
+['Program runs but gives the wrong result','Logic error',['Syntax error','Typo error','Validation error'],'Logic errors are found by testing with trace tables.'],
+['Test data at the edge of the valid range','Boundary data',['Normal data','Erroneous data','Random data'],'For 1–10, test 1 and 10, plus 0 and 11 just outside.'],
+['Test data of the wrong type, e.g. "abc" for age','Erroneous data',['Normal data','Boundary data','Valid data'],'Erroneous data should be rejected by validation.'],
+['Testing carried out during development','Iterative testing',['Final testing','No testing','Beta release'],'Each module is tested as it is written.'],
+['Testing carried out at the end of development','Final testing',['Iterative testing','Syntax testing','Unit only'],'Final (terminal) testing checks the whole program meets requirements.'],
+['Main reason for adding comments to code','Easier to understand',['Runs faster','Smaller file','Hides the code'],'Comments help other programmers maintain the code.'],
+['Confirming a user is who they say they are','Authentication',['Validation','Casting','Compression'],'Usernames, passwords and 2FA are authentication.'],
+['Planning for misuse of a program','Defensive design',['Abstraction','Iteration','Concatenation'],'Anticipate misuse, validate input, authenticate users.'],
+['Indentation and meaningful names improve…','Maintainability',['Clock speed','Bandwidth','Compression'],'Maintainable code is easier to read, fix and update.']]},
+
+{id:'bool',code:'2.4',paper:2,title:'Boolean logic',col:'#ff9f5a',qs:[
+['Gate that outputs 1 only if BOTH inputs are 1','AND',['OR','NOT','XOR'],'AND needs every input to be 1.'],
+['Gate that outputs 1 if EITHER input is 1','OR',['AND','NOT','NAND'],'OR needs at least one input to be 1.'],
+['Gate that reverses its input','NOT',['AND','OR','XOR'],'NOT turns 1 into 0 and 0 into 1.'],
+['1 AND 0 =','0',['1','2','10'],'AND needs both inputs to be 1.'],
+['1 OR 0 =','1',['0','2','10'],'OR needs at least one input to be 1.'],
+['NOT 1 =','0',['1','-1','2'],'NOT inverts the input.'],
+['NOT (1 AND 1) =','0',['1','2','11'],'1 AND 1 = 1, then NOT 1 = 0.'],
+['(1 OR 0) AND 1 =','1',['0','2','10'],'1 OR 0 = 1, then 1 AND 1 = 1.'],
+['Rows in a truth table with 2 inputs','4',['2','3','8'],'2² = 4 combinations.'],
+['Rows in a truth table with 3 inputs','8',['6','3','9'],'2³ = 8 combinations.'],
+['The symbol ∨ means…','OR',['AND','NOT','XOR'],'∧ is AND, ∨ is OR, ¬ is NOT.'],
+['The symbol ¬ means…','NOT',['AND','OR','EQUALS'],'¬A means NOT A.'],
+['The symbol ∧ means…','AND',['OR','NOT','PLUS'],'A ∧ B means A AND B.'],
+['A = 1, B = 0. What is A AND NOT B?','1',['0','2','B'],'NOT B = 1, so 1 AND 1 = 1.'],
+['A = 1, B = 0. What is NOT A OR B?','0',['1','2','A'],'NOT A = 0, so 0 OR 0 = 0.'],
+['Logic gate drawn as a triangle with a small circle','NOT',['AND','OR','Buffer'],'The circle (bubble) shows inversion.']]},
+
+{id:'lang',code:'2.5',paper:2,title:'Languages and IDEs',col:'#7ae0ff',qs:[
+['Language close to English, e.g. Python','High-level',['Low-level','Machine code','Binary'],'High-level languages are easy to read and portable.'],
+['Language close to the CPU\'s own instructions','Low-level',['High-level','HTML','Pseudocode'],'Assembly and machine code are low-level.'],
+['Translates the whole program at once into an executable','Compiler',['Interpreter','Assembler','Editor'],'Compiled programs run fast and the source code stays private.'],
+['Translates and runs code one line at a time','Interpreter',['Compiler','Assembler','Linker'],'Interpreters stop at the first error, which helps debugging.'],
+['Translates assembly language into machine code','Assembler',['Compiler','Interpreter','Editor'],'Each assembly instruction becomes one machine code instruction.'],
+['Advantage of a compiler','Fast to run afterwards',['Stops at each error','No translation','Easier to read'],'Once compiled, the executable runs without translating again.'],
+['Advantage of an interpreter when debugging','Stops at the error line',['Makes an executable','Hides source code','Runs faster'],'You can see exactly where the problem is.'],
+['IDE feature that points out mistakes','Error diagnostics',['Run-time environment','Translator only','Compression'],'Error diagnostics highlight and explain errors.'],
+['IDE feature that lets you run and test code','Run-time environment',['Editor','Error diagnostics','Comments'],'The run-time environment runs code inside the IDE.'],
+['IDE tool for writing and editing code','Editor',['Translator','Debugger only','Run-time'],'Editors have features like auto-indent and auto-complete.'],
+['The only language a CPU understands directly','Machine code',['Python','Assembly','Pseudocode'],'Every other language must be translated into machine code.'],
+['Reason to use a low-level language','Direct hardware control',['Easier to learn','More portable','Readable by all'],'Low-level code is used for drivers and embedded systems.'],
+['Pausing a program at a chosen line to inspect it','Breakpoint',['Syntax error','Compiler','Comment'],'Breakpoints let you step through code and watch variables.'],
+['Translator that does NOT create an executable file','Interpreter',['Compiler','Assembler','Linker'],'An interpreter translates each time the program runs.']]}
+];
+TOPICS.forEach(t=>t.qs.forEach(q=>{if(!q[3])q[3]=q[0]+': '+q[1]+'.'}));
+
+/* ---------- drawing helpers ---------- */
+const W=960,H=540;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pick=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const LCOL=['#3ee6ff','#ff4fa3','#c6ff4a','#ffb84a'];
+const LET=['A','B','C','D'];
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function wrapT(c,t,maxW){const ws=String(t).split(' '),ls=[];let l='';for(const w of ws){const tt=l?l+' '+w:w;if(c.measureText(tt).width>maxW&&l){ls.push(l);l=w}else l=tt}if(l)ls.push(l);return ls}
+function label(c,t,x,y,o={}){const size=o.size||16,maxW=o.maxW||170,pad=o.pad||8;c.font=`700 ${size}px Inter, sans-serif`;const ls=wrapT(c,t,maxW).slice(0,3),lh=size*1.2;const w=Math.min(maxW,Math.max(...ls.map(l=>c.measureText(l).width)))+pad*2,h=ls.length*lh+pad*1.3;
+ c.fillStyle=o.bg||'rgba(8,10,26,.88)';rr(c,x-w/2,y-h/2,w,h,8);c.fill();c.strokeStyle=o.bd||'#3ee6ff';c.lineWidth=o.lw||2;c.stroke();c.fillStyle=o.fg||'#fff';c.textAlign='center';c.textBaseline='middle';ls.forEach((l,i)=>c.fillText(l,x,y-h/2+pad*.65+lh*(i+.5)));return{w,h}}
+function nt(c,t,x,y,size,col,al='center'){c.font=`700 ${size}px "Chakra Petch", sans-serif`;c.textAlign=al;c.textBaseline='middle';c.shadowColor=col;c.shadowBlur=14;c.fillStyle=col;c.fillText(t,x,y);c.shadowBlur=0}
+function boom(P,x,y,col,n=26,sp=280){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=60+Math.random()*sp;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.5+Math.random()*.6,col:Array.isArray(col)?pick(col):col})}}
+function stepP(P,dt,g=0){for(const p of P){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=g*dt}return P.filter(p=>p.t>0)}
+function drawP(c,P){for(const p of P){c.globalAlpha=clamp(p.t*1.8,0,1);c.fillStyle=p.col;c.fillRect(p.x-3,p.y-3,6,6)}c.globalAlpha=1}
+function heart(c,x,y,on){c.fillStyle=on?'#ff4fa3':'rgba(255,255,255,.18)';c.beginPath();c.moveTo(x+11,y+20);c.bezierCurveTo(x-6,y+8,x+1,y-4,x+11,y+5);c.bezierCurveTo(x+21,y-4,x+28,y+8,x+11,y+20);c.fill()}
+function hearts(c,n,max,x=18,y=H-36){for(let i=0;i<max;i++)heart(c,x+i*28,y,i<n)}
+function hudBox(c,x,y,w,h){c.fillStyle='rgba(6,8,20,.6)';rr(c,x,y,w,h,10);c.fill()}
+function startCard(c,t){c.fillStyle='rgba(0,0,0,.5)';c.fillRect(0,H/2-34,W,68);nt(c,t,W/2,H/2,24,'#3ee6ff')}
+const SKY=(()=>{const a=[];let x=0;while(x<W){const w=40+Math.random()*70,h=50+Math.random()*120,win=[];for(let i=0;i<14;i++)win.push([4+Math.random()*(w-10),6+Math.random()*(h-12)]);a.push({x,w,h,win});x+=w+4}return a})();
+
+/* ---------- 1. Byte Strike: first-person shooter ---------- */
+function gStrike(R){const HZ=250,LX=[-1.5,-.5,.5,1.5],LY=[-.55,.35,-.35,.55];
+ const g={over:false,hp:5,t:0,aim:{x:W/2,y:H/2+30},drones:[],P:[],shake:0,recoil:0,flash:0,next:0,wave:null};
+ const P=d=>{const s=1/d.z;return{x:W/2+d.ex*(150+110*s)+Math.sin(g.t*1.3+d.bob)*12*s,y:HZ-40+d.ey*(60+40*s)+150*s+Math.sin(g.t*2+d.bob)*6,s}};
+ function wave(){const it=R.deck.next(4);R.ask(it);g.wave={it,done:false};g.drones=it.opts.map((o,k)=>({txt:o,ok:k===it.ci,ex:LX[k],ey:LY[k],z:4,bob:Math.random()*6,alive:true,flee:0}))}
+ function hurt(){g.hp--;g.shake=.35;g.flash=1;beep(110,.25,'sawtooth');if(g.hp<=0)g.over=true}
+ function shoot(){g.recoil=1;beep(170,.07,'sawtooth');if(g.wave.done)return;
+  const list=g.drones.filter(d=>d.alive&&!d.flee).map(d=>({d,p:P(d)})).sort((a,b)=>a.d.z-b.d.z);
+  for(const {d,p} of list){const r=46*p.s+16;if(Math.abs(g.aim.x-p.x)<r*1.5&&Math.abs(g.aim.y-p.y)<r){d.alive=false;boom(g.P,p.x,p.y,d.ok?['#c6ff4a','#fff']:['#ff5a6b','#ffb84a'],34);
+   g.wave.done=true;g.drones.forEach(o=>{if(o.alive&&!o.ok)o.flee=.01});
+   if(d.ok){R.score+=100+Math.round(d.z*40)+R.streak*10;R.answer(g.wave.it,true);g.next=.9}else{hurt();R.answer(g.wave.it,false);g.next=2}return}}}
+ wave();
+ g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);g.recoil=Math.max(0,g.recoil-dt*5);g.flash=Math.max(0,g.flash-dt*2.5);
+  if(I.px!=null){g.aim.x=I.px;g.aim.y=I.py}const k=I.keys,v=560*dt;if(k.L)g.aim.x-=v;if(k.R)g.aim.x+=v;if(k.U)g.aim.y-=v;if(k.D)g.aim.y+=v;g.aim.x=clamp(g.aim.x,8,W-8);g.aim.y=clamp(g.aim.y,8,H-8);
+  const sp=.26+Math.min(.3,R.correct*.012);
+  for(const d of g.drones){if(d.flee){d.flee+=dt;d.ey-=dt*3}else if(d.alive&&!g.wave.done)d.z-=sp*dt}
+  if(!g.wave.done&&g.drones.some(d=>d.alive&&d.z<=1)){g.wave.done=true;hurt();R.answer(g.wave.it,false,'Too slow!');g.drones.forEach(o=>{if(o.alive&&!o.ok)o.flee=.01});g.next=2}
+  if(I.tap)shoot();
+  if(g.wave.done&&!g.over){g.next-=dt;if(g.next<=0)wave()}
+  g.P=stepP(g.P,dt,300)};
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*30*g.shake,(Math.random()-.5)*30*g.shake);
+  let gr=c.createLinearGradient(0,0,0,HZ);gr.addColorStop(0,'#05060f');gr.addColorStop(1,'#2a1452');c.fillStyle=gr;c.fillRect(-20,-20,W+40,HZ+20);
+  c.fillStyle='#ff4fa3';c.globalAlpha=.25;c.beginPath();c.arc(W/2,HZ,120,Math.PI,0);c.fill();c.globalAlpha=1;
+  SKY.forEach(b=>{c.fillStyle='#100a26';c.fillRect(b.x,HZ-b.h,b.w,b.h);c.fillStyle='rgba(62,230,255,.55)';b.win.forEach(w=>c.fillRect(b.x+w[0],HZ-b.h+w[1],3,4))});
+  gr=c.createLinearGradient(0,HZ,0,H);gr.addColorStop(0,'#1d0d40');gr.addColorStop(1,'#04050c');c.fillStyle=gr;c.fillRect(-20,HZ,W+40,H-HZ+20);
+  c.strokeStyle='rgba(255,79,163,.5)';c.lineWidth=1.5;for(let i=-14;i<=14;i++){c.beginPath();c.moveTo(W/2+i*22,HZ);c.lineTo(W/2+i*190,H);c.stroke()}
+  const off=(g.t*.7)%1;for(let i=0;i<16;i++){const z=i+1-off;if(z<.3)continue;const y=HZ+(H-HZ)*.85/z;c.globalAlpha=clamp(1.2/z,0,1)*.6;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.globalAlpha=1;
+  for(const d of [...g.drones].sort((a,b)=>b.z-a.z)){if(!d.alive)continue;const p=P(d),sz=46*p.s+14,good=g.wave.done&&d.ok;
+   c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(p.x,Math.max(p.y+sz*1.6,HZ+20+60*p.s),sz*1.1,sz*.25,0,0,6.283);c.fill();
+   c.fillStyle='#4b5592';c.fillRect(p.x-sz*1.6,p.y-sz*.2,sz*.7,sz*.3);c.fillRect(p.x+sz*.9,p.y-sz*.2,sz*.7,sz*.3);
+   c.fillStyle=good?'#2f5a1a':'#1f2650';c.beginPath();c.arc(p.x,p.y,sz,0,6.283);c.fill();c.strokeStyle=good?'#c6ff4a':'#3ee6ff';c.lineWidth=3;c.stroke();
+   c.fillStyle=good?'#c6ff4a':'#ff4fa3';c.beginPath();c.arc(p.x,p.y,sz*.38,0,6.283);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(p.x-sz*.12,p.y-sz*.12,sz*.1,0,6.283);c.fill();
+   label(c,d.txt,p.x,p.y-sz-28,{size:15,maxW:165,bd:good?'#c6ff4a':'#3ee6ff'})}
+  drawP(c,g.P);
+  const gx=W*.66+(g.aim.x-W/2)*.12,gy=H+g.recoil*20-(g.aim.y-H/2)*.05;
+  if(g.recoil>.7){c.fillStyle='rgba(255,220,120,.9)';c.beginPath();c.arc(gx-70,gy-150,26,0,6.283);c.fill()}
+  c.fillStyle='#262e5c';c.beginPath();c.moveTo(gx-90,gy-150);c.lineTo(gx-50,gy-160);c.lineTo(gx+40,gy-40);c.lineTo(gx+120,gy+10);c.lineTo(gx+10,gy+10);c.closePath();c.fill();
+  c.fillStyle='#3ee6ff';c.fillRect(gx-40,gy-120,50,6);c.fillStyle='#151a38';c.beginPath();c.moveTo(gx-20,gy-60);c.lineTo(gx+40,gy-30);c.lineTo(gx+30,gy+10);c.lineTo(gx-30,gy+10);c.fill();
+  c.strokeStyle='#c6ff4a';c.lineWidth=2.5;c.beginPath();c.arc(g.aim.x,g.aim.y,18,0,6.283);c.stroke();[[-30,-10],[10,30]].forEach(([a,b])=>{c.beginPath();c.moveTo(g.aim.x+a,g.aim.y);c.lineTo(g.aim.x+b,g.aim.y);c.moveTo(g.aim.x,g.aim.y+a);c.lineTo(g.aim.x,g.aim.y+b);c.stroke()});
+  if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(-20,-20,W+40,H+40)}
+  c.restore();hearts(c,g.hp,5);if(R.streak>=3)nt(c,'STREAK x'+R.streak,W-20,H-24,20,'#c6ff4a','right')};
+ return g}
+
+/* ---------- 2. Neon Overdrive: pseudo-3D racer ---------- */
+function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180),DRAW=120,N=600,PZ=CAMH*camD;
+ const segs=[];for(let i=0;i<N;i++){const ph=Math.floor(i/60)%6;segs.push({curve:[0,2.5,0,-3,1.5,-2.2][ph]*Math.sin((i%60)/60*Math.PI)})}
+ const g={over:false,t:0,pos:0,speed:0,max:SEG*44,x:0,time:45,gate:null,P:[],shake:0,boost:0,sky:0,started:false,gates:0};
+ function newGate(){const it=R.deck.next(3);R.ask(it,['LEFT','MIDDLE','RIGHT']);g.gate={it,k:Math.floor((g.pos+PZ)/SEG)+330,done:false}}
+ newGate();
+ g.update=(dt,I)=>{g.t+=dt;const k=I.keys;if(I.tap||k.L||k.R||k.U)g.started=true;if(!g.started)return;
+  const tgt=k.D?g.max*.3:g.max*(g.boost>0?1.25:1);g.speed+=(tgt-g.speed)*Math.min(1,dt*(k.D?3:.8));g.boost=Math.max(0,g.boost-dt);g.shake=Math.max(0,g.shake-dt);
+  const sp=g.speed/g.max,dx=dt*2.4*Math.min(1,sp+.35);let steer=(k.L?-1:0)+(k.R?1:0);if(I.down&&I.px!=null)steer=I.px<W*.42?-1:I.px>W*.58?1:0;g._s=steer;g.x+=steer*dx;
+  const seg=segs[Math.floor(g.pos/SEG)%N];g.x-=dx*sp*seg.curve*.1;g.sky+=seg.curve*sp*dt*12;
+  if(Math.abs(g.x)>1.05)g.speed*=1-dt*1.6;g.x=clamp(g.x,-1.25,1.25);
+  g.pos+=g.speed*dt;R.score+=g.speed*dt/2000;g.time-=dt;
+  const gz=g.gate.k*SEG;if(!g.gate.done&&g.pos+PZ>=gz){g.gate.done=true;const lane=g.x<-.33?0:g.x>.33?2:1,ok=lane===g.gate.it.ci;
+   if(ok){g.time+=5;R.score+=150+R.streak*15;g.boost=1.4;g.gates++;boom(g.P,W/2,H-120,['#c6ff4a','#3ee6ff','#fff'],40,360);R.answer(g.gate.it,true)}
+   else{g.time-=4;g.speed*=.35;g.shake=.6;boom(g.P,W/2,H-110,['#ff5a6b','#ffb84a'],30);R.answer(g.gate.it,false)}
+   newGate()}
+  if(g.time<=0){g.time=0;g.over=true}g.P=stepP(g.P,dt,500)};
+ const proj=(z,xo)=>{const sc=camD/z;return{x:W/2-sc*(g.x*RW-xo)*W/2,y:H/2+sc*CAMH*H/2,w:sc*RW*W/2,sc}};
+ const quad=(c,a,b,f1,f2,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(a.x-a.w*f1,a.y);c.lineTo(b.x-b.w*f1,b.y);c.lineTo(b.x+b.w*f2,b.y);c.lineTo(a.x+a.w*f2,a.y);c.fill()};
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*24*g.shake,0);
+  let gr=c.createLinearGradient(0,0,0,H/2);gr.addColorStop(0,'#12042b');gr.addColorStop(.7,'#5a1665');gr.addColorStop(1,'#ff5a8a');c.fillStyle=gr;c.fillRect(-20,0,W+40,H/2+2);
+  const sx=W/2-((g.sky*2)%W);gr=c.createLinearGradient(0,H/2-170,0,H/2);gr.addColorStop(0,'#ffe66b');gr.addColorStop(1,'#ff4fa3');c.fillStyle=gr;c.beginPath();c.arc(W/2-g.sky%200,H/2-20,110,Math.PI,0);c.fill();
+  c.fillStyle='#5a1665';for(let i=0;i<6;i++)c.fillRect(0,H/2-70+i*12,W,2+i);
+  c.fillStyle='#2a0b3d';c.beginPath();c.moveTo(-20,H/2);for(let x=-20;x<=W+20;x+=40){c.lineTo(x,H/2-30-Math.abs(Math.sin((x+g.sky*3)/120))*60)}c.lineTo(W+20,H/2);c.fill();
+  c.fillStyle='#160930';c.fillRect(-20,H/2,W+40,H/2+20);const base=Math.floor(g.pos/SEG),pct=(g.pos%SEG)/SEG;let xo=0,dx=-segs[base%N].curve*pct,maxy=H;const spr=[];
+  for(let n=0;n<DRAW;n++){const i=base+n,s=segs[i%N],z1=i*SEG-g.pos,z2=(i+1)*SEG-g.pos;if(z1<=camD*10){xo+=dx;dx+=s.curve;continue}
+   const p1=proj(z1,xo),p2=proj(z2,xo+dx);xo+=dx;dx+=s.curve;if(p2.y>=maxy)continue;
+   const alt=Math.floor(i/3)%2;c.fillStyle=alt?'#160930':'#1d0c3c';c.fillRect(-20,p2.y,W+40,p1.y-p2.y+1);
+   quad(c,p1,p2,1.12,1.12,alt?'#ff4fa3':'#f2f0ff');quad(c,p1,p2,1,1,alt?'#262a44':'#2c304e');
+   if(alt){for(const l of [-1/3,1/3]){c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.moveTo(p1.x+p1.w*l-p1.w/60,p1.y);c.lineTo(p2.x+p2.w*l-p2.w/60,p2.y);c.lineTo(p2.x+p2.w*l+p2.w/60,p2.y);c.lineTo(p1.x+p1.w*l+p1.w/60,p1.y);c.fill()}}
+   if(i%7===0)spr.push({t:'pole',p:p1});if(g.gate&&i===g.gate.k&&!g.gate.done)spr.push({t:'gate',p:p1});
+   maxy=p2.y}
+  for(let j=spr.length-1;j>=0;j--){const {t,p}=spr[j];if(t==='pole'){for(const sd of [-1.35,1.35]){const x=p.x+p.w*sd,h=p.sc*2400*H/2;c.fillStyle='#3ee6ff';c.fillRect(x-Math.max(1,p.w/120),p.y-h,Math.max(2,p.w/60),h);c.fillStyle='#ff4fa3';c.beginPath();c.arc(x,p.y-h,Math.max(2,p.w/40),0,6.283);c.fill()}}
+   else{const lw=p.w*2/3,h=lw*.9,opts=g.gate.it.opts;for(let L=0;L<3;L++){const cx=p.x-p.w+lw*(L+.5);c.strokeStyle='#3ee6ff';c.lineWidth=Math.max(1,lw/40);c.strokeRect(cx-lw*.45,p.y-h,lw*.9,h);const fs=clamp(lw/9,0,20);if(fs>=7)label(c,opts[L],cx,p.y-h*.75,{size:fs,maxW:lw*.82,pad:Math.max(3,fs*.4),lw:1.5})}}}
+  const tilt=(I_steer(g))*6,cx=W/2,cy=H-62+(g.started?Math.sin(g.t*30)*1.2:0);
+  c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(cx,cy+40,110,14,0,0,6.283);c.fill();
+  c.save();c.translate(cx,cy);c.rotate(tilt*Math.PI/180);
+  c.fillStyle='#111';c.fillRect(-92,14,34,26);c.fillRect(58,14,34,26);
+  gr=c.createLinearGradient(0,-40,0,30);gr.addColorStop(0,'#ff6fb8');gr.addColorStop(1,'#a3195f');c.fillStyle=gr;rr(c,-100,-14,200,46,12);c.fill();
+  c.fillStyle='#ff4fa3';c.beginPath();c.moveTo(-70,-14);c.lineTo(-52,-46);c.lineTo(52,-46);c.lineTo(70,-14);c.fill();
+  c.fillStyle='#1a1036';c.beginPath();c.moveTo(-58,-16);c.lineTo(-46,-40);c.lineTo(46,-40);c.lineTo(58,-16);c.fill();
+  c.shadowColor='#ff2244';c.shadowBlur=g.speed>10?18:6;c.fillStyle='#ff3355';c.fillRect(-92,-2,46,10);c.fillRect(46,-2,46,10);c.shadowBlur=0;
+  if(g.boost>0){c.fillStyle='rgba(62,230,255,.8)';c.beginPath();c.moveTo(-30,30);c.lineTo(0,30+40+Math.random()*20);c.lineTo(30,30);c.fill()}
+  c.restore();drawP(c,g.P);c.restore();
+  hudBox(c,W/2-90,10,180,52);nt(c,Math.ceil(g.time)+'s',W/2,37,30,g.time<10?'#ff5a6b':'#c6ff4a');
+  const dist=Math.max(0,Math.round((g.gate.k*SEG-(g.pos+PZ))/20));hudBox(c,16,10,180,52);nt(c,'GATE '+dist+'m',30,37,20,'#3ee6ff','left');
+  hudBox(c,W-196,10,180,52);nt(c,Math.round(g.speed/g.max*240)+' km/h',W-30,37,20,'#ff4fa3','right');
+  if(!g.started)startCard(c,'PRESS LEFT / RIGHT TO START')};
+ function I_steer(g){return g._s||0}
+ return g}
+
+/* ---------- 3. Top Bins: football penalties ---------- */
+function gPens(R){const Z=[{x:372,y:150},{x:588,y:150},{x:372,y:252},{x:588,y:252}],GL={x1:266,x2:694,y1:96,y2:304};
+ const CROWD=Array.from({length:520},()=>({x:Math.random()*W,y:8+Math.random()*80,c:pick(['#ff4fa3','#3ee6ff','#c6ff4a','#ffffff','#ffb84a','#6b74b8']),p:Math.random()*6}));
+ const g={over:false,t:0,lives:3,goals:0,state:'aim',sel:0,hover:-1,shotT:12,item:null,ball:{x:480,y:470,s:1},anim:0,P:[],net:0,msg:'',msgT:0,kp:{d:-1,p:0}};
+ function setup(){g.item=R.deck.next(4);R.ask(g.item,['TOP LEFT','TOP RIGHT','BOTTOM LEFT','BOTTOM RIGHT']);g.state='aim';g.shotT=12;g.ball={x:480,y:470,s:1};g.kp={d:-1,p:0};g.pickI=-1}
+ function shoot(i){g.state='shot';g.anim=0;g.pickI=i;g.tgt={x:Z[i].x+(Math.random()-.5)*60,y:Z[i].y+(Math.random()-.5)*36};g.ok=i===g.item.ci;g.kp.d=g.ok?pick([0,1,2,3].filter(z=>z!==i)):i;beep(260,.06)}
+ setup();
+ g.update=(dt,I)=>{g.t+=dt;g.msgT=Math.max(0,g.msgT-dt);g.net=Math.max(0,g.net-dt*1.5);g.P=stepP(g.P,dt,420);
+  if(g.state==='aim'){g.shotT-=dt;if(I.px!=null)g.hover=Z.findIndex(z=>Math.abs(I.px-z.x)<108&&Math.abs(I.py-z.y)<52);
+   const m=I.q.shift();if(m){if(m==='L'&&g.sel%2)g.sel--;if(m==='R'&&!(g.sel%2))g.sel++;if(m==='U'&&g.sel>1)g.sel-=2;if(m==='D'&&g.sel<2)g.sel+=2;g.hover=-1}
+   if(I.tap){if(I.tapPtr){if(g.hover>=0)shoot(g.hover)}else shoot(g.sel)}
+   if(g.state==='aim'&&g.shotT<=0){g.state='after';g.anim=0;g.lives--;g.msg='TOO SLOW';g.msgT=1.6;R.answer(g.item,false,'Time up!')}}
+  else if(g.state==='shot'){g.anim+=dt/.55;const t=Math.min(1,g.anim),cx=(480+g.tgt.x)/2,cy=Math.min(470,g.tgt.y)-140;g.ball.x=(1-t)*(1-t)*480+2*(1-t)*t*cx+t*t*g.tgt.x;g.ball.y=(1-t)*(1-t)*470+2*(1-t)*t*cy+t*t*g.tgt.y;g.ball.s=1-.55*t;g.kp.p=Math.min(1,t*1.5);
+   if(t>=1){g.state='after';g.anim=0;if(g.ok){g.goals++;R.score+=100+Math.round(g.shotT*10)+R.streak*20;R.answer(g.item,true);g.net=1;g.msg='GOAL!';g.msgT=1.6;boom(g.P,g.tgt.x,g.tgt.y,['#3ee6ff','#ff4fa3','#c6ff4a','#fff','#ffb84a'],70,420);beep(660,.1);setTimeout(()=>beep(990,.15),90)}
+    else{g.lives--;R.answer(g.item,false);g.msg='SAVED!';g.msgT=1.6;g.ball.x=Z[g.kp.d].x+(480-Z[g.kp.d].x)*.1;g.ball.y=Z[g.kp.d].y+20}}}
+  else if(g.state==='after'){g.anim+=dt;if(g.anim>1.8){if(g.lives<=0)g.over=true;else setup()}}};
+ g.draw=c=>{let gr=c.createLinearGradient(0,0,0,110);gr.addColorStop(0,'#0a0c22');gr.addColorStop(1,'#1c2147');c.fillStyle=gr;c.fillRect(0,0,W,110);
+  CROWD.forEach(p=>{c.fillStyle=p.c;c.fillRect(p.x,p.y+(g.msg==='GOAL!'&&g.msgT>0?Math.sin(g.t*20+p.p)*3:Math.sin(g.t*2+p.p)),3,4)});
+  c.fillStyle='rgba(255,255,255,.08)';c.fillRect(0,96,W,14);
+  for(let i=0;i<10;i++){const y1=110+Math.pow(i/10,1.5)*430,y2=110+Math.pow((i+1)/10,1.5)*430;c.fillStyle=i%2?'#2f8f3b':'#37a145';c.fillRect(0,y1,W,y2-y1+1)}
+  c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=3;c.beginPath();c.moveTo(0,304);c.lineTo(W,304);c.moveTo(200,304);c.lineTo(150,372);c.lineTo(810,372);c.lineTo(760,304);c.stroke();c.fillStyle='#fff';c.beginPath();c.ellipse(480,476,10,4,0,0,6.283);c.fill();
+  c.fillStyle='rgba(255,255,255,.06)';c.fillRect(GL.x1,GL.y1,GL.x2-GL.x1,GL.y2-GL.y1);
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;const rip=g.net>0&&g.tgt;for(let x=GL.x1;x<=GL.x2;x+=16){c.beginPath();for(let y=GL.y1;y<=GL.y2;y+=8){let ox=0;if(rip){const d=Math.hypot(x-g.tgt.x,y-g.tgt.y);ox=Math.sin(d/10-g.t*20)*g.net*Math.max(0,8-d/20)}y===GL.y1?c.moveTo(x+ox,y):c.lineTo(x+ox,y)}c.stroke()}
+  for(let y=GL.y1;y<=GL.y2;y+=16){c.beginPath();c.moveTo(GL.x1,y);c.lineTo(GL.x2,y);c.stroke()}
+  Z.forEach((z,i)=>{const hl=g.state==='aim'&&(g.hover===i||(g.hover<0&&g.sel===i)),rev=g.state!=='aim'&&i===g.item.ci,bad=g.state!=='aim'&&i===g.pickI&&!g.ok;
+   label(c,g.item.opts[i],z.x,z.y,{size:16,maxW:180,bd:rev?'#c6ff4a':bad?'#ff5a6b':hl?'#ffb84a':'rgba(62,230,255,.6)',lw:hl||rev||bad?4:2,bg:hl?'rgba(40,30,8,.9)':'rgba(8,10,26,.82)'})});
+  c.fillStyle='#fff';c.fillRect(GL.x1-8,GL.y1-8,8,GL.y2-GL.y1+8);c.fillRect(GL.x2,GL.y1-8,8,GL.y2-GL.y1+8);c.fillRect(GL.x1-8,GL.y1-8,GL.x2-GL.x1+16,8);
+  const kz=g.kp.d>=0?Z[g.kp.d]:{x:480,y:240},kp=g.kp.p,kx=480+(kz.x-480)*kp+(g.state==='aim'?Math.sin(g.t*2.4)*24:0),ky=250+(kz.y-250)*kp,ang=g.kp.d<0?0:(g.kp.d%2?1:-1)*kp*1.1;
+  c.save();c.translate(kx,ky);c.rotate(ang);c.fillStyle='#ffb84a';c.fillRect(-16,-30,32,44);c.fillStyle='#1a1f40';c.fillRect(-14,14,12,34);c.fillRect(2,14,12,34);c.fillStyle='#f1c7a0';c.beginPath();c.arc(0,-42,12,0,6.283);c.fill();
+  c.strokeStyle='#ffb84a';c.lineWidth=9;c.beginPath();c.moveTo(-16,-24);c.lineTo(-42,-50);c.moveTo(16,-24);c.lineTo(42,-50);c.stroke();c.fillStyle='#c6ff4a';c.beginPath();c.arc(-44,-52,8,0,6.283);c.arc(44,-52,8,0,6.283);c.fill();c.restore();
+  const b=g.ball,r=16*b.s;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(b.x,Math.max(b.y+r,b.y+r+(470-b.y)*.15),r,r*.35,0,0,6.283);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(b.x,b.y,r,0,6.283);c.fill();c.fillStyle='#222';c.beginPath();c.arc(b.x,b.y,r*.35,0,6.283);c.fill();
+  drawP(c,g.P);
+  if(g.state==='aim'){c.fillStyle='rgba(0,0,0,.4)';rr(c,GL.x1,GL.y2+14,GL.x2-GL.x1,10,5);c.fill();c.fillStyle=g.shotT<4?'#ff5a6b':'#c6ff4a';rr(c,GL.x1,GL.y2+14,(GL.x2-GL.x1)*Math.max(0,g.shotT/12),10,5);c.fill()}
+  hearts(c,g.lives,3);hudBox(c,W-200,H-56,184,44);nt(c,'GOALS '+g.goals,W-30,H-34,22,'#c6ff4a','right');
+  if(g.msgT>0)nt(c,g.msg,W/2,400,64,g.msg==='GOAL!'?'#c6ff4a':'#ff5a6b')};
+ return g}
+
+/* ---------- 4. Deep Dig: block mining ---------- */
+function gMine(R){const C=40,COLS=24;
+ const g={over:false,t:0,time:90,hearts:3,x:12,y:1,rows:[],hits:{},P:[],cam:0,q:null,ores:[],shake:0,wait:0,found:0,face:1};
+ const gen=r=>{const row=[],d=r-2;for(let i=0;i<COLS;i++){let v;if(r<2)v=0;else if(r===2)v=1;else{const q=Math.random(),lava=d>8?Math.min(.07,.01+d*.002):0,deep=d>14?Math.min(.5,(d-14)*.04):0,stone=Math.min(.6,.15+d*.03);v=q<lava?5:q<lava+deep?4:q<lava+deep+stone?3:2}row.push(v)}return row};
+ const cell=(x,y)=>{if(x<0||x>=COLS||y<0)return -1;while(g.rows.length<=y+20)g.rows.push(gen(g.rows.length));return g.rows[y][x]};
+ const oreAt=(x,y)=>g.ores.find(o=>o.x===x&&o.y===y);
+ function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);const by=Math.max(g.y+3,4),used=new Set([g.x+','+g.y]);g.ores=[];
+  for(let k=0;k<4;k++){let x,y,n=0;do{x=1+(Math.random()*(COLS-2)|0);y=by+(Math.random()*4|0);n++}while(used.has(x+','+y)&&n<80);used.add(x+','+y);cell(x,y);g.rows[y][x]=3;g.ores.push({x,y,k,hp:2})}}
+ placeQ();
+ const HARD={1:1,2:1,3:2,4:3};
+ function dig(x,y){const o=oreAt(x,y);if(o){o.hp--;beep(300,.04);boom(g.P,x*C+20,(y-g.cam)*C+20,LCOL[o.k],6,120);if(o.hp<=0){g.rows[y][x]=0;const ok=o.k===g.q.ci;
+   if(ok){g.found++;R.score+=100+R.streak*15;g.time+=6;boom(g.P,x*C+20,(y-g.cam)*C+20,['#c6ff4a','#3ee6ff','#fff'],40,300);R.answer(g.q,true)}else{g.hearts--;g.shake=.4;boom(g.P,x*C+20,(y-g.cam)*C+20,['#ff5a6b','#ffb84a'],40,300);beep(120,.3);R.answer(g.q,false);if(g.hearts<=0)g.over=true}
+   g.ores=[];g.wait=.7}return}
+  const v=cell(x,y),k=x+','+y;g.hits[k]=(g.hits[k]||0)+1;beep(200+v*40,.03);boom(g.P,x*C+20,(y-g.cam)*C+20,v===1||v===2?'#8a5a33':'#8a92a8',5,100);if(g.hits[k]>=(HARD[v]||1)){delete g.hits[k];g.rows[y][x]=0}}
+ g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);const m=I.q.shift();
+  if(m&&!g.over){const d={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[m];if(d[0])g.face=d[0];const nx=g.x+d[0],ny=g.y+d[1],v=cell(nx,ny);
+   if(v===5){g.hearts--;g.shake=.4;g.rows[ny][nx]=4;beep(100,.3);R.flash('Lava! Watch your step.');if(g.hearts<=0)g.over=true}else if(v===0&&!oreAt(nx,ny)){g.x=nx;g.y=ny}else if(v>0)dig(nx,ny)}
+  if(g.wait>0){g.wait-=dt;if(g.wait<=0&&!g.over)placeQ()}
+  g.time-=dt;if(g.time<=0){g.time=0;g.over=true}g.cam+=(Math.max(0,g.y-5)-g.cam)*Math.min(1,dt*6);g.P=stepP(g.P,dt,500)};
+ function blk(c,x,y,v,dmg){const s=C;if(v===5){c.fillStyle='#ff6a00';c.fillRect(x,y,s,s);c.fillStyle='#ffd23f';for(let k=0;k<4;k++)c.fillRect(x+((k*11+g.t*30)%32),y+5+k*8,8,4);return}
+  c.fillStyle={1:'#7a4f2d',2:'#7a4f2d',3:'#6d7488',4:'#3a3f55'}[v];c.fillRect(x,y,s,s);
+  if(v===1){c.fillStyle='#4fbf3a';c.fillRect(x,y,s,10);c.fillStyle='#358a28';c.fillRect(x,y+10,s,3)}
+  c.fillStyle={1:'#5e3b20',2:'#5e3b20',3:'#575d70',4:'#2b2f42'}[v];[[6,16],[24,8],[14,28],[30,26]].forEach(([a,b])=>c.fillRect(x+a,y+b,5,5));
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+s-2,y,2,s);c.fillRect(x,y+s-2,s,2);
+  if(dmg){c.strokeStyle='#111';c.lineWidth=2;c.beginPath();c.moveTo(x+8,y+6);c.lineTo(x+20,y+20);c.lineTo(x+14,y+33);c.moveTo(x+20,y+20);c.lineTo(x+33,y+15);c.stroke()}}
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*16*g.shake/.4,0);const top=Math.floor(g.cam),fy=(g.cam-top)*C;
+  c.fillStyle='#0e0b18';c.fillRect(-20,0,W+40,H);if(g.cam<3){const gr=c.createLinearGradient(0,0,0,(3-g.cam)*C);gr.addColorStop(0,'#2a5bd7');gr.addColorStop(1,'#8ec5ff');c.fillStyle=gr;c.fillRect(-20,0,W+40,(2-g.cam)*C+C)}
+  for(let r=top;r<top+15;r++)for(let i=0;i<COLS;i++){const v=cell(i,r),X=i*C,Y=(r-top)*C-fy;const o=oreAt(i,r);
+   if(o){blk(c,X,Y,3,o.hp<2);c.fillStyle=LCOL[o.k];[[7,8],[26,10],[10,27],[27,27]].forEach(([a,b])=>c.fillRect(X+a,Y+b,7,7));c.shadowColor=LCOL[o.k];c.shadowBlur=12;c.fillStyle='rgba(6,8,20,.75)';rr(c,X+10,Y+9,20,22,5);c.fill();c.shadowBlur=0;c.font='800 16px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=LCOL[o.k];c.fillText(LET[o.k],X+20,Y+21)}
+   else if(v>0)blk(c,X,Y,v,g.hits[i+','+r])}
+  const px=g.x*C,py=(g.y-top)*C-fy;c.fillStyle='rgba(255,240,170,.12)';c.beginPath();c.moveTo(px+20,py+14);c.lineTo(px+20+g.face*170,py-50);c.lineTo(px+20+g.face*170,py+80);c.fill();
+  c.fillStyle='#3ee6ff';c.fillRect(px+10,py+16,20,18);c.fillStyle='#1a1f40';c.fillRect(px+11,py+34,7,6);c.fillRect(px+22,py+34,7,6);c.fillStyle='#f1c7a0';c.fillRect(px+12,py+6,16,11);c.fillStyle='#ffd84a';c.fillRect(px+9,py+2,22,7);c.fillStyle='#fff6b0';c.fillRect(px+(g.face>0?26:9),py+3,5,5);
+  c.fillStyle='#8a92a8';c.fillRect(px+(g.face>0?30:2),py+18,8,3);
+  drawP(c,g.P);c.restore();
+  hudBox(c,12,10,250,46);nt(c,'TIME '+Math.ceil(g.time)+'s',26,33,22,g.time<10?'#ff5a6b':'#c6ff4a','left');hudBox(c,W-210,10,198,46);nt(c,'DEPTH '+Math.max(0,g.y-2),W-26,33,22,'#3ee6ff','right');hearts(c,g.hearts,3)};
+ return g}
+
+/* ---------- 5. Getaway City: top-down open-world driving ---------- */
+function gCity(R){const T=72,M=31,road=(x,y)=>x>=0&&y>=0&&x<M&&y<M&&(x%5===0||y%5===0);
+ const BC=Array.from({length:7},()=>Array.from({length:7},()=>pick(['#3a3f6b','#46315e','#2f4a5e','#4a3a3a','#3a4a3a','#52406e'])));
+ const g={over:false,t:0,time:120,lives:3,car:{x:15*T+T/2,y:15*T+T/2,a:-Math.PI/2,v:0},cops:[],wanted:0,marks:[],q:null,P:[],shake:0,msg:'',msgT:0,drops:0};
+ const ints=[];for(let x=0;x<M;x+=5)for(let y=0;y<M;y+=5)ints.push([x,y]);
+ const tile=v=>Math.floor(v/T);
+ function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);const cx=tile(g.car.x),cy=tile(g.car.y);const far=shuffle(ints.filter(([x,y])=>Math.abs(x-cx)+Math.abs(y-cy)>=8));g.marks=far.slice(0,4).map(([x,y],k)=>({x:x*T+T/2,y:y*T+T/2,k}))}
+ function spawnCop(){const cx=tile(g.car.x),cy=tile(g.car.y),c=pick(ints.filter(([x,y])=>Math.abs(x-cx)+Math.abs(y-cy)>=12));g.cops.push({x:c[0]*T+T/2,y:c[1]*T+T/2,path:[],rt:0,a:0})}
+ function bfs(sx,sy,tx,ty){const K=(x,y)=>y*M+x,prev=new Int32Array(M*M).fill(-1),s=K(sx,sy),t=K(tx,ty),q=[s];prev[s]=s;let h=0;
+  while(h<q.length){const c=q[h++];if(c===t)break;const x=c%M,y=c/M|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(road(nx,ny)&&prev[K(nx,ny)]<0){prev[K(nx,ny)]=c;q.push(K(nx,ny))}}}
+  if(prev[t]<0)return[];const p=[];let c=t;while(c!==s){p.push(c);c=prev[c]}return p.reverse().map(k=>({x:(k%M)*T+T/2,y:(k/M|0)*T+T/2}))}
+ placeQ();
+ g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);g.msgT=Math.max(0,g.msgT-dt);const k=I.keys,car=g.car;
+  const acc=k.U?560:k.D?-460:0;car.v+=acc*dt;car.v*=1-dt*(k.U||k.D?.7:1.9);car.v=clamp(car.v,-200,430);
+  const st=(k.L?-1:0)+(k.R?1:0);car.a+=st*dt*2.8*clamp(car.v/220,-1,1);
+  const nx=car.x+Math.cos(car.a)*car.v*dt,ny=car.y+Math.sin(car.a)*car.v*dt;
+  if(road(tile(nx),tile(ny))){car.x=nx;car.y=ny}else{if(Math.abs(car.v)>120){g.shake=.2;beep(90,.06)}car.v*=-.3}
+  for(const m of g.marks){if(Math.hypot(m.x-car.x,m.y-car.y)<38){const ok=m.k===g.q.ci;
+    if(ok){g.drops++;R.score+=150+R.streak*20;g.time+=5;g.wanted=Math.max(0,g.wanted-1);g.cops.shift();boom(g.P,W/2,H/2,['#c6ff4a','#3ee6ff','#fff'],40,300);R.answer(g.q,true)}
+    else{g.wanted=Math.min(4,g.wanted+1);spawnCop();g.shake=.3;boom(g.P,W/2,H/2,['#ff5a6b','#3e6bff'],30);R.answer(g.q,false);g.msg='WANTED LEVEL UP';g.msgT=1.6}
+    placeQ();break}}
+  const csp=Math.min(380,300+R.correct*4);
+  for(const cp of g.cops){cp.rt-=dt;if(cp.rt<=0){cp.rt=.4;cp.path=bfs(tile(cp.x),tile(cp.y),tile(car.x),tile(car.y))}
+   const tg=cp.path[0]||{x:car.x,y:car.y},dx=tg.x-cp.x,dy=tg.y-cp.y,d=Math.hypot(dx,dy);if(d<6&&cp.path.length)cp.path.shift();else if(d>0){cp.x+=dx/d*csp*dt;cp.y+=dy/d*csp*dt;cp.a=Math.atan2(dy,dx)}
+   if(Math.hypot(cp.x-car.x,cp.y-car.y)<34){g.lives--;g.cops=[];g.wanted=0;g.shake=.6;g.msg='BUSTED!';g.msgT=2;beep(110,.4);R.flash('Busted! Answer correctly to lose the police.');if(g.lives<=0)g.over=true;break}}
+  g.time-=dt;if(g.time<=0){g.time=0;g.over=true}g.P=stepP(g.P,dt,0)};
+ function carShape(c,x,y,a,body,stripe,cop){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.35)';rr(c,-22,-11,48,26,6);c.fill();c.fillStyle=body;rr(c,-24,-13,48,26,7);c.fill();c.fillStyle='#10142c';rr(c,0,-10,12,20,3);c.fill();rr(c,-18,-9,8,18,3);c.fill();
+  if(cop){c.fillStyle=Math.sin(g.t*20)>0?'#ff3355':'#3e6bff';c.fillRect(-6,-12,6,24)}else{c.fillStyle=stripe;c.fillRect(-24,-2,48,4)}c.fillStyle='#fff7c0';c.fillRect(21,-11,4,6);c.fillRect(21,5,4,6);c.restore()}
+ g.draw=c=>{const car=g.car,cxm=clamp(car.x-W/2,0,M*T-W),cym=clamp(car.y-H/2,0,M*T-H);c.save();if(g.shake)c.translate((Math.random()-.5)*20*g.shake,(Math.random()-.5)*20*g.shake);c.translate(-cxm,-cym);
+  c.fillStyle='#14182e';c.fillRect(cxm-20,cym-20,W+40,H+40);
+  const x0=Math.max(0,tile(cxm)),x1=Math.min(M-1,tile(cxm+W)),y0=Math.max(0,tile(cym)),y1=Math.min(M-1,tile(cym+H));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const X=x*T,Y=y*T;if(road(x,y)){c.fillStyle='#262a3f';c.fillRect(X,Y,T,T);c.fillStyle='#ffd84a';if(x%5===0&&y%5)c.fillRect(X+T/2-2,Y+18,4,T/2-8);if(y%5===0&&x%5)c.fillRect(X+18,Y+T/2-2,T/2-8,4);if(x%5===0&&y%5===0){c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<6;i++)c.fillRect(X+6+i*11,Y+2,6,8)}}
+   else{const bx=Math.floor(x/5),by=Math.floor(y/5);c.fillStyle='#1b1f36';c.fillRect(X,Y,T,T);c.fillStyle=BC[bx][by];c.fillRect(X+4,Y+4,T-8,T-8);c.fillStyle='rgba(255,255,255,.07)';c.fillRect(X+4,Y+4,T-8,8);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(X+(x*7%3)*14+12,Y+(y*5%3)*14+20,14,10)}}
+  for(const m of g.marks){const pu=1+Math.sin(g.t*5)*.12;c.strokeStyle=LCOL[m.k];c.lineWidth=4;c.globalAlpha=.9;c.beginPath();c.arc(m.x,m.y,26*pu,0,6.283);c.stroke();c.globalAlpha=.25;c.fillStyle=LCOL[m.k];c.beginPath();c.arc(m.x,m.y,26*pu,0,6.283);c.fill();c.globalAlpha=1;
+   c.font='800 22px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(LET[m.k],m.x,m.y+1);label(c,g.q.opts[m.k],m.x,m.y-50,{size:13,maxW:150,bd:LCOL[m.k],pad:6})}
+  g.cops.forEach(cp=>carShape(c,cp.x,cp.y,cp.a,'#e9ecff','#000',true));carShape(c,car.x,car.y,car.a,'#ff4fa3','#3ee6ff',false);
+  c.restore();drawP(c,g.P);
+  for(const m of g.marks){const sx=m.x-cxm,sy=m.y-cym;if(sx>0&&sx<W&&sy>0&&sy<H)continue;const a=Math.atan2(sy-H/2,sx-W/2),ex=clamp(W/2+Math.cos(a)*1000,26,W-26),ey=clamp(H/2+Math.sin(a)*1000,70,H-26);
+   c.save();c.translate(ex,ey);c.rotate(a);c.fillStyle=LCOL[m.k];c.beginPath();c.moveTo(16,0);c.lineTo(-10,-12);c.lineTo(-10,12);c.fill();c.restore();c.font='800 14px Inter, sans-serif';c.fillStyle='#fff';c.textAlign='center';c.fillText(LET[m.k],ex-Math.cos(a)*20,ey-Math.sin(a)*20)}
+  const mm=130,mx=W-mm-12,my=12,sc=mm/(M*T);c.fillStyle='rgba(6,8,20,.75)';rr(c,mx-4,my-4,mm+8,mm+8,8);c.fill();c.fillStyle='#3a3f60';for(let i=0;i<M;i+=5){c.fillRect(mx+i*T*sc,my,3,mm);c.fillRect(mx,my+i*T*sc,mm,3)}
+  g.marks.forEach(m=>{c.fillStyle=LCOL[m.k];c.fillRect(mx+m.x*sc-3,my+m.y*sc-3,7,7)});g.cops.forEach(cp=>{c.fillStyle='#ff3355';c.fillRect(mx+cp.x*sc-2,my+cp.y*sc-2,5,5)});c.fillStyle='#fff';c.beginPath();c.arc(mx+car.x*sc,my+car.y*sc,4,0,6.283);c.fill();
+  hudBox(c,12,10,250,46);nt(c,'TIME '+Math.ceil(g.time)+'s',26,33,22,g.time<10?'#ff5a6b':'#c6ff4a','left');
+  hudBox(c,12,62,250,34);for(let i=0;i<4;i++){c.fillStyle=i<g.wanted?'#ffd84a':'rgba(255,255,255,.18)';const sx=30+i*26,sy=79;c.beginPath();for(let j=0;j<10;j++){const r=j%2?5:11,an=-Math.PI/2+j*Math.PI/5;c.lineTo(sx+Math.cos(an)*r,sy+Math.sin(an)*r)}c.fill()}c.font='600 13px Inter, sans-serif';c.fillStyle='#a7afd8';c.textAlign='left';c.fillText('WANTED',140,80);
+  hearts(c,g.lives,3);if(g.msgT>0)nt(c,g.msg,W/2,H/2-60,44,g.msg==='BUSTED!'?'#ff5a6b':'#ffd84a')};
+ return g}
+
+/* ---------- 6. Data Snake ---------- */
+function gSnake(R){const C=40,GW=24,GH=13,OY=10;
+ const g={over:false,t:0,lives:3,dir:[1,0],body:[],grow:0,acc:0,rate:.14,foods:[],q:null,P:[],flash:0,eaten:0};
+ const reset=()=>{g.body=[[6,6],[5,6],[4,6]];g.dir=[1,0];g.nd=[1,0]};reset();
+ const free=(x,y)=>!g.body.some(b=>b[0]===x&&b[1]===y)&&!g.foods.some(f=>f.x===x&&f.y===y);
+ function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);g.foods=[];const h=g.body[0];for(let k=0;k<4;k++){let x,y,n=0;do{x=1+(Math.random()*(GW-2)|0);y=1+(Math.random()*(GH-2)|0);n++}while((!free(x,y)||Math.abs(x-h[0])+Math.abs(y-h[1])<4)&&n<200);g.foods.push({x,y,k})}}
+ placeQ();
+ g.started=false;
+ g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);g.P=stepP(g.P,dt,0);const m=I.q.shift();if(m){g.started=true;const d={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[m];if(d[0]!==-g.dir[0]||d[1]!==-g.dir[1])g.nd=d}
+  if(!g.started)return;g.acc+=dt;while(g.acc>=g.rate){g.acc-=g.rate;g.dir=g.nd;const h=g.body[0],nh=[h[0]+g.dir[0],h[1]+g.dir[1]];
+   if(nh[0]<0||nh[1]<0||nh[0]>=GW||nh[1]>=GH||g.body.some(b=>b[0]===nh[0]&&b[1]===nh[1])){g.lives--;g.flash=1;beep(110,.3);R.flash('Crashed! Watch the walls.');if(g.lives<=0){g.over=true;return}reset();g.started=false;return}
+   g.body.unshift(nh);const f=g.foods.find(f=>f.x===nh[0]&&f.y===nh[1]);
+   if(f){const ok=f.k===g.q.ci;if(ok){g.eaten++;g.grow+=3;R.score+=100+g.body.length*5;g.rate=Math.max(.075,g.rate-.004);boom(g.P,nh[0]*C+20,nh[1]*C+20+OY,['#c6ff4a','#3ee6ff'],30);R.answer(g.q,true)}
+    else{g.lives--;g.flash=1;for(let i=0;i<2&&g.body.length>3;i++)g.body.pop();boom(g.P,nh[0]*C+20,nh[1]*C+20+OY,['#ff5a6b','#ffb84a'],30);R.answer(g.q,false);if(g.lives<=0){g.over=true;return}}
+    placeQ()}
+   if(g.grow>0)g.grow--;else g.body.pop()}};
+ g.draw=c=>{c.fillStyle='#070914';c.fillRect(0,0,W,H);for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){c.fillStyle=(x+y)%2?'#0e1230':'#11163a';c.fillRect(x*C,y*C+OY,C,C)}
+  c.strokeStyle='#3ee6ff';c.lineWidth=2;c.strokeRect(1,OY+1,GW*C-2,GH*C-2);
+  for(const f of g.foods){const X=f.x*C+20,Y=f.y*C+20+OY,p=1+Math.sin(g.t*6+f.k)*.08;c.shadowColor=LCOL[f.k];c.shadowBlur=16;c.fillStyle=LCOL[f.k];c.beginPath();c.arc(X,Y,15*p,0,6.283);c.fill();c.shadowBlur=0;c.fillStyle='#070914';c.font='800 17px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(LET[f.k],X,Y+1)}
+  g.body.forEach((b,i)=>{const t=i/Math.max(1,g.body.length-1);c.fillStyle=`hsl(${190+t*120},90%,${60-t*15}%)`;rr(c,b[0]*C+3,b[1]*C+3+OY,C-6,C-6,10);c.fill()});
+  const h=g.body[0];c.fillStyle='#fff';const ex=g.dir[1]!==0?[10,24]:[18,18],ey=g.dir[0]!==0?[10,24]:[18,18];for(let i=0;i<2;i++){c.beginPath();c.arc(h[0]*C+ex[i]+(g.dir[0]*4)+3,h[1]*C+ey[i]+(g.dir[1]*4)+OY+3,4,0,6.283);c.fill()}
+  drawP(c,g.P);if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(0,0,W,H)}
+  hearts(c,g.lives,3,W-100,H-30);if(!g.started){c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,H-70,W,44);nt(c,'PRESS AN ARROW KEY TO START',W/2,H-48,20,'#3ee6ff')}};
+ return g}
+
+const ENG=[
+ {id:'strike',name:'Byte Strike',genre:'First-person shooter',desc:'Drones carry the answers. Shoot the right one before they reach you.',ctrl:'Aim with the mouse or tap the target. Click or Space to fire.',pad:'',make:gStrike,test:(R)=>R.score>=1500,bid:'strike'},
+ {id:'race',name:'Neon Overdrive',genre:'Arcade racer',desc:'Steer through the gate with the right answer to win extra time.',ctrl:'Left/Right to steer, Down to brake. On touch, hold either side.',pad:'lr',make:gRace,test:(R)=>R.correct>=10,bid:'race'},
+ {id:'pens',name:'Top Bins',genre:'Football penalties',desc:'Each corner of the goal is an answer. Pick the right one to score.',ctrl:'Click or tap a corner, or use the arrow keys and Space.',pad:'',make:gPens,test:(R,g)=>g.goals>=10,bid:'pens'},
+ {id:'mine',name:'Deep Dig',genre:'Block mining',desc:'Dig to the ore with the right letter. Wrong ore or lava costs a heart.',ctrl:'Arrow keys or buttons to move and dig.',pad:'dir',make:gMine,test:(R,g)=>g.found>=12,bid:'mine'},
+ {id:'city',name:'Getaway City',genre:'Open-world driving',desc:'Drive to the right answer marker. Wrong ones send the police after you.',ctrl:'Up to drive, Down to brake, Left/Right to steer.',pad:'dir',make:gCity,test:(R,g)=>g.drops>=12,bid:'city'},
+ {id:'snake',name:'Data Snake',genre:'Classic snake',desc:'Eat the right letter to grow. Wrong letters cost a life.',ctrl:'Arrow keys or buttons.',pad:'dir',make:gSnake,test:(R,g)=>g.eaten>=12,bid:'snake'}
+];
+
+/* ===== TEACHER SETTINGS ===== */
+const LOG_URL='https://script.google.com/macros/s/AKfycbyXMokOzS51MvkCZ52PjY2CMfEEYbW_URSNrneAkc26rfEQpETX2cGTsKgoGdWyyZrPbg/exec';                  // paste your Year 11 Google Apps Script web app URL here (ends in /exec)
+const GROUPS=['11A','11B','11C'];  // suggestions for the Group box; pupils can type their own
+const UNLOCK=[0,6,15,30];          // right answers in a topic needed to unlock games 1–4
+/* ============================ */
+const KEY='bytearena-j277-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const def=()=>({name:'',group:'',xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
+let S=def();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let AC=null;
+function beep(f=440,d=.08,type='square'){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const QBYID={};TOPICS.forEach(t=>t.qs.forEach((q,i)=>{QBYID[t.id+'-'+i]={t,q}}));
+
+/* ---------- badges ---------- */
+const BADGES=[
+['first','First Blood','Get your first answer right','#3ee6ff','1'],
+['streak','On Fire','10 right in a row in one game','#ff7a3d','10'],
+['strike','Sharpshooter','Score 1500 in Byte Strike','#ff4fa3','BS'],
+['race','Speed Demon','10 correct gates in one race','#ffd84a','NO'],
+['pens','Hat-trick Hero','10 goals in one shootout','#c6ff4a','TB'],
+['mine','Deep Diver','12 correct ores in one dig','#c48a55','DD'],
+['city','Kingpin','12 correct drops in Getaway City','#a98bff','GC'],
+['snake','Snake Charmer','Eat 12 correct answers in Data Snake','#4ad9a0','DS'],
+['explore','Explorer','Play games in 5 different topics','#7ae0ff','5'],
+['intel','Revision Rookie','Open the Intel files for a topic','#ffb84a','i'],
+['p1','Paper 1 Pro','50% mastery in every Paper 1 topic','#5aa8ff','P1'],
+['p2','Paper 2 Pro','50% mastery in every Paper 2 topic','#ff7ad9','P2'],
+['gold','Gold Standard','100% mastery in any topic','#ffd84a','Au'],
+['lvl10','Veteran','Reach level 10','#c6ff4a','10']];
+
+/* ---------- progress helpers ---------- */
+const lvl=()=>1+Math.floor(S.xp/200);
+function tstat(t){const st=S.stats[t.id]||{};let r=0,w=0,m=0;t.qs.forEach((_,i)=>{const s=st[t.id+'-'+i];if(s){r+=s[0];w+=s[1];if(s[2]===1)m++}});return{r,w,n:r+w,m,pct:Math.round(m/t.qs.length*100),acc:r+w?Math.round(r/(r+w)*100):0}}
+const medal=p=>p>=100?3:p>=75?2:p>=50?1:0;
+const medals=p=>`<span class="med" aria-label="${['No','Bronze','Silver','Gold'][medal(p)]} medal">${[1,2,3].map(i=>`<span class="${medal(p)>=i?'on'+i:''}"></span>`).join('')}</span>`;
+function toast(m,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3600)}
+function award(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x[0]===id);toast('Badge unlocked: '+b[1],'b');beep(784,.1);setTimeout(()=>beep(1175,.15),110);save()}
+function addXP(n){const b=lvl();S.xp+=n;if(lvl()>b){toast('Level up! Level '+lvl());beep(1200,.12)}if(lvl()>=10)award('lvl10')}
+function checkMastery(){const ps=[1,2].map(p=>TOPICS.filter(t=>t.paper===p).every(t=>tstat(t).pct>=50));if(ps[0])award('p1');if(ps[1])award('p2');if(TOPICS.some(t=>tstat(t).pct>=100))award('gold');if(Object.keys(S.played).length>=5)award('explore')}
+const curTopic=()=>TOPICS.find(t=>t.id===S.topic);
+const gamesFor=t=>{const i=TOPICS.indexOf(t);return[0,1,2,3].map(k=>ENG[(i+k)%ENG.length])};
+
+/* ---------- adaptive question deck ---------- */
+function makeDeck(t){const items=t.qs.map((x,i)=>({id:t.id+'-'+i,q:x[0],a:x[1],w:x[2],e:x[3]}));let pool=[],lastId='';
+ const refill=()=>{const st=S.stats[t.id]||{};pool=items.map(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;return{it,k:Math.random()*wt}}).sort((a,b)=>b.k-a.k).map(o=>o.it);if(pool[0]&&pool[0].id===lastId)pool.push(pool.shift())};
+ return{next(n=4){if(!pool.length)refill();const it=pool.shift();lastId=it.id;const opts=shuffle([it.a,...shuffle(it.w.slice()).slice(0,n-1)]);return{...it,opts,ci:opts.indexOf(it.a)}}}}
+
+/* ---------- a game run ---------- */
+let fbT=0;function fb(msg,cls=''){const e=$('#gfb');e.className='gfb '+cls;e.textContent=msg;clearTimeout(fbT);fbT=setTimeout(()=>{e.className='gfb';e.textContent='Pick the right answer to score.'},cls==='ok'?1800:5500)}
+function newRun(t,E){const r={t,E,deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,best:0,missed:[],
+ ask(it,labels,cols){$('#gq').innerHTML=`<p>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
+ answer(it,ok,note){const st=S.stats[t.id]||(S.stats[t.id]={}),s=st[it.id]||[0,0,0];
+  if(ok){r.correct++;r.streak++;r.best=Math.max(r.best,r.streak);s[0]++;s[2]=1;S.tc[t.id]=(S.tc[t.id]||0)+1;addXP(10);award('first');if(r.streak>=10)award('streak');beep(660,.06);setTimeout(()=>beep(990,.08),70);fb('Correct: '+it.a+(r.streak>=3?`  ·  streak x${r.streak}`:''),'ok')}
+  else{r.wrong++;r.streak=0;s[1]++;s[2]=0;if(!r.missed.some(m=>m.id===it.id))r.missed.push(it);beep(170,.2);fb((note?note+' ':'')+'Answer: '+it.a+'. '+it.e,'bad')}
+  st[it.id]=s;save()},
+ flash(m){fb(m,'bad')}};return r}
+
+/* ---------- game engine ---------- */
+const cv=$('#gcv'),cx=cv.getContext('2d');let G=null,RUN=null,raf=0,last=0;
+const I={keys:{},q:[],tap:false,tapPtr:false,px:null,py:null,down:false};
+function play(eid){const t=curTopic();if(!t)return;const E=ENG.find(e=>e.id===eid);RUN=newRun(t,E);G=E.make(RUN);
+ S.played[t.id]=1;checkMastery();save();
+ $('#gname').textContent=E.name+' · '+t.code;$('#gov').style.setProperty('--tc',t.col);$('#gend').hidden=true;fb('Pick the right answer to score.');
+ Object.assign(I,{keys:{},q:[],tap:false,tapPtr:false,px:null,py:null,down:false});buildPad(E.pad);
+ $('#gov').hidden=false;document.body.style.overflow='hidden';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if(G&&!G.ended){G.update(dt,I);if(G.over)endRun(false)}I.tap=false;I.tapPtr=false;if(G)G.draw(cx);
+ $('#gscore').textContent=Math.floor(RUN.score);$('#gright').textContent=RUN.correct;$('#gwrong').textContent=RUN.wrong;if(!$('#gov').hidden)raf=requestAnimationFrame(loop)}
+function endRun(silent){if(!G||G.ended)return;G.ended=true;G.over=true;const r=RUN,n=r.correct+r.wrong,acc=n?Math.round(r.correct/n*100):0,sc=Math.floor(r.score),k=r.t.id+'|'+r.E.id,nb=sc>(S.best[k]||0);
+ if(nb)S.best[k]=sc;addXP(Math.floor(sc/60));if(r.E.test(r,G))award(r.E.bid);checkMastery();save();
+ if(n>0)log('run',{topic:r.t.code+' '+r.t.title,game:r.E.name,score:sc,correct:r.correct,wrong:r.wrong,acc,missed:r.missed.map(m=>m.id).join(',')});
+ if(silent)return;const ge=$('#gend');
+ ge.innerHTML=`<h2>${acc>=80?'Excellent run':acc>=60?'Good run':'Run over'}</h2><p class="meta">${esc(r.E.name)} · ${esc(r.t.code)} ${esc(r.t.title)}</p>
+ <div class="kp"><div>Score<b>${sc}</b></div><div>Right<b>${r.correct}</b></div><div>Wrong<b>${r.wrong}</b></div><div>Accuracy<b>${acc}%</b></div><div>Best<b>${S.best[k]||0}</b></div></div>
+ ${nb&&sc>0?'<p style="margin:0;color:var(--li);font-weight:700">New personal best!</p>':''}
+ ${r.missed.length?`<h3 style="margin:6px 0 0" class="d">Review what you missed</h3><div class="rv">${r.missed.map(m=>`<div>${esc(m.q)}<br><b>${esc(m.a)}</b>: ${esc(m.e)}</div>`).join('')}</div>`:(n?'<p style="margin:0">No mistakes. Brilliant.</p>':'')}
+ <div class="row"><button class="btn" id="gAgain">Play again</button><button class="btn gh" id="gBack">Back to arcade</button></div>`;
+ ge.hidden=false;$('#gAgain').onclick=()=>play(r.E.id);$('#gBack').onclick=exitGame;$('#gAgain').focus()}
+function exitGame(){if(G&&!G.ended&&RUN&&RUN.correct+RUN.wrong>0)endRun(true);G=null;cancelAnimationFrame(raf);$('#gov').hidden=true;document.body.style.overflow='';renderAll()}
+function buildPad(type){const p=$('#pad');const b=(d,l,a)=>`<button data-d="${d}" aria-label="${a}">${l}</button>`;
+ p.innerHTML=type==='lr'?b('L','◀','Steer left')+b('R','▶','Steer right'):type==='dir'?b('L','◀','Left')+b('U','▲','Up')+b('D','▼','Down')+b('R','▶','Right'):'';
+ p.querySelectorAll('button').forEach(x=>{const d=x.dataset.d;x.addEventListener('pointerdown',e=>{e.preventDefault();I.keys[d]=true;I.q.push(d);I.px=null;I.tap=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>x.addEventListener(ev,()=>{I.keys[d]=false}))})}
+const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();[I.px,I.py]=cpos(e);I.tap=true;I.tapPtr=true;I.down=true});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||I.down)[I.px,I.py]=cpos(e)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{I.down=false}));
+const KM={ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R',ArrowUp:'U',w:'U',W:'U',ArrowDown:'D',s:'D',S:'D'};
+window.addEventListener('keydown',e=>{if(!$('#iov').hidden&&e.key==='Escape'){closeIntel();return}if($('#gov').hidden)return;if(e.key===' '||e.key.startsWith('Arrow'))e.preventDefault();if(e.key==='Escape'){exitGame();return}
+ if(e.key===' '||e.key==='Enter'){if(!e.repeat){I.tap=true;I.tapPtr=false}return}const d=KM[e.key];if(d){I.keys[d]=true;I.px=null;if(!e.repeat||(RUN&&RUN.E.id==='mine'))I.q.push(d);if(I.q.length>3)I.q.shift()}});
+window.addEventListener('keyup',e=>{const d=KM[e.key];if(d)I.keys[d]=false});
+$('#gexit').onclick=exitGame;
+
+/* ---------- logging to Google Sheets ---------- */
+function log(ev,d){if(!LOG_URL||!S.name)return;S.queue.push(Object.assign({name:S.name,group:S.group,event:ev,topic:'',game:'',score:'',correct:'',wrong:'',acc:'',missed:''},d||{}));if(S.queue.length>300)S.queue=S.queue.slice(-300);save();flush()}
+let flushing=false;
+async function flush(){if(flushing||!LOG_URL||!S.queue.length||!navigator.onLine)return;flushing=true;const batch=S.queue.slice(0,25);let ok=false;
+ try{await fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(batch)});ok=true}catch(e){}
+ flushing=false;if(ok){S.queue.splice(0,batch.length);save();if(S.queue.length)setTimeout(flush,500)}}
+window.addEventListener('online',flush);
+
+/* ---------- views ---------- */
+function showTab(t){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='teacher')renderTeacher();window.scrollTo({top:0})}
+function renderHeader(){$('#who').textContent=S.name?S.name+' · '+S.group:'Not signed in';$('#lvl').textContent=lvl();$('#xpb').style.width=(S.xp%200)/2+'%';$('#mute').textContent=S.mute?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',S.mute)}
+function renderTopics(){$('#joinBox').innerHTML=S.name?'':`<div class="join"><b class="d" style="font-size:20px">Sign in to start</b><form id="joinF" novalidate><div><label for="jn">First name</label><input id="jn" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div><label for="jg">Group</label><input id="jg" maxlength="6" list="jgl" autocomplete="off" placeholder="e.g. 11A"><datalist id="jgl">${GROUPS.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div><button class="btn">Start</button></form><p class="err" id="jerr" role="alert"></p><p class="meta">Only your first name and group are saved, so your teacher can see your progress.</p></div>`;
+ [1,2].forEach(p=>{$('#p'+p).innerHTML=TOPICS.filter(t=>t.paper===p).map(t=>{const s=tstat(t);return `<button class="tile" data-topic="${t.id}" style="--tc:${t.col}"><span class="code">${t.code}</span><b>${esc(t.title)}</b><span class="mbar"><i style="width:${s.pct}%"></i></span><span class="row"><span class="meta">${s.pct}% mastered · ${s.n} answered</span>${medals(s.pct)}</span></button>`}).join('')})}
+function renderArcade(){const t=curTopic();if(!t){$('#arcHead').innerHTML=`<h1>No topic chosen yet</h1><p class="lede">Pick a topic to load its arcade.</p><button class="btn" data-tab="topics">Choose a topic</button>`;$('#games').innerHTML='';return}
+ const s=tstat(t),tc=S.tc[t.id]||0;
+ $('#arcHead').innerHTML=`<div class="tban" style="--tc:${t.col}"><span class="code">${t.code}</span><div><h1>${esc(t.title)}</h1><div class="mbar" style="max-width:420px"><i style="width:${s.pct}%"></i></div><p class="meta" style="margin-top:6px">${s.pct}% mastered (${s.m}/${t.qs.length} questions) · accuracy ${s.acc}% · ${tc} right answers</p></div><div class="row"><button class="btn gh" id="intelB">Intel files</button><button class="btn gh" data-tab="topics">Change topic</button></div></div>`;
+ const gs=gamesFor(t);$('#games').innerHTML=gs.map((E,i)=>{const need=UNLOCK[i],open=tc>=need,best=S.best[t.id+'|'+E.id]||0;return `<article class="gcard" style="--tc:${t.col}"><div class="thumb"><canvas width="960" height="540" data-th="${E.id}"></canvas>${open?'':`<div class="lock"><div><span class="d">LOCKED</span>Get ${need} right answers in this topic to unlock<br><span class="meta">${tc} / ${need}</span></div></div>`}</div><div class="bd"><span class="genre">${E.genre}</span><h3>${E.name}</h3><p class="meta" style="color:var(--ink)">${E.desc}</p><p class="meta">${E.ctrl}</p><p class="meta">Best score: <b style="color:var(--cy)">${best}</b></p><button class="btn${open?'':' gh'}" ${open?`data-play="${E.id}"`:'disabled'}>${open?'Play':'Locked'}</button></div></article>`}).join('');
+ const dummy={deck:makeDeck(t),score:0,correct:0,wrong:0,streak:0,ask(){},answer(){},flash(){}};
+ $('#games').querySelectorAll('[data-th]').forEach(c=>{try{const E=ENG.find(e=>e.id===c.dataset.th);const g=E.make(dummy);g.draw(c.getContext('2d'))}catch(e){}});
+ $('#intelB').onclick=()=>openIntel(t)}
+function openIntel(t,only){award('intel');const st=S.stats[t.id]||{};const list=t.qs.map((q,i)=>({q,s:st[t.id+'-'+i]})).filter(x=>!only||(x.s&&x.s[2]===0));
+ $('#ibox').innerHTML=`<div class="row" style="justify-content:space-between"><h2 class="d" style="margin:0">Intel files: ${esc(t.code)} ${esc(t.title)}</h2><button class="btn sm gh" id="iclose">Close</button></div><p class="meta">Every question in this topic, with the answer and why. Tap one to open it.</p><div class="row" style="margin-top:10px"><button class="btn sm ${only?'gh':''}" id="iall">All (${t.qs.length})</button><button class="btn sm ${only?'':'gh'}" id="imiss">Ones I got wrong last time</button></div>
+ <div class="intel">${list.length?list.map(({q,s})=>`<details class="${s&&s[2]===0?'w':''}"><summary>${esc(q[0])}</summary><p><b>${esc(q[1])}</b>: ${esc(q[3])}</p></details>`).join(''):'<p class="meta">Nothing here yet. Questions you get wrong will appear here.</p>'}</div>`;
+ $('#iov').hidden=false;$('#iclose').onclick=closeIntel;$('#iall').onclick=()=>openIntel(t,false);$('#imiss').onclick=()=>openIntel(t,true);$('#iclose').focus()}
+function closeIntel(){$('#iov').hidden=true}
+function report(){let r=0,w=0;TOPICS.forEach(t=>{const s=tstat(t);r+=s.r;w+=s.w});return `Byte Arena J277 progress\nPlayer: ${S.name||'-'} (${S.group||'-'})\nLevel ${lvl()} · ${S.xp} XP · accuracy ${r+w?Math.round(r/(r+w)*100):0}% over ${r+w} answers\n`+TOPICS.map(t=>{const s=tstat(t);return `${t.code} ${t.title}: ${s.pct}% mastered, ${s.acc}% accuracy (${s.n} answers)`}).join('\n')+`\nBadges: ${Object.keys(S.badges).length}/${BADGES.length}`}
+function renderProfile(){let r=0,w=0;TOPICS.forEach(t=>{const s=tstat(t);r+=s.r;w+=s.w});$('#profLede').textContent=`${S.name?S.name+', you are':'You are'} level ${lvl()} with ${r+w} answers and ${r+w?Math.round(r/(r+w)*100):0}% accuracy. Mastery counts questions whose most recent answer was right.`;
+ $('#tstats').innerHTML=TOPICS.map(t=>{const s=tstat(t);return `<div class="st" style="--tc:${t.col}"><div class="row"><b>${t.code} ${esc(t.title)}</b>${medals(s.pct)}</div><div class="mbar"><i style="width:${s.pct}%"></i></div><div class="row"><span class="meta">${s.m}/${t.qs.length} mastered</span><span class="meta">${s.acc}% accuracy</span></div></div>`}).join('');
+ $('#badges').innerHTML=BADGES.map(([id,n,how,col,gl])=>`<div class="bdg ${S.badges[id]?'':'off'}"><div class="ic" style="background:${col}"><span>${esc(gl)}</span></div><b>${esc(n)}</b><small>${esc(how)}</small></div>`).join('');$('#rep').textContent=report()}
+function renderAll(){renderHeader();renderTopics();renderArcade();renderProfile()}
+
+/* ---------- teacher dashboard ---------- */
+let DATA=null,DF={group:'',pupil:'',days:'7'},SAMPLE=false;
+function sampleRows(){const names=['Amira','Ben','Chloe','Dev','Ella','Finn','Grace','Hassan','Isla','Jay','Kai','Lily'],rows=[],now=Date.now();
+ names.forEach((n,ni)=>{const grp=ni%2?'11B':'11A',skill=.45+Math.random()*.45,runs=3+(Math.random()*10|0);for(let k=0;k<runs;k++){const t=pick(TOPICS),E=pick(ENG),tot=4+(Math.random()*14|0),c=Math.round(tot*clamp(skill+(Math.random()-.5)*.25,0,1)),miss=[];for(let i=0;i<tot-c;i++)miss.push(t.id+'-'+(Math.random()*t.qs.length|0));
+  rows.push([new Date(now-Math.random()*9*864e5).toISOString(),n,grp,'run',t.code+' '+t.title,E.name,c*130+(Math.random()*200|0),c,tot-c,Math.round(c/tot*100),[...new Set(miss)].join(',')])}});return rows}
+function parse(rows){return rows.map(r=>({t:new Date(r[0]),name:String(r[1]||''),group:String(r[2]||''),ev:String(r[3]||''),topic:String(r[4]||''),code:String(r[4]||'').split(' ')[0],game:String(r[5]||''),score:+r[6]||0,c:+r[7]||0,w:+r[8]||0,acc:+r[9]||0,missed:String(r[10]||'').split(',').filter(Boolean)})).filter(r=>r.name&&r.name!=='TEST'&&!isNaN(r.t))}
+const fdate=d=>d.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const accCol=a=>a>=70?'#c6ff4a':a>=50?'#ffb84a':'#ff5a6b';
+function renderTeacher(){const tb=$('#tbody');if(DATA){renderDash();return}
+ if(!LOG_URL){tb.innerHTML=`<div class="login"><b class="d" style="font-size:20px">Results logging is not set up yet</b><p class="meta">Create a Google Sheet, paste in the Apps Script, deploy it as a web app, then put the link in LOG_URL at the top of the script. Pupils' results will then appear here.</p><button class="btn gh" id="sampleB">Preview the dashboard with sample data</button></div>`;$('#sampleB').onclick=()=>{SAMPLE=true;DATA=parse(sampleRows());renderDash()};return}
+ tb.innerHTML=`<form class="login" id="tlog"><b class="d" style="font-size:20px">Teacher sign in</b><label for="tk">Teacher key (the TEACHER_KEY you set in Apps Script)</label><input id="tk" type="password" autocomplete="off" value="${esc(S.tkey||'')}"><label class="row" style="font-size:14px"><input type="checkbox" id="trem" style="width:auto;min-height:auto" ${S.tkey?'checked':''}> Remember on this device</label><div class="row"><button class="btn">Sign in</button><button class="btn gh" type="button" id="sampleB">Sample data</button></div><p class="err" id="terr" role="alert"></p></form>`;
+ $('#sampleB').onclick=()=>{SAMPLE=true;DATA=parse(sampleRows());renderDash()};
+ $('#tlog').onsubmit=async e=>{e.preventDefault();const k=$('#tk').value.trim();if(!k)return;$('#terr').textContent='Loading…';try{const res=await fetch(LOG_URL+'?key='+encodeURIComponent(k));const j=await res.json();if(!j.ok)throw new Error(j.error||'Wrong key');S.tkey=$('#trem').checked?k:'';save();SAMPLE=false;DATA=parse(j.rows||[]);DATA.key=k;renderDash()}catch(err){$('#terr').textContent='Could not load results: '+(err.message==='Wrong key'?'that key is not right.':'check the key, and that you deployed a new version of the script.')}}}
+function renderDash(){const all=DATA,now=Date.now(),days=DF.days==='all'?Infinity:+DF.days;
+ const groups=[...new Set(all.map(r=>r.group))].sort(),inG=all.filter(r=>(!DF.group||r.group===DF.group)&&(now-r.t)<=days*864e5),pupils=[...new Set(inG.map(r=>r.name+'|'+r.group))].sort();
+ const rows=inG.filter(r=>!DF.pupil||r.name+'|'+r.group===DF.pupil),runs=rows.filter(r=>r.ev==='run');
+ const P={};runs.forEach(r=>{const k=r.name+'|'+r.group,p=P[k]||(P[k]={name:r.name,group:r.group,runs:0,c:0,w:0,last:r.t,tp:{}});p.runs++;p.c+=r.c;p.w+=r.w;if(r.t>p.last)p.last=r.t;const tp=p.tp[r.code]||(p.tp[r.code]={c:0,w:0});tp.c+=r.c;tp.w+=r.w});
+ const plist=Object.values(P).sort((a,b)=>b.last-a.last);const tc=runs.reduce((a,r)=>a+r.c,0),tw=runs.reduce((a,r)=>a+r.w,0);
+ const TS={};runs.forEach(r=>{const s=TS[r.code]||(TS[r.code]={c:0,w:0});s.c+=r.c;s.w+=r.w});
+ const MC={};runs.forEach(r=>r.missed.forEach(id=>MC[id]=(MC[id]||0)+1));const mlist=Object.entries(MC).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const weak=p=>{const e=Object.entries(p.tp).filter(([,s])=>s.c+s.w>=4).map(([k,s])=>[k,s.c/(s.c+s.w)]).sort((a,b)=>a[1]-b[1])[0];if(!e)return'–';const t=TOPICS.find(t=>t.code===e[0]);return `${e[0]} ${t?t.title:''} (${Math.round(e[1]*100)}%)`};
+ const opt=(v,l,s)=>`<option value="${esc(v)}"${v===s?' selected':''}>${esc(l)}</option>`;
+ $('#tbody').innerHTML=`${SAMPLE?'<p><span class="sample">Sample data: made-up pupils to preview the dashboard</span></p>':''}
+ <div class="dtool"><label>Group<select id="fG">${opt('','All groups',DF.group)}${groups.map(g=>opt(g,g,DF.group)).join('')}</select></label><label>Pupil<select id="fP">${opt('','All pupils',DF.pupil)}${pupils.map(p=>opt(p,p.replace('|',' · '),DF.pupil)).join('')}</select></label><label>Period<select id="fD">${opt('1','Last 24 hours',DF.days)}${opt('7','Last 7 days',DF.days)}${opt('30','Last 30 days',DF.days)}${opt('all','All time',DF.days)}</select></label><label>&nbsp;<span class="row"><button class="btn sm" id="fR">Refresh</button><button class="btn sm gh" id="fX">Sign out</button></span></label></div>
+ <div class="kpis"><div class="kpi"><b>${plist.length}</b><span>pupils active</span></div><div class="kpi"><b>${runs.length}</b><span>games played</span></div><div class="kpi"><b>${tc+tw}</b><span>questions answered</span></div><div class="kpi"><b style="color:${accCol(tc+tw?tc/(tc+tw)*100:0)}">${tc+tw?Math.round(tc/(tc+tw)*100):0}%</b><span>accuracy</span></div></div>
+ <div class="card" style="margin-top:18px"><h3>Pupils</h3><p class="meta" style="margin-bottom:8px">Click a pupil to see only their results.</p><div class="scroll"><table class="stack"><thead><tr><th>Pupil</th><th>Group</th><th>Last active</th><th class="n">Games</th><th class="n">Answered</th><th class="n">Accuracy</th><th>Weakest topic</th></tr></thead><tbody>${plist.length?plist.map(p=>{const a=p.c+p.w?Math.round(p.c/(p.c+p.w)*100):0;return `<tr class="click" data-p="${esc(p.name+'|'+p.group)}"><td data-l="Pupil"><b>${esc(p.name)}</b></td><td data-l="Group">${esc(p.group)}</td><td data-l="Last active">${fdate(p.last)}</td><td class="n" data-l="Games">${p.runs}</td><td class="n" data-l="Answered">${p.c+p.w}</td><td class="n" data-l="Accuracy"><span class="pill" style="background:${accCol(a)};color:#0b0d1c">${a}%</span></td><td data-l="Weakest topic">${esc(weak(p))}</td></tr>`}).join(''):'<tr><td colspan="7" class="meta">No games played in this period.</td></tr>'}</tbody></table></div></div>
+ <div class="dgrid" style="margin-top:18px"><div class="card"><h3>Accuracy by topic</h3>${TOPICS.map(t=>{const s=TS[t.code]||{c:0,w:0},n=s.c+s.w,a=n?Math.round(s.c/n*100):0;return `<div class="hb"><span>${t.code} ${esc(t.title)}</span><span class="tr"><i style="width:${n?a:0}%;background:${accCol(a)}"></i></span><span class="meta" style="text-align:right">${n?a+'%':'–'} <small>(${n})</small></span></div>`}).join('')}</div>
+ <div class="card"><h3>Most missed questions</h3>${mlist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th class="n">Missed</th></tr></thead><tbody>${mlist.map(([id,n])=>{const x=QBYID[id];return x?`<tr><td data-l="Question"><span class="meta">${x.t.code}</span> ${esc(x.q[0])}</td><td data-l="Answer">${esc(x.q[1])}</td><td class="n" data-l="Missed">${n}</td></tr>`:''}).join('')}</tbody></table></div>`:'<p class="meta">No missed questions yet.</p>'}</div></div>
+ <div class="card" style="margin-top:18px"><h3>Recent games</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Pupil</th><th>Topic</th><th>Game</th><th class="n">Score</th><th class="n">Right / wrong</th><th class="n">Accuracy</th></tr></thead><tbody>${runs.slice().sort((a,b)=>b.t-a.t).slice(0,25).map(r=>`<tr><td data-l="When">${fdate(r.t)}</td><td data-l="Pupil">${esc(r.name)} <span class="meta">${esc(r.group)}</span></td><td data-l="Topic">${esc(r.topic)}</td><td data-l="Game">${esc(r.game)}</td><td class="n" data-l="Score">${r.score}</td><td class="n" data-l="Right / wrong">${r.c} / ${r.w}</td><td class="n" data-l="Accuracy">${r.acc}%</td></tr>`).join('')||'<tr><td colspan="7" class="meta">Nothing yet.</td></tr>'}</tbody></table></div></div>`;
+ $('#fG').onchange=e=>{DF.group=e.target.value;DF.pupil='';renderDash()};$('#fP').onchange=e=>{DF.pupil=e.target.value;renderDash()};$('#fD').onchange=e=>{DF.days=e.target.value;renderDash()};
+ $('#fX').onclick=()=>{DATA=null;SAMPLE=false;renderTeacher()};
+ $('#fR').onclick=async()=>{if(SAMPLE||!DATA.key){DATA=parse(sampleRows());renderDash();return}const k=DATA.key;try{const j=await(await fetch(LOG_URL+'?key='+encodeURIComponent(k))).json();if(j.ok){DATA=parse(j.rows||[]);DATA.key=k;renderDash();toast('Results refreshed')}}catch(e){toast('Could not refresh')}};
+ document.querySelectorAll('tr[data-p]').forEach(tr=>tr.onclick=()=>{DF.pupil=tr.dataset.p;renderDash()})}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-topic],[data-play]');if(!t)return;
+ if(t.dataset.tab)showTab(t.dataset.tab);
+ else if(t.dataset.topic){if(!S.name){toast('Sign in with your first name and group first');const j=$('#jn');j&&j.focus();return}S.topic=t.dataset.topic;save();renderArcade();showTab('arcade')}
+ else if(t.dataset.play)play(t.dataset.play)});
+document.addEventListener('submit',e=>{if(e.target.id!=='joinF')return;e.preventDefault();const raw=$('#jn').value.trim(),gp=$('#jg').value.trim().toUpperCase().replace(/\s+/g,''),er=$('#jerr');
+ if(!raw){er.textContent='Type your first name.';return}if(/\s/.test(raw)){er.textContent='Just your first name, please. No surname.';return}if(!/^[\p{L}'-]{1,20}$/u.test(raw)){er.textContent='Use letters only for your first name.';return}if(!/^[A-Z0-9-]{1,6}$/.test(gp)){er.textContent='Type your group, for example 11A.';return}
+ S.name=raw.charAt(0).toUpperCase()+raw.slice(1).toLowerCase();S.group=gp;save();log('join',{});renderAll();toast('Welcome, '+S.name+'. Pick a topic to load its arcade.')});
+$('#mute').onclick=()=>{S.mute=!S.mute;save();renderHeader()};
+$('#copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('#copyMsg').textContent='Copied!'}catch(e){$('#copyMsg').textContent='Copy failed. Select the text and copy it.'}};
+$('#iov').addEventListener('click',e=>{if(e.target.id==='iov')closeIntel()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+renderAll();showTab(S.topic&&S.name?'arcade':'topics');flush();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$('#v-arcade').hidden)renderArcade()});
+
+}
+</script>
+</body>
+</html>
