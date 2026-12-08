@@ -70,7 +70,7 @@ main{padding-block:28px 80px}
 .view h2{font:700 20px/1.2 "Chakra Petch",sans-serif;margin:30px 0 12px}
 .lede{color:var(--mut);max-width:66ch;margin:0 0 22px}
 .join{background:linear-gradient(135deg,#1b2350,#2a1450);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;margin-bottom:26px;max-width:720px}
-.join form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:end}
+.join form{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:10px;align-items:end}
 .join label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .err{color:#ff9aa6;font-weight:600;margin:0;min-height:1.2em}
 @media(max-width:520px){.join form{grid-template-columns:1fr 1fr}.join form .btn{grid-column:1/-1}}
@@ -681,6 +681,328 @@ bool:[
 };
 TOPICS.forEach(t=>{(MORE[t.id]||[]).forEach(q=>{if(!t.qs.some(x=>x[0]===q[0]))t.qs.push(q)})});
 
+/* ---------- bank 2: 300 more original exam-style questions across J277 ---------- */
+const BANK2={
+arch:[
+['What does CPU stand for?','Central Processing Unit',['Computer Power Unit','Central Program Utility','Core Processing Unit'],'The CPU processes instructions and data.',1],
+['What does ALU stand for?','Arithmetic Logic Unit',['Advanced Logic Unit','Arithmetic Load Unit','Automatic Logic Unit'],'The ALU does calculations and logical comparisons.',1],
+['What does MAR stand for?','Memory Address Register',['Main Access Register','Memory Access RAM','Main Address ROM'],'It holds the address of the memory location being used.',1],
+['What does MDR stand for?','Memory Data Register',['Main Data RAM','Memory Disk Register','Machine Data ROM'],'It holds data or instructions moving to or from memory.',1],
+['In a CPU, PC stands for…','Program Counter',['Personal Computer','Process Control','Power Cycle'],'It holds the address of the next instruction.',1],
+['Which CPU part controls the fetch-decode-execute cycle?','Control Unit',['ALU','Cache','Accumulator'],'The CU coordinates the cycle and sends control signals.',1],
+['Which part compares two numbers to see which is bigger?','ALU',['Control Unit','MAR','Cache'],'Comparisons are logical operations done by the ALU.',1],
+['Cache is made of…','Very fast memory',['Magnetic disks','Optical discs','USB flash drives'],'Cache is small, fast memory on or very near the CPU.',1],
+['Which has the smallest capacity?','Registers',['Cache','RAM','Hard disk'],'Registers hold single values; cache holds KB to MB.',1],
+['The CPU clock…','Sets the pace of cycles',['Shows the time','Stores data','Cools the CPU'],'Each tick allows the next step of processing.',1],
+['Which is a general-purpose computer?','Laptop',['Microwave controller','Traffic light controller','Smart doorbell chip'],'General-purpose computers can run many kinds of program.',1],
+['A multi-core processor has…','Several cores on one chip',['Extra RAM built in','Two computers joined','A bigger fan'],'Each core processes instructions independently.',1],
+['Data and instructions stored in the same memory is a feature of…','Von Neumann architecture',['Embedded systems only','Cloud computing','Peer-to-peer networks'],'This is the stored program concept.',1],
+['After an instruction is fetched, the next step is…','Decode',['Execute','Fetch again','Store'],'Fetch, then decode, then execute.',2],
+['A cache upgrade from 2 MB to 8 MB will most likely…','Reduce waits for RAM',['Increase storage space','Speed up the internet','Add more cores'],'More data can be kept close to the CPU.',2],
+['Which would NOT be an embedded system?','A web server',['A fitness tracker','A car sat nav','A dishwasher'],'Servers are general-purpose computers.',2],
+['Why do embedded systems often keep their program in ROM?','It never needs to change',['ROM is faster than cache','ROM is volatile','To use the internet'],'The single dedicated program stays when the power is off.',2],
+['Clock speed doubles, all else the same. Instructions per second roughly…','Double',['Halve','Stay the same','Quadruple'],'More cycles per second means more instructions processed.',2],
+['A phone CPU has 8 cores. Main benefit?','Run apps simultaneously',['Bigger screen','Longer battery cables','More storage'],'Different apps or threads can use different cores.',2],
+['The Program Counter holds 100. After the fetch it holds…','101',['100','99','0'],'The PC increments to point to the next instruction.',2],
+['PC = 52. Which address is copied to the MAR at the start of fetch?','52',['53','51','0'],'The PC\'s current value goes to the MAR.',3],
+['Doubling cores made a game no faster. Best explanation?','Game only uses one core',['Cache was removed','Clock got faster','RAM full of files'],'Single-threaded programs cannot use the extra cores.',3],
+['Which reduces how often the CPU waits for RAM?','Larger cache',['More cores','Bigger hard disk','Faster monitor'],'Cache stores frequently used instructions and data.',3],
+['Why can\'t clock speeds keep rising forever?','Heat and power limits',['A law bans it','RAM stops working','Cores disappear'],'Faster clocks produce more heat and use more power.',3],
+['During execute, an ADD instruction uses the…','ALU',['MAR','Program Counter','Cache only'],'The ALU carries out the addition.',3],
+['Which register holds data just read from address 200?','MDR',['MAR','PC','Control Unit'],'Data from memory arrives in the MDR.',3],
+['Embedded systems are usually cheaper because they have…','Simple, dedicated hardware',['More cores','No power supply','No program'],'They only need enough hardware for one job.',3],
+['Which statement about cache is TRUE?','Faster but smaller than RAM',['Bigger than RAM','Slower than RAM','Non-volatile storage'],'Cache trades capacity for speed.',3],
+['A 1.5 GHz CPU completes how many cycles in 2 seconds?','3 billion',['1.5 billion','750 million','3 million'],'1.5 billion × 2 = 3 billion.',3],
+['Von Neumann: why do instructions and data compete?','They share one memory path',['They use separate memories','There is no cache','There is no clock'],'Both travel along the same route to the CPU.',3]],
+mem:[
+['Best storage for a photographer\'s camera','SD card (solid state)',['Hard disk drive','Blu-ray disc','Magnetic tape'],'Solid state is small, light and has no moving parts.',1],
+['Why is secondary storage needed?','Keeps data with power off',['Makes the CPU faster','Displays images','Replaces the CPU'],'Secondary storage is non-volatile.',1],
+['Storage read by a laser','Optical',['Magnetic','Solid state','Cache'],'CDs, DVDs and Blu-ray are optical.',1],
+['Storage that uses spinning magnetised platters','Hard disk drive',['SSD','DVD','USB flash drive'],'HDDs store data magnetically.',1],
+['A nibble is…','4 bits',['8 bits','2 bits','16 bits'],'Half a byte.',1],
+['Which is largest?','1 terabyte',['1 gigabyte','1 megabyte','1 kilobyte'],'TB > GB > MB > KB.',1],
+['Each pixel in a bitmap image is stored as a…','Binary number',['Letter','Sound wave','Hex symbol only'],'The binary value represents the pixel\'s colour.',1],
+['Data about a file, e.g. an image\'s width and height','Metadata',['Pixel data','Compression','Bit depth'],'Metadata lets the computer display the file correctly.',1],
+['The number of pixels in an image, e.g. 1920 × 1080','Resolution',['Colour depth','Sample rate','Bit rate'],'Resolution is width × height in pixels.',1],
+['The number of sound samples taken per second','Sample rate',['Bit depth','Resolution','Clock speed'],'Measured in hertz.',1],
+['Hexadecimal is base…','16',['2','10','8'],'Digits 0–9 then A–F.',1],
+['Why do programmers use hex instead of binary?','Shorter, fewer mistakes',['Computers use hex','Uses less memory','Faster to process'],'Hex is easier for humans; computers still use binary.',2],
+['Increasing an image\'s resolution makes the file…','Larger',['Smaller','Unchanged','Lossy'],'More pixels need more bits.',2],
+['Increasing the bit depth of a sound makes it…','More accurate but larger',['Shorter','Smaller','Quieter'],'Each sample can take more possible values.',2],
+['Compression best for a photo on a website','Lossy',['Lossless','None','Encryption'],'Small size matters more than perfect detail.',2],
+['Compression needed for a spreadsheet','Lossless',['Lossy','Defragmentation','None needed'],'Every number must be kept exactly.',2],
+['Storage characteristic: how well it survives knocks','Durability',['Capacity','Speed','Portability'],'Durability is resistance to wear and damage.',2],
+['Why do laptops use SSDs?','Durable, fast, low power',['Cheapest per GB','Largest capacity','Removable discs'],'No moving parts suits portable devices.',2],
+['Cheapest way to archive huge amounts of data','Magnetic (HDD or tape)',['SSD','Cache','RAM'],'Magnetic storage has a low cost per GB.',2],
+['ASCII "A" is 65. What is "C"?','67',['66','68','99'],'Letters are in sequence: A=65, B=66, C=67.',2],
+['ASCII "a" is 97. What is "e"?','101',['100','102','69'],'a=97, b=98, c=99, d=100, e=101.',3],
+['A 5-letter word in 8-bit ASCII needs how many bits?','40',['5','8','16'],'5 characters × 8 bits = 40 bits.',3],
+['Unicode represents more characters because it…','Uses more bits',['Uses fewer bits','Uses hex only','Is compressed'],'More bits per character give more combinations.',3],
+['Doubling the sample rate makes the sound file…','Twice as big',['Half as big','Four times bigger','The same size'],'Twice as many samples per second.',3],
+['Colour depth cut from 8 to 4 bits. File size becomes…','Half',['A quarter','The same','Double'],'Bits per pixel halve, so the size halves.',3],
+['Why can heavy virtual memory use make a PC very slow?','Constant swapping',['Too much cache','No ROM','A fast SSD'],'Data is swapped back and forth with slower storage.',3],
+['Adding RAM to a slow PC helps because…','Less virtual memory used',['The CPU gets more cores','Storage gets bigger','The internet gets faster'],'More programs fit in RAM, so less swapping.',3],
+['Which binary number is the largest?','11000000',['10111111','01111111','10101010'],'192 beats 191, 127 and 170.',3],
+['00010110 shifted right by 1 gives','00001011',['00101100','00010111','00000101'],'22 ÷ 2 = 11.',3],
+['A file is 3 MB. How many KB (OCR)?','3000',['3072','300','30 000'],'1 MB = 1000 KB.',3]],
+net:[
+['Wireless technology for short-range devices like earbuds','Bluetooth',['Ethernet','Fibre optic','WAN'],'Bluetooth connects devices over a few metres.',1],
+['Wired networking standard used in LANs','Ethernet',['Bluetooth','Wi-Fi','HTTP'],'Ethernet uses copper or fibre cables.',1],
+['A worldwide collection of interconnected networks','The internet',['A LAN','A switch','A single server'],'The internet links networks all over the world.',1],
+['Data is split into small units called…','Packets',['Pixels','Records','Frames of video'],'Packets are sent separately and rebuilt at the end.',1],
+['A router sends packets to the right network using…','IP addresses',['File names','Usernames','Screen sizes'],'Routers route between networks using IP addresses.',1],
+['Copper cable and fibre optic are types of…','Transmission media',['Protocols','Topologies','Servers'],'They carry signals between devices.',1],
+['Storing a company\'s website on someone else\'s server','Web hosting',['Phishing','Routing','Defragmenting'],'Hosting companies provide server space online.',1],
+['What is a standard?','An agreed set of rules',['A type of malware','A network cable','A web browser'],'Standards let devices from different makers work together.',1],
+['Each device on a network needs a…','Unique address',['Separate printer','Hard disk','Monitor'],'IP and MAC addresses identify devices.',1],
+['Email protocol that downloads mail and usually deletes it from the server','POP',['IMAP','SMTP','HTTPS'],'POP downloads mail to one device.',2],
+['Reading email on a phone and laptop, kept in sync. Protocol?','IMAP',['POP','FTP','HTTP'],'IMAP keeps mail on the server.',2],
+['Benefit of mesh over star','No single point of failure',['Uses less cable','Cheaper','Easier to install'],'Data can take another route.',2],
+['Disadvantage of a mesh topology','Lots of cabling, high cost',['Single point of failure','Very slow','Cannot use Wi-Fi'],'Many connections are expensive.',2],
+['Which address changes when a laptop joins a new network?','IP address',['MAC address','Serial number','CPU ID'],'IP addresses are assigned by the network; MAC addresses are fixed.',2],
+['Why is HTTPS used for online banking?','Data is encrypted',['Pages load faster','No password needed','Uses less data'],'Intercepted data cannot be read.',2],
+['Which uses radio waves?','Wi-Fi',['Ethernet','Fibre optic','Copper cable'],'Wi-Fi is wireless.',2],
+['Why would a company use a WAN?','Link offices in different cities',['Connect one printer','Share files in one room','Charge phones'],'WANs connect LANs over long distances.',2],
+['Advantage of client-server for a business','Central security and backups',['No server needed','Cheaper to set up','No network manager'],'Everything is managed on the server.',2],
+['DNS cannot find a domain. What happens?','The page will not load',['The page loads faster','The router resets','The MAC address changes'],'Without an IP address the browser cannot reach the server.',3],
+['30 PCs stream video at once and it is slow. Main cause?','Limited bandwidth',['Too few protocols','Too much RAM','Wrong MAC addresses'],'Bandwidth is shared between all devices.',3],
+['Why are protocols needed?','So devices understand each other',['To make cables longer','To store files','To cool servers'],'Both ends must follow the same rules.',3],
+['Benefit of sending data as packets','Can route around problems',['Needs one fixed path','No addresses needed','Data is never lost'],'Packets can avoid busy or broken links.',3],
+['Biggest risk using a café\'s free Wi-Fi','Data interception',['Overheating','Disk fragmentation','Low resolution'],'Unencrypted traffic on public Wi-Fi can be captured.',3],
+['Role of a server in client-server','Provides services',['Requests services','Prints only','Stores no data'],'Clients request; servers provide files, email and web pages.',3],
+['Advantage of the cloud for group work','Shared access anywhere',['Always works offline','No security issues','Free forever'],'Several users can work on the same files.',3],
+['Fibre is preferred for long distances because…','Less signal loss',['It is cheaper','It bends more','It needs no power'],'Light signals weaken less over distance.',3],
+['Agreed protocol layers help manufacturers because…','Products work together',['CPUs get faster','Screens get cheaper','No cables are needed'],'Different hardware can interoperate.',3],
+['A home router usually combines…','Router, switch and WAP',['CPU and RAM','Printer and scanner','Monitor and speaker'],'One box does several networking jobs.',3]],
+sec:[
+['Malicious software in general is called…','Malware',['Firmware','Shareware','Hardware'],'Viruses, worms, trojans, ransomware and spyware are malware.',1],
+['Which protects data if a laptop is stolen?','Encryption',['Defragmentation','Compression','Cache'],'Encrypted data cannot be read without the key.',1],
+['What does a firewall do?','Filters network traffic',['Backs up files','Spreads viruses','Cools the PC'],'It blocks traffic that breaks its rules.',1],
+['Gaining unauthorised access to a computer system','Hacking',['Hosting','Routing','Compiling'],'Unauthorised access is illegal under the Computer Misuse Act.',1],
+['A text says your parcel is held, with a link to pay a fee. Likely…','Phishing (by text)',['A firewall alert','Encryption','A driver update'],'Fake messages try to steal payment details.',1],
+['Which is a physical security measure?','Biometric door lock',['Firewall','Anti-malware','Encryption'],'It protects the hardware directly.',1],
+['Setting what each user can see or edit','Access levels',['Compression','Clock speed','Defragmentation'],'Users only get the rights they need.',1],
+['Why change a router\'s default password?','Defaults are well known',['Speeds up Wi-Fi','Saves electricity','It is a legal requirement'],'Attackers know common default passwords.',1],
+['Stealing data as it travels across a network','Data interception',['Phishing','Defragmenting','Hosting'],'Also called packet sniffing.',1],
+['Email starts "Dear customer" and misspells the bank name. Likely…','Phishing',['Brute force','DoS','SQL injection'],'Generic greetings and errors are warning signs.',2],
+['Stops malware spreading from USB sticks','Anti-malware scanning',['Defragmenting','Compressing files','More RAM'],'It scans files and removes threats.',2],
+['A CAPTCHA mainly helps prevent…','Automated brute force',['Phishing','Shouldering','Data interception'],'Bots cannot easily solve CAPTCHAs.',2],
+['Hit by ransomware. Best way to recover without paying?','Restore from backups',['Defragment','Buy more RAM','Turn off Wi-Fi'],'Clean backups let you restore your files.',2],
+['Penetration testers are…','Authorised to test security',['Criminal hackers','Virus writers','Network cables'],'They attack with permission to find weaknesses.',2],
+['Strongest password policy','12+ mixed characters',['Pet\'s name','Same as username','4-digit PIN'],'Length and variety make guessing far harder.',2],
+['A worm differs from a virus because it…','Spreads by itself',['Needs a host file','Is harmless','Only affects phones'],'Worms self-replicate across networks.',2],
+['Spyware is mainly used to…','Steal information',['Speed up PCs','Show adverts only','Encrypt files'],'It secretly monitors and sends data.',2],
+['Code typed into a website search box to attack its database','SQL injection',['Phishing','Worm','Brute force'],'It exploits poorly validated input.',2],
+['A website goes offline after millions of fake requests. Defence?','Firewall / traffic filtering',['Stronger passwords','Defragmentation','Compression'],'Filtering blocks the flood of requests.',3],
+['Why give staff the lowest access level they need?','Limits damage if hacked',['Speeds up the network','Saves storage','Shorter passwords'],'Compromised accounts can do less harm.',3],
+['Encryption does NOT stop data being…','Intercepted',['Kept secret','Unreadable to thieves','Protected if stolen'],'Data can still be captured; it just cannot be understood.',3],
+['A trojan usually gets onto a computer when…','A user installs it',['It spreads alone','The CPU overheats','Wi-Fi is off'],'Trojans disguise themselves as useful software.',3],
+['Most effective way to reduce social engineering','Staff training',['Bigger servers','Faster CPUs','More cables'],'People learn to spot and report scams.',3],
+['Why is input validation a security measure?','Blocks malicious input',['Makes code shorter','Speeds up the CPU','Encrypts files'],'It rejects unexpected input like SQL commands.',3],
+['Someone records café Wi-Fi traffic. Best protection?','Encrypted connections',['Defragment the laptop','Brighter screen','More RAM'],'HTTPS or a VPN makes traffic unreadable.',3],
+['A firewall is most effective against…','Unauthorised access attempts',['Users reading phishing','Shouldering','Lost USB sticks'],'It blocks incoming traffic that breaks its rules.',3],
+['Brute force is less likely to work when passwords are…','Long and complex',['Short and simple','Written down','Shared'],'There are far more combinations to try.',3],
+['Why hire penetration testers regularly?','New weaknesses appear',['To install games','To remove cables','To defragment'],'Systems and threats change all the time.',3],
+['Two-factor authentication still helps if…','The password is stolen',['The CPU is slow','The disk is full','Wi-Fi is off'],'The attacker also needs the second factor.',3],
+['Biggest risk of plugging in a USB stick found in the car park','It may contain malware',['It may be empty','It may be slow','It may be old'],'Attackers leave infected sticks to be found.',3]],
+sys:[
+['Which is an operating system?','Windows',['Word','Chrome','Photoshop'],'Windows, macOS, Linux, Android and iOS are operating systems.',1],
+['The OS part the user interacts with','User interface',['Device driver','Cache','Compiler'],'A GUI or command line.',1],
+['Utility that reduces file size','Compression software',['Defragmenter','Driver','Firewall'],'Smaller files save space and transfer faster.',1],
+['OS function that shares CPU time between programs','Multitasking',['File management','User management','Compression'],'The OS switches between programs very quickly.',1],
+['Example of a mobile operating system','Android',['Excel','Chrome','Photoshop'],'Android and iOS run phones and tablets.',1],
+['Defragmentation is only useful on…','Hard disk drives',['SSDs','RAM','Cache'],'Only magnetic disks with moving heads benefit.',1],
+['OS function that lets you save, rename and delete files','File management',['Peripheral management','User management','Multitasking'],'It also organises folders.',1],
+['Software that maintains or protects the computer','Utility software',['Application software','A game','Firmware only'],'Examples: backup, compression, encryption, defragmentation.',1],
+['Why does a GUI suit beginners?','Visual and easy to learn',['Uses fewer resources','Faster for experts','Needs typed commands'],'Icons and menus are intuitive.',2],
+['The OS sends print jobs to a queue. Which function?','Peripheral management',['User management','File management','Compression'],'It controls devices such as printers.',2],
+['Giving each person their own desktop and files','User management',['Peripheral management','Compression','Defragmentation'],'Accounts keep users\' settings and files separate.',2],
+['Why compress files before uploading to the cloud?','Less space and upload time',['Makes files safer','Improves quality','Removes viruses'],'Smaller files transfer faster.',2],
+['Encryption software protects data by…','Scrambling it with a key',['Deleting it','Compressing it','Defragmenting it'],'Only someone with the key can read it.',2],
+['After defragmentation, free space on the disk is…','Grouped together',['Deleted','Encrypted','Doubled'],'Files and free space are each stored together.',2],
+['Device drivers are usually supplied by…','The hardware maker',['The user','The broadband provider','The school'],'Manufacturers write drivers for their devices.',2],
+['Interface a smartwatch most likely uses','Touch-based GUI',['Command line','Punched cards','No interface'],'Small screens use touch and icons.',2],
+['Why might a server admin prefer a command line?','Fast, scriptable control',['Prettier','Easier for beginners','Uses a mouse'],'Commands can be automated with scripts.',3],
+['Without memory management, two programs might…','Corrupt each other\'s data',['Run faster','Use less power','Share cores evenly'],'They could overwrite the same memory.',3],
+['Incremental backups save time because they…','Copy only the changes',['Copy everything','Compress RAM','Skip the full backup'],'Less data is copied each time.',3],
+['A school backs up nightly. Best plan?','Weekly full, daily incremental',['Incremental only','No backups','Full every minute'],'Balances speed with easy restoring.',3],
+['Why does defragmenting not help an SSD?','Access time is the same anywhere',['SSDs are encrypted','SSDs have no files','SSDs are RAM'],'Flash memory has no moving read head.',3],
+['A new mouse works without installing anything. Why?','The OS has a generic driver',['Mice need no drivers','It uses cache','It is embedded'],'Common devices use built-in drivers.',3],
+['Multitasking on one core makes programs appear to…','Run at the same time',['Run slower only','Stop','Use no memory'],'The CPU switches between them very quickly.',3],
+['Why must encryption keys be kept secret?','Anyone with the key can decrypt',['Keys slow the CPU','Keys use storage','Keys delete data'],'The key unlocks the data.',3],
+['Lossy compression is unsuitable for program files because…','Changed data breaks code',['They are too small','They are encrypted','They are images'],'Every bit of a program matters.',3],
+['Why should backups be tested?','Check they actually restore',['Make them smaller','Speed up the PC','Encrypt them'],'A backup is useless if it cannot be restored.',3]],
+eth:[
+['Act that covers hacking and spreading viruses','Computer Misuse Act 1990',['Data Protection Act 2018','Copyright Act 1988','Equality Act 2010'],'It makes unauthorised access and malware offences.',1],
+['Act that gives people rights over their personal data','Data Protection Act 2018',['Computer Misuse Act 1990','Copyright Act 1988','Highways Act'],'It controls how personal data is used.',1],
+['Act that protects music, films and software from copying','CDPA 1988',['Computer Misuse Act','Data Protection Act','Equality Act'],'Copyright, Designs and Patents Act 1988.',1],
+['Linux and LibreOffice are examples of…','Open source software',['Proprietary software','Malware','Hardware'],'Their source code is freely available.',1],
+['Microsoft Office is an example of…','Proprietary software',['Open source software','Malware','Hardware'],'The code is owned and kept secret by Microsoft.',1],
+['Recycling old computers reduces…','E-waste',['Bandwidth','Phishing','Latency'],'Fewer devices end up in landfill.',1],
+['People who cannot afford internet access are affected by the…','Digital divide',['Data Protection Act','E-waste','Cloud'],'Unequal access to technology.',1],
+['An employer reading staff emails raises issues of…','Privacy',['Bandwidth','Compression','Resolution'],'People expect some privacy in their communications.',1],
+['A school loses pupils\' data on an unencrypted USB stick. Which law?','Data Protection Act',['Computer Misuse Act','Copyright Act','None'],'Personal data must be kept secure.',2],
+['Downloading a film from an illegal site breaks…','Copyright law (CDPA)',['Computer Misuse Act','Data Protection Act','No law'],'The film is protected by copyright.',2],
+['Writing malware to damage computers breaks…','Computer Misuse Act',['Copyright Act','Data Protection Act','No law'],'Creating and spreading malware is an offence.',2],
+['Environmental benefit of cloud computing','Shared, efficient servers',['More e-waste','More paper','More travel'],'Large data centres can be more energy efficient.',2],
+['Older people struggling with online-only banking is an example of…','The digital divide',['Copyright','Malware','Encryption'],'Some groups have less access or confidence.',2],
+['A disadvantage of open source software','Less official support',['Costs more','Cannot be changed','Code is hidden'],'Support often comes from the community.',2],
+['A company must tell you what data it collects. Which principle?','Transparency',['Encryption','Compression','Defragmentation'],'Data must be processed fairly and transparently.',2],
+['Social media firms selling user data raises…','Privacy concerns',['Bandwidth issues','Clock speed issues','E-waste'],'Users may not know how their data is used.',2],
+['A self-driving car must choose between two harms. What kind of issue?','Ethical',['Legal only','Environmental','Technical only'],'It is a question of right and wrong.',3],
+['Automation creates new jobs in…','Maintenance and programming',['Manual assembly','Ticket checking','Typing pools'],'Someone must build and maintain the machines.',3],
+['A website copies another site\'s images and code. Which law?','CDPA',['Computer Misuse Act','Data Protection Act','No law'],'Images and code are protected by copyright.',3],
+['Accessing a system and then changing its data is…','A more serious CMA offence',['Legal if just curious','A DPA right','Fair use'],'Unauthorised access with intent to modify is a further offence.',3],
+['Why is mining materials for phones an environmental issue?','Damages habitats, pollutes',['Makes phones faster','Uses no energy','Creates software'],'Extraction harms land and water.',3],
+['Right to ask a company to correct wrong data about you','Right to rectification',['Right to hack','Right to copy','Right to encrypt'],'A data subject right under the DPA.',3],
+['An open source licence lets users…','Modify and share the code',['Hide the code','Never change it','Sell it as their own'],'Changes are usually shared under the same licence.',3],
+['Why might facial recognition be unfair?','Less accurate for some groups',['Uses too little power','Always correct','Needs no data'],'Biased training data can cause errors.',3],
+['Wearable fitness trackers raise which issue?','Health data privacy',['Copyright','Bandwidth','Defragmentation'],'They collect sensitive personal data.',3],
+['Video calls instead of travel help the environment by…','Reducing emissions',['Increasing e-waste','Using paper','Using diesel'],'Fewer journeys mean less fuel burnt.',3]],
+alg:[
+['A set of steps to solve a problem','Algorithm',['Variable','Compiler','Network'],'Algorithms can be written as pseudocode or flowcharts.',1],
+['Diagram showing a problem broken into smaller parts','Structure diagram',['Truth table','Trace table','Network diagram'],'It shows decomposition visually.',1],
+['Working out inputs, processes and outputs is part of…','Designing an algorithm',['Defragmenting','Encryption','Networking'],'IPO helps plan what a program must do.',1],
+['Arrows on a flowchart show…','The order of steps',['Inputs only','Errors','Variables'],'Follow the arrows from start to end.',1],
+['Thinking through the steps needed to solve a problem','Algorithmic thinking',['Abstraction','Decomposition','Validation'],'Planning a logical sequence of steps.',1],
+['A tube map is an example of…','Abstraction',['Decomposition','Iteration','Validation'],'It removes details like exact distances.',1],
+['Splitting "make a game" into menu, levels and scores','Decomposition',['Abstraction','Sorting','Searching'],'Breaking a problem into smaller parts.',1],
+['Searching a sorted list by repeatedly checking the middle','Binary search',['Linear search','Bubble sort','Merge sort'],'It halves the list each time.',1],
+['Sort that repeatedly swaps neighbouring items','Bubble sort',['Merge sort','Insertion sort','Binary search'],'Large items "bubble" to the end.',1],
+['Linear search on 1000 items: worst-case comparisons?','1000',['500','10','1'],'The item might be last or missing.',2],
+['Binary search on 1000 sorted items: roughly the most comparisons?','10',['1000','500','100'],'2^10 = 1024, so about 10 halvings.',2],
+['Merge sort is an example of…','Divide and conquer',['Linear search','Brute force','Abstraction'],'Split the problem, solve the parts, combine.',2],
+['Insertion sort works well when the list is…','Nearly sorted',['Huge and random','Empty','In reverse order'],'Few items need moving.',2],
+['A flowchart decision always has…','Two exits (yes/no)',['One exit','No exits','Four exits'],'One path for each outcome.',2],
+['Trace tables are used to…','Find logic errors',['Draw networks','Encrypt data','Store images'],'They track variable values step by step.',2],
+['Which is NOT a way to write an algorithm?','Truth table',['Pseudocode','Flowchart','OCR reference language'],'Truth tables show logic outputs.',2],
+['Bubble sort on 5 items: most passes needed?','4',['5','1','25'],'n − 1 passes may be needed.',2],
+['Binary search: target is less than the middle item. Next?','Discard the upper half',['Discard the lower half','Start again','Stop'],'The target must be in the lower half.',2],
+['Which sort needs extra memory for new lists?','Merge sort',['Bubble sort','Insertion sort','Linear sort'],'Merging builds new lists.',3],
+['Advantage of linear search over binary search','Works on unsorted data',['Always faster','Fewer comparisons','Needs no loop'],'Binary search needs sorted data.',3],
+['Bubble sort on 1, 2, 3, 4, 5: swaps in the first pass?','0',['4','5','1'],'It is already sorted.',3],
+['Merge sort on 8 items: how many single-item lists?','8',['4','2','16'],'The list is split until every item is alone.',3],
+['Insertion sort on 5, 1, 4: list after inserting 1','1, 5, 4',['1, 4, 5','5, 4, 1','4, 1, 5'],'1 moves before 5; 4 has not been inserted yet.',3],
+['Flowchart: x = 3, then "Is x > 5?" No → output x. Output?','3',['5','Yes','Nothing'],'3 is not greater than 5, so x is output.',3],
+['Why decompose a big program in a team?','Parts built in parallel',['Removes all bugs','Makes it slower','Avoids testing'],'Different people can work on different modules.',3],
+['A loop never stops. Most likely cause?','Condition never becomes false',['Syntax error','Wrong data type','Missing comment'],'A logic error stops the loop ending.',3],
+['Abstraction in a racing game might ignore…','Tyre rubber chemistry',['Car speed','Track layout','Lap times'],'Irrelevant detail is removed.',3],
+['Precondition for binary search','Data must be sorted',['Data must be numbers','List must be short','No duplicates allowed'],'Otherwise discarding half could lose the target.',3]],
+prog:[
+['Named storage whose value can change while running','Variable',['Constant','Function','Array'],'Variables hold data that may change.',1],
+['Operator meaning "greater than or equal to"','>=',['=>','=<','<='],'OCR uses >=.',1],
+['Operator that checks two values are equal (OCR)','==',['=','!=','<-'],'= assigns a value; == compares.',1],
+['Data type for "Hello"','String',['Integer','Boolean','Real'],'Text in quotes is a string.',1],
+['Which outputs text to the screen (OCR)?','print()',['input()','open()','str()'],'print() displays output.',1],
+['Which gets data from the user (OCR)?','input()',['print()','random()','close()'],'input() reads what the user types.',1],
+['Many values of the same type stored under one name','Array',['Constant','Boolean','Procedure'],'Items are accessed by index.',1],
+['x = 5 is an example of…','Assignment',['Comparison','Iteration','Casting'],'A value is stored in a variable.',1],
+['AND, OR and NOT are…','Boolean operators',['Arithmetic operators','Data types','Loops'],'They combine conditions.',1],
+['A record stores…','Related fields together',['Only one value','Only numbers','Programs'],'e.g. a pupil\'s name, age and form.',1],
+['x = 7, then x = x + 3. print(x) shows','10',['7','3','73'],'7 + 3 = 10.',2],
+['Which loop always runs at least once?','DO…UNTIL',['WHILE','FOR','IF'],'The condition is checked at the end.',2],
+['OCR code to open a file','open("data.txt")',['print("data.txt")','input("data.txt")','random("data.txt")'],'open() gives access to the file.',2],
+['OCR line that writes to an open file f','f.writeLine("Hi")',['f.readLine()','f.close("Hi")','print(f)'],'writeLine adds a line to the file.',2],
+['Why close a file after use?','Saves changes, frees it',['Deletes it','Encrypts it','Compresses it'],'Other programs can then use it.',2],
+['names = ["Ann","Bo","Cy"]. names[1] is…','"Bo"',['"Ann"','"Cy"','Error'],'Arrays start at index 0.',2],
+['A 2D array scores[3,4] holds how many items?','12',['7','3','4'],'3 × 4 = 12.',2],
+['"Hello".upper gives','"HELLO"',['"hello"','"Hello"','"H"'],'.upper converts to capitals.',2],
+['A subroutine that prints but returns nothing is a…','Procedure',['Function','Variable','Loop'],'Functions return values; procedures do not.',2],
+['In SQL, which keyword names the table?','FROM',['SELECT','WHERE','TABLE'],'SELECT fields FROM table WHERE condition.',2],
+['A price like 4.99 should be stored as…','Real / float',['Integer','Boolean','Character'],'It has a decimal part.',2],
+['for i = 0 to 4 runs how many times (OCR)?','5',['4','3','6'],'0, 1, 2, 3, 4.',3],
+['x = 2. while x < 20: x = x * 3. Final x?','54',['18','20','6'],'2 → 6 → 18 → 54.',3],
+['SELECT name FROM Pets WHERE type = "cat" returns…','Names of the cats',['All fields of cats','All pets','Only the types'],'Only the name field, only rows where type is cat.',3],
+['Why store a VAT rate in a constant?','Change it in one place',['Runs faster','Uses less memory','Cannot be read'],'Easier to update and less error-prone.',3],
+['"Python".length − 1 =','5',['6','4','7'],'6 − 1 = 5.',3],
+['random(1, 10) could NOT return…','0',['1','10','5'],'The range is 1 to 10 inclusive.',3],
+['15 MOD 4 + 15 DIV 4 =','6',['3','7','4'],'3 + 3 = 6.',3],
+['Main benefit of local variables','Avoid side effects elsewhere',['Visible everywhere','Never removed','Use more memory'],'Changes stay inside the subroutine.',3],
+['In average(4, 8), the values 4 and 8 are…','Arguments',['Constants','Return values','Records'],'Values passed into a subroutine\'s parameters.',3]],
+rob:[
+['Username and password checks are a form of…','Authentication',['Validation','Compression','Casting'],'Authentication confirms identity.',1],
+['Comments in code are written for…','People reading the code',['The CPU','Speed','The compiler'],'They are ignored when the program runs.',1],
+['Splitting code into subroutines helps…','Maintainability',['Hacking','Overflow','Compression'],'Each part is easier to read and fix.',1],
+['A typing mistake like "pritn" causes a…','Syntax error',['Logic error','Boundary error','Overflow'],'It breaks the rules of the language.',1],
+['An average calculated wrongly is a…','Logic error',['Syntax error','Hardware error','Validation'],'The program runs but the result is wrong.',1],
+['Which test data should be accepted?','Normal data',['Erroneous data','Invalid data','No data'],'Normal data is typical, valid input.',1],
+['Why use meaningful variable names?','Easier to understand',['Runs faster','Uses less memory','Stops hackers'],'Names like totalScore explain themselves.',1],
+['A test plan sets out test data and…','Expected outcomes',['CPU speeds','Screen colours','File sizes'],'Actual results are compared with expected ones.',1],
+['31/02/2025 passes a format check. Why is it still wrong?','Not a real date',['Wrong format','Too long','It is text'],'Format checks only check the pattern.',2],
+['Typing an email address twice to confirm it is…','Verification',['Validation','Authentication','Casting'],'It checks the data was entered correctly.',2],
+['Most helps another programmer understand code','Comments and indentation',['Names like x1','No subroutines','Very long lines'],'Readable code is maintainable code.',2],
+['Program crashes when "abc" is typed for age. What is missing?','A type check',['A comment','A constant','Indentation'],'Input should be checked for the right data type.',2],
+['Boundary data for "1 to 100" includes…','1 and 100',['50','"abc"','2.5 only'],'Test the edges of the range (and just outside).',2],
+['Anticipating misuse means planning for…','Users entering bad data',['Faster CPUs','More RAM','Better graphics'],'Assume users will make mistakes or try to break it.',2],
+['Why test with erroneous data?','Check it is rejected',['Check it is accepted','Speed up the code','Save memory'],'The program should handle wrong types safely.',2],
+['Marks must be 0 to 100. Which check?','Range check',['Length check','Presence check','Format check'],'It checks the value is within limits.',2],
+['A login allows unlimited attempts. Best improvement?','Lock after 3 failures',['Show the password','Remove usernames','Add colours'],'This stops brute force attacks.',3],
+['Why is iterative testing useful on large projects?','Bugs found while small',['No final testing needed','No test plan needed','Makes code longer'],'Problems are caught before they spread.',3],
+['Age 18 entered, expected "accepted", got "rejected". Likely cause?','Used > instead of >=',['A syntax error','Wrong font','No comments'],'The boundary value was excluded by mistake.',3],
+['Which is NOT a maintainability technique?','One huge function',['Comments','Indentation','Sensible names'],'Large unstructured code is hard to maintain.',3],
+['Why validate data as soon as it is entered?','Stops bad data spreading',['Makes code slower','Hides errors','Saves paper'],'Errors are caught at the source.',3],
+['A presence check on "middle name" is a bad idea because…','Not everyone has one',['Names are numbers','It is too fast','It is illegal'],'Valid users would be rejected.',3],
+['Which errors does a translator report?','Syntax errors',['Logic errors','Wrong algorithms','Bad test data'],'Logic errors need testing to find.',3],
+['Refining an algorithm means…','Improving and fixing it',['Deleting it','Encrypting it','Printing it'],'Testing results are used to make it better.',3],
+['Authentication alone cannot stop…','Insiders misusing access',['Strangers logging in','Wrong passwords','Unknown usernames'],'Authorised users can still do harm.',3]],
+bool:[
+['NOT 0 =','1',['0','2','-1'],'NOT flips 0 to 1.',1],
+['0 OR 0 =','0',['1','2','00'],'OR needs at least one 1.',1],
+['0 AND 1 =','0',['1','2','01'],'AND needs both inputs to be 1.',1],
+['Gate that has only one input','NOT',['AND','OR','All gates'],'NOT inverts a single input.',1],
+['A standard AND gate in J277 has how many inputs?','2',['1','3','4'],'AND and OR gates have two inputs.',1],
+['An output of 1 means…','True / on',['False / off','Error','Unknown'],'1 = true, 0 = false.',1],
+['Gate that outputs 0 only when both inputs are 0','OR',['AND','NOT','None'],'Any 1 makes OR output 1.',1],
+['Car beeps if the seatbelt is NOT fastened AND the engine is on. Gates?','NOT and AND',['OR and NOT','AND only','OR only'],'Invert the seatbelt input, then AND with the engine.',2],
+['A fan turns on if it is hot OR a button is pressed. Gate?','OR',['AND','NOT','None'],'Either condition is enough.',2],
+['Door opens only with a key card AND the right PIN. Gate?','AND',['OR','NOT','None'],'Both are required.',2],
+['Q = NOT (A AND B). When is Q = 0?','A = 1 and B = 1',['A = 0 and B = 0','A = 1, B = 0','Never'],'Only when A AND B is 1.',2],
+['Q = A OR B. In how many truth table rows is Q = 1?','3',['1','2','4'],'All except 0, 0.',2],
+['Q = A AND B. In how many rows is Q = 1?','1',['2','3','0'],'Only 1, 1.',2],
+['Q = (A OR B) AND NOT C. Which inputs give Q = 1?','A=1, B=0, C=0',['A=0, B=0, C=0','A=1, B=1, C=1','A=0, B=1, C=1'],'A OR B must be 1 and C must be 0.',3],
+['Q = A AND (B OR C). In how many of 8 rows is Q = 1?','3',['4','2','1'],'A = 1 and at least one of B, C: 3 rows.',3],
+['Alarm Z sounds if motion M AND NOT daytime D. Expression?','Z = M AND NOT D',['Z = M OR D','Z = NOT M AND D','Z = M AND D'],'Motion must be 1 and daytime 0.',3],
+['Q = NOT A OR NOT B. When is Q = 0?','A = 1 and B = 1',['A = 0 and B = 0','A = 0 only','Never'],'Both NOTs give 0 only then.',3],
+['Light L on if switch S, OR (dark D AND motion M). Expression?','L = S OR (D AND M)',['L = (S OR D) AND M','L = S AND D AND M','L = NOT S OR D'],'The bracket groups the dark-and-motion condition.',3],
+['Q = (A AND B) OR (NOT A AND NOT B). Q = 1 when inputs are…','The same',['Different','Both 1 only','Both 0 only'],'1 when both 1 or both 0.',3],
+['Truth table rows for 3 inputs if one more input is added','16',['8','12','6'],'2^4 = 16.',3]],
+lang:[
+['Code written by programmers is called…','Source code',['Machine code only','Firmware','A virus'],'It must be translated before the CPU can run it.',1],
+['C#, Java and Python are…','High-level languages',['Low-level languages','Machine code','Assembly'],'They are close to human language.',1],
+['IDE feature that colours keywords','Syntax highlighting',['Breakpoints','Compiling','Defragmenting'],'Colours make code easier to read.',1],
+['An executable file is produced by a…','Compiler',['Interpreter','Editor','Debugger'],'The compiler outputs machine code as an .exe.',1],
+['Low-level languages are closely linked to…','The CPU hardware',['The internet','Spreadsheets','HTML'],'They use the CPU\'s own instructions.',1],
+['Programs that convert code into machine code are called…','Translators',['Utilities','Drivers','Editors'],'Compilers, interpreters and assemblers.',1],
+['Auto-complete in an IDE helps by…','Suggesting code as you type',['Running the code','Translating code','Encrypting code'],'Fewer typing mistakes.',1],
+['Why do games companies distribute compiled code?','Fast and code protected',['Easier to edit','Smaller source','Needs an interpreter'],'Users cannot easily copy or change the source.',2],
+['IDE tool to run code one line at a time','Stepping in the debugger',['Syntax highlighting','Auto-indent','Editor colours'],'Helps track down logic errors.',2],
+['Low-level code is hard to move to other computers because it is…','Specific to one CPU type',['Too short','Encrypted','Interpreted'],'Different CPUs have different instruction sets.',2],
+['One high-level statement usually becomes…','Many machine instructions',['One machine instruction','No instructions','A comment'],'High-level code is more compact.',2],
+['Error diagnostics in an IDE…','Highlight and explain errors',['Delete errors','Speed up code','Compress code'],'They show where and why errors happen.',2],
+['Interpreted code needs what on the user\'s computer?','The interpreter',['A compiler','An assembler','Nothing'],'It translates as the program runs.',2],
+['Auto-indent / pretty printing improves…','Readability',['Speed','Security','Storage'],'Structure is easier to see.',2],
+['Translator to use while writing and testing small changes','Interpreter',['Compiler only','Assembler','Defragmenter'],'No waiting to recompile everything.',2],
+['A program compiled for Windows won\'t run on a Mac because…','Machine code is platform-specific',['Macs block games','No internet','The file is too big'],'Each platform needs its own compiled version.',3],
+['Why might a beginner prefer an interpreter?','Errors shown immediately',['Faster final program','Hides source code','Produces an .exe'],'It stops at the line with the error.',3],
+['A run-time environment in an IDE lets you…','Run and test code in the IDE',['Write comments','Delete files','Design icons'],'You can see output without leaving the IDE.',3],
+['Advantage of low-level languages','Efficient, fast code',['Easy to read','Portable','Quick to write'],'Code can be optimised for the hardware.',3],
+['A compiler finds 10 errors. When are they reported?','After translation',['One at a time while running','Never','Before typing'],'The whole program is checked first.',3],
+['Interpreted code is translated every time it runs, so it…','Runs more slowly',['Runs faster','Is smaller','Has no errors'],'Translation takes time on each run.',3],
+['IDE feature that helps find logic errors','Breakpoints and watches',['Syntax highlighting','Auto-complete','Line numbers only'],'You pause and inspect variable values.',3],
+['Sharing source code instead of an executable risks…','Others copying the code',['Faster running','Smaller files','Fewer bugs'],'Anyone can read and reuse it.',3],
+['Device drivers are often written in low-level languages for…','Direct hardware control',['Prettier screens','Easier reading','Internet access'],'They must talk to the hardware closely.',3]]
+};
+TOPICS.forEach(t=>{(BANK2[t.id]||[]).forEach(q=>{if(!t.qs.some(x=>x[0]===q[0]))t.qs.push(q)})});
+const BANK2X={mem:[['8 bits make a…','Byte',['Nibble','Kilobyte','Word'],'8 bits = 1 byte.',1],['Which is NOT secondary storage?','RAM',['SSD','Hard disk','DVD'],'RAM is primary storage.',2]],
+net:[['Device that connects a home network to the internet','Router',['Switch','Printer','Monitor'],'The router links your LAN to your internet provider.',1]],
+sec:[['Software that finds and removes viruses','Anti-malware',['Compiler','Defragmenter','Driver'],'It detects and quarantines threats.',1]],
+sys:[['Which is NOT an OS function?','Editing photos',['Memory management','File management','User management'],'Photo editing is application software.',1]],
+eth:[['A shop keeps emailing customers who opted out. Which law?','Data Protection Act',['Computer Misuse Act','Copyright Act','No law'],'Data must only be used as agreed.',2]],
+alg:[['Linear search: the item is first in the list. Comparisons?','1',['0','2','All of them'],'It is found immediately.',2]],
+prog:[['Data type for an age like 15','Integer',['Real','String','Boolean'],'Whole numbers are integers.',1]],
+rob:[['Testing each module as soon as it is written','Iterative testing',['Final testing','Beta testing','No testing'],'Problems are found early.',1]]};
+TOPICS.forEach(t=>{(BANK2X[t.id]||[]).forEach(q=>{if(!t.qs.some(x=>x[0]===q[0]))t.qs.push(q)})});
+
 /* ---------- Exam Hall: original OCR-style exam questions with mark schemes ----------
    t = topic id, m = marks, q = question, c = code/table shown, ms = mark points (award up to m), ex = exact answers that auto-mark */
 const XQ=[
@@ -808,20 +1130,20 @@ function gStrike(R){const HZ=250,LX=[-1.5,-.5,.5,1.5],LY=[-.55,.35,-.35,.55];
  return g}
 
 /* ---------- 2. Neon Overdrive: pseudo-3D racer ---------- */
-function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180),DRAW=120,N=600,PZ=CAMH*camD;
+function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180),DRAW=170,N=600,PZ=CAMH*camD,GAP=230;
  const segs=[];for(let i=0;i<N;i++){const ph=Math.floor(i/60)%6;segs.push({curve:[0,2.5,0,-3,1.5,-2.2][ph]*Math.sin((i%60)/60*Math.PI)})}
- const g={over:false,t:0,pos:0,speed:0,max:SEG*44*(R.pace||1),x:0,time:45,gate:null,P:[],shake:0,boost:0,sky:0,started:false,gates:0};
- function newGate(){const it=R.deck.next(3);R.ask(it,['LEFT','MIDDLE','RIGHT']);g.gate={it,k:Math.floor((g.pos+PZ)/SEG)+330,done:false}}
+ const g={over:false,t:0,pos:0,speed:0,max:SEG*27*(R.pace||1),x:0,time:60,gate:null,P:[],shake:0,boost:0,sky:0,started:false,gates:0};
+ function newGate(){const it=R.deck.next(3);R.ask(it,['LEFT','MIDDLE','RIGHT']);const first=!g.gate;g.gate={it,k:Math.floor((g.pos+PZ)/SEG)+(first?130:GAP),done:false,len:first?130:GAP}}
  newGate();
  g.update=(dt,I)=>{g.t+=dt;const k=I.keys;if(I.tap||k.L||k.R||k.U)g.started=true;if(!g.started)return;
-  const tgt=k.D?g.max*.3:g.max*(g.boost>0?1.25:1);g.speed+=(tgt-g.speed)*Math.min(1,dt*(k.D?3:.8));g.boost=Math.max(0,g.boost-dt);g.shake=Math.max(0,g.shake-dt);
+  const mult=1+.1*Math.min(5,R.streak);g.mult=mult;const tgt=k.D?g.max*.3:g.max*mult*(g.boost>0?1.2:1);g.speed+=(tgt-g.speed)*Math.min(1,dt*(k.D?3:.8));g.boost=Math.max(0,g.boost-dt);g.shake=Math.max(0,g.shake-dt);
   const sp=g.speed/g.max,dx=dt*2.4*Math.min(1,sp+.35);let steer=(k.L?-1:0)+(k.R?1:0);if(I.down&&I.px!=null)steer=I.px<W*.42?-1:I.px>W*.58?1:0;g._s=steer;g.x+=steer*dx;
   const seg=segs[Math.floor(g.pos/SEG)%N];g.x-=dx*sp*seg.curve*.1;g.sky+=seg.curve*sp*dt*12;
   if(Math.abs(g.x)>1.05)g.speed*=1-dt*1.6;g.x=clamp(g.x,-1.25,1.25);
   g.pos+=g.speed*dt;R.score+=g.speed*dt/2000;g.time-=dt;
   const gz=g.gate.k*SEG;if(!g.gate.done&&g.pos+PZ>=gz){g.gate.done=true;const lane=g.x<-.33?0:g.x>.33?2:1,ok=lane===g.gate.it.ci;
-   if(ok){g.time+=5;R.score+=150+R.streak*15;g.boost=1.4;g.gates++;boom(g.P,W/2,H-120,['#c6ff4a','#3ee6ff','#fff'],40,360);R.answer(g.gate.it,true)}
-   else{g.time-=4;g.speed*=.35;g.shake=.6;boom(g.P,W/2,H-110,['#ff5a6b','#ffb84a'],30);R.answer(g.gate.it,false)}
+   if(ok){g.time+=6;R.score+=Math.round((150+R.streak*15)*mult);g.boost=1.4;g.gates++;boom(g.P,W/2,H-120,['#c6ff4a','#3ee6ff','#fff'],40,360);R.answer(g.gate.it,true)}
+   else{g.time-=4;g.speed*=.5;g.shake=.6;boom(g.P,W/2,H-110,['#ff5a6b','#ffb84a'],30);R.answer(g.gate.it,false)}
    newGate()}
   if(g.time<=0){g.time=0;g.over=true}g.P=stepP(g.P,dt,500)};
  const proj=(z,xo)=>{const sc=camD/z;return{x:W/2-sc*(g.x*RW-xo)*W/2,y:H/2+sc*CAMH*H/2,w:sc*RW*W/2,sc}};
@@ -840,7 +1162,7 @@ function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180
    if(i%7===0)spr.push({t:'pole',p:p1});if(g.gate&&i===g.gate.k&&!g.gate.done)spr.push({t:'gate',p:p1});
    maxy=p2.y}
   for(let j=spr.length-1;j>=0;j--){const {t,p}=spr[j];if(t==='pole'){for(const sd of [-1.35,1.35]){const x=p.x+p.w*sd,h=p.sc*2400*H/2;c.fillStyle='#3ee6ff';c.fillRect(x-Math.max(1,p.w/120),p.y-h,Math.max(2,p.w/60),h);c.fillStyle='#ff4fa3';c.beginPath();c.arc(x,p.y-h,Math.max(2,p.w/40),0,6.283);c.fill()}}
-   else{const lw=p.w*2/3,h=lw*.9,opts=g.gate.it.opts;for(let L=0;L<3;L++){const cx=p.x-p.w+lw*(L+.5);c.strokeStyle='#3ee6ff';c.lineWidth=Math.max(1,lw/40);c.strokeRect(cx-lw*.45,p.y-h,lw*.9,h);const fs=clamp(lw/9,0,20);if(fs>=7)label(c,opts[L],cx,p.y-h*.75,{size:fs,maxW:lw*.82,pad:Math.max(3,fs*.4),lw:1.5})}}}
+   else{const lw=p.w*2/3,h=lw*.9,opts=g.gate.it.opts;for(let L=0;L<3;L++){const cx=p.x-p.w+lw*(L+.5);c.strokeStyle='#3ee6ff';c.lineWidth=Math.max(1,lw/40);c.strokeRect(cx-lw*.45,p.y-h,lw*.9,h);const fs=clamp(lw/8,0,22);if(fs>=6)label(c,opts[L],cx,p.y-h*.75,{size:fs,maxW:lw*.82,pad:Math.max(3,fs*.4),lw:1.5})}}}
   const tilt=(I_steer(g))*6,cx=W/2,cy=H-62+(g.started?Math.sin(g.t*30)*1.2:0);
   c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(cx,cy+40,110,14,0,0,6.283);c.fill();
   c.save();c.translate(cx,cy);c.rotate(tilt*Math.PI/180);
@@ -851,9 +1173,12 @@ function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180
   c.shadowColor='#ff2244';c.shadowBlur=g.speed>10?18:6;c.fillStyle='#ff3355';c.fillRect(-92,-2,46,10);c.fillRect(46,-2,46,10);c.shadowBlur=0;
   if(g.boost>0){c.fillStyle='rgba(62,230,255,.8)';c.beginPath();c.moveTo(-30,30);c.lineTo(0,30+40+Math.random()*20);c.lineTo(30,30);c.fill()}
   c.restore();drawP(c,g.P);c.restore();
+  {const lane=g.x<-.33?0:g.x>.33?2:1,o=g.gate.it.opts,bw=286;for(let L=0;L<3;L++){const bx=22+L*(bw+16),on=L===lane;c.fillStyle=on?'rgba(40,30,8,.9)':'rgba(6,8,20,.78)';rr(c,bx,70,bw,58,10);c.fill();c.strokeStyle=on?'#ffb84a':'rgba(62,230,255,.5)';c.lineWidth=on?3:1.5;c.stroke();c.font='700 11px "Chakra Petch", sans-serif';c.fillStyle='#a7afd8';c.textAlign='left';c.textBaseline='top';c.fillText(['LEFT LANE','MIDDLE LANE','RIGHT LANE'][L],bx+10,76);c.font='700 16px Inter, sans-serif';c.fillStyle='#fff';c.textAlign='center';const ls=wrapT(c,o[L],bw-20).slice(0,2);ls.forEach((l,i)=>c.fillText(l,bx+bw/2,ls.length>1?90+i*17:98))}
+   const tot=g.gate.len*SEG,left=Math.max(0,g.gate.k*SEG-(g.pos+PZ));c.fillStyle='rgba(6,8,20,.78)';rr(c,22,134,W-44,8,4);c.fill();c.fillStyle='#3ee6ff';rr(c,22,134,(W-44)*(1-left/tot),8,4);c.fill()}
   hudBox(c,W/2-90,10,180,52);nt(c,Math.ceil(g.time)+'s',W/2,37,30,g.time<10?'#ff5a6b':'#c6ff4a');
-  const dist=Math.max(0,Math.round((g.gate.k*SEG-(g.pos+PZ))/20));hudBox(c,16,10,180,52);nt(c,'GATE '+dist+'m',30,37,20,'#3ee6ff','left');
-  hudBox(c,W-196,10,180,52);nt(c,Math.round(g.speed/g.max*240)+' km/h',W-30,37,20,'#ff4fa3','right');
+  if(R.streak>=1)nt(c,'BOOST x'+(g.mult||1).toFixed(1),W-30,H-30,20,'#c6ff4a','right');
+  const dist=Math.max(0,Math.round((g.gate.k*SEG-(g.pos+PZ))/40));hudBox(c,16,10,180,52);nt(c,'GATE '+dist+'m',30,37,20,'#3ee6ff','left');
+  hudBox(c,W-196,10,180,52);nt(c,Math.round(g.speed/(SEG*27)*160)+' km/h',W-30,37,20,'#ff4fa3','right');
   if(!g.started)startCard(c,'PRESS LEFT / RIGHT TO START')};
  function I_steer(g){return g._s||0}
  return g}
@@ -988,14 +1313,15 @@ function gSnake(R){const C=40,GW=24,GH=13,OY=10;
  g.started=false;
  g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);g.P=stepP(g.P,dt,0);const m=I.q.shift();if(m){g.started=true;const d={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[m];if(d[0]!==-g.dir[0]||d[1]!==-g.dir[1])g.nd=d}
   if(!g.started)return;g.acc+=dt;while(g.acc>=g.rate){g.acc-=g.rate;g.dir=g.nd;const h=g.body[0],nh=[h[0]+g.dir[0],h[1]+g.dir[1]];
-   if(nh[0]<0||nh[1]<0||nh[0]>=GW||nh[1]>=GH||g.body.some(b=>b[0]===nh[0]&&b[1]===nh[1])){g.lives--;g.flash=1;beep(110,.3);R.flash('Crashed! Watch the walls.');if(g.lives<=0){g.over=true;return}reset();g.started=false;return}
+   nh[0]=(nh[0]+GW)%GW;nh[1]=(nh[1]+GH)%GH;
+   if(g.body.some(b=>b[0]===nh[0]&&b[1]===nh[1])){g.lives--;g.flash=1;beep(110,.3);R.flash('You ran into your own tail.');if(g.lives<=0){g.over=true;return}reset();g.started=false;return}
    g.body.unshift(nh);const f=g.foods.find(f=>f.x===nh[0]&&f.y===nh[1]);
    if(f){const ok=f.k===g.q.ci;if(ok){g.eaten++;g.grow+=3;R.score+=100+g.body.length*5;g.rate=Math.max(.075,g.rate-.004);boom(g.P,nh[0]*C+20,nh[1]*C+20+OY,['#c6ff4a','#3ee6ff'],30);R.answer(g.q,true)}
     else{g.lives--;g.flash=1;for(let i=0;i<2&&g.body.length>3;i++)g.body.pop();boom(g.P,nh[0]*C+20,nh[1]*C+20+OY,['#ff5a6b','#ffb84a'],30);R.answer(g.q,false);if(g.lives<=0){g.over=true;return}}
     placeQ()}
    if(g.grow>0)g.grow--;else g.body.pop()}};
  g.draw=c=>{c.fillStyle='#070914';c.fillRect(0,0,W,H);for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){c.fillStyle=(x+y)%2?'#0e1230':'#11163a';c.fillRect(x*C,y*C+OY,C,C)}
-  c.strokeStyle='#3ee6ff';c.lineWidth=2;c.strokeRect(1,OY+1,GW*C-2,GH*C-2);
+  c.strokeStyle='rgba(62,230,255,.35)';c.setLineDash([8,8]);c.lineWidth=2;c.strokeRect(1,OY+1,GW*C-2,GH*C-2);c.setLineDash([]);
   for(const f of g.foods){const X=f.x*C+20,Y=f.y*C+20+OY,p=1+Math.sin(g.t*6+f.k)*.08;c.shadowColor=LCOL[f.k];c.shadowBlur=16;c.fillStyle=LCOL[f.k];c.beginPath();c.arc(X,Y,15*p,0,6.283);c.fill();c.shadowBlur=0;c.fillStyle='#070914';c.font='800 17px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(LET[f.k],X,Y+1)}
   g.body.forEach((b,i)=>{const t=i/Math.max(1,g.body.length-1);c.fillStyle=`hsl(${190+t*120},90%,${60-t*15}%)`;rr(c,b[0]*C+3,b[1]*C+3+OY,C-6,C-6,10);c.fill()});
   const h=g.body[0];c.fillStyle='#fff';const ex=g.dir[1]!==0?[10,24]:[18,18],ey=g.dir[0]!==0?[10,24]:[18,18];for(let i=0;i<2;i++){c.beginPath();c.arc(h[0]*C+ex[i]+(g.dir[0]*4)+3,h[1]*C+ey[i]+(g.dir[1]*4)+OY+3,4,0,6.283);c.fill()}
@@ -1005,11 +1331,11 @@ function gSnake(R){const C=40,GW=24,GH=13,OY=10;
 
 const ENG1=[
  {id:'strike',name:'Byte Strike',genre:'First-person shooter',desc:'Drones carry the answers. Shoot the right one before they reach you.',ctrl:'Aim with the mouse or tap the target. Click or Space to fire.',pad:'',make:gStrike,test:(R)=>R.score>=1500,bid:'strike'},
- {id:'race',name:'Neon Overdrive',genre:'Arcade racer',desc:'Steer through the gate with the right answer to win extra time.',ctrl:'Left/Right to steer, Down to brake. On touch, hold either side.',pad:'lr',make:gRace,test:(R)=>R.correct>=10,bid:'race'},
+ {id:'race',name:'Neon Overdrive',genre:'Arcade racer',desc:'Steer into the lane with the right answer before the gate. Right answers in a row give you a speed boost.',ctrl:'Left/Right to change lane, Down to brake. On touch, hold either side.',pad:'lr',make:gRace,test:(R)=>R.correct>=10,bid:'race'},
  {id:'pens',name:'Top Bins',genre:'Football penalties',desc:'Each corner of the goal is an answer. Pick the right one to score.',ctrl:'Click or tap a corner, or use the arrow keys and Space.',pad:'',make:gPens,test:(R,g)=>g.goals>=10,bid:'pens'},
  {id:'mine',name:'Deep Dig',genre:'Block mining',desc:'Dig to the ore with the right letter. Wrong ore or lava costs a heart.',ctrl:'Arrow keys or buttons to move and dig.',pad:'dir',make:gMine,test:(R,g)=>g.found>=12,bid:'mine'},
  {id:'city',name:'Getaway City',genre:'Open-world driving',desc:'Drive to the right answer marker. Wrong ones send the police after you.',ctrl:'Up to drive, Down to brake, Left/Right to steer.',pad:'dir',make:gCity,test:(R,g)=>g.drops>=12,bid:'city'},
- {id:'snake',name:'Data Snake',genre:'Classic snake',desc:'Eat the right letter to grow. Wrong letters cost a life.',ctrl:'Arrow keys or buttons.',pad:'dir',make:gSnake,test:(R,g)=>g.eaten>=12,bid:'snake'}
+ {id:'snake',name:'Data Snake',genre:'Classic snake',desc:'Eat the right letter to grow. Wrong letters cost a life. Walls wrap round, so only your tail can hurt you.',ctrl:'Arrow keys or buttons.',pad:'dir',make:gSnake,test:(R,g)=>g.eaten>=12,bid:'snake'}
 ];
 
 /* ---------- question generators: fresh numbers every time, so these never repeat ---------- */
@@ -1217,7 +1543,7 @@ function gMaze(R){const MZ=["###################","#........#........#","#.##.##
 /* ---------- 10. Data Ninja: slicing game ---------- */
 function gNinja(R){const g={over:false,t:0,lives:3,items:[],halves:[],P:[],trail:[],q:null,wait:.4,done:true,slices:0,flash:0,prev:null,started:false};
  function volley(){g.q=R.deck.next(4);R.ask(g.q,['1','2','3','4'],LCOL);g.done=false;const sp=Math.sqrt(R.pace||1);
-  g.items=shuffle([0,1,2,3]).map((k,j)=>({k,txt:g.q.opts[k],ok:k===g.q.ci,x:150+j*220+(Math.random()-.5)*50,y:H+60,vx:(Math.random()-.5)*50,vy:-(545+Math.random()*45)*sp,d:j*.5/sp,alive:true,r:48,dud:false}))}
+  g.items=shuffle([0,1,2,3]).map((k,j)=>({k,txt:g.q.opts[k],ok:k===g.q.ci,x:150+j*220+(Math.random()-.5)*50,y:H+60,vx:(Math.random()-.5)*50,vy:-(505+Math.random()*40)*sp,d:j*.6/sp,alive:true,r:48,dud:false}))}
  function lose(){g.lives--;g.flash=1;beep(110,.3,'sawtooth');if(g.lives<=0)g.over=true}
  function slice(it){if(!it.alive||it.d>0||it.y>H+40)return;it.alive=false;const col=LCOL[it.k];g.halves.push({x:it.x-8,y:it.y,vx:-120,vy:-80,rot:0,vr:-4,col,s:-1},{x:it.x+8,y:it.y,vx:120,vy:-60,rot:0,vr:4,col,s:1});boom(g.P,it.x,it.y,col,26,260);beep(500,.05,'triangle');
   if(g.done){R.score+=5;return}g.done=true;g.items.forEach(i=>{if(i.d>0)i.alive=false});
@@ -1226,7 +1552,7 @@ function gNinja(R){const g={over:false,t:0,lives:3,items:[],halves:[],P:[],trail
  const segHit=(a,b,it)=>{const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=clamp(((it.x-a.x)*dx+(it.y-a.y)*dy)/l,0,1);return Math.hypot(a.x+dx*t-it.x,a.y+dy*t-it.y)<it.r};
  g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);const pace=R.pace||1;
   if(g.wait>0){g.wait-=dt;if(g.wait<=0){if(g.items.some(i=>i.alive&&!i.dud&&i.d<=0&&i.y<H+60))g.wait=.1;else volley()}}
-  for(const it of g.items){if(it.d>0){it.d-=dt;continue}it.vy+=380*pace*dt;it.x+=it.vx*dt;it.y+=it.vy*dt}
+  for(const it of g.items){if(it.d>0){it.d-=dt;continue}const hang=Math.abs(it.vy)<200?.3+.7*Math.abs(it.vy)/200:1,t2=dt*hang;it.vy+=320*pace*t2;it.x+=it.vx*t2;it.y+=it.vy*t2}
   if(I.down&&I.px!=null){const cur={x:I.px,y:I.py,t:.22};g.trail.push(cur);if(g.prev)for(const it of g.items)if(it.alive&&it.d<=0&&segHit(g.prev,cur,it))slice(it);g.prev=cur}else g.prev=null;
   if(I.tapPtr&&I.px!=null)for(const it of g.items)if(it.alive&&it.d<=0&&Math.hypot(it.x-I.px,it.y-I.py)<it.r)slice(it);
   if(I.num){const it=g.items.find(i=>i.k===I.num-1);if(it)slice(it)}
@@ -1250,23 +1576,180 @@ const ENG2=[
  {id:'galaxy',name:'Galaxy Defender',genre:'Space shooter',desc:'Four motherships carry answers. Blast the right one before the fleet lands.',ctrl:'Left/Right to move, Space or tap to fire.',pad:'lrfire',make:gGalaxy,test:(R,g)=>g.cleared>=10,bid:'galaxy'},
  {id:'maze',name:'Maze Muncher',genre:'Maze chase',desc:'Grab the right letter to scare the bugs, then chase them down.',ctrl:'Arrow keys or buttons.',pad:'dir',make:gMaze,test:(R,g)=>g.eaten>=10,bid:'maze'},
  {id:'ninja',name:'Data Ninja',genre:'Slicing game',desc:'Answers fly up. Slice the right one and leave the rest.',ctrl:'Swipe or click to slice, or keys 1–4.',pad:'',make:gNinja,test:(R,g)=>g.slices>=12,bid:'ninja'}];
-const ENG=['fight','strike','race','galaxy','pens','ninja','maze','city','mine','snake'].map(id=>ENG1.concat(ENG2).find(e=>e.id===id));
+
+
+/* ---------- 11. Sky Hopper: flappy-style flyer ---------- */
+function gFlap(R){const GY=[128,270,412],GH=122,CW=74,BX=210;
+ const CL=Array.from({length:7},(_,i)=>({x:i*160,y:40+Math.random()*120,s:.6+Math.random()*.6}));
+ const g={over:false,t:0,y:270,vy:0,sh:5,cols:[],P:[],inv:0,started:false,passed:0,shake:0,lane:-1};
+ function col(){const it=R.deck.next(3);R.ask(it,['TOP','MIDDLE','BOTTOM']);g.cols.push({x:W+60,it,done:false,lane:-1})}
+ col();
+ g.update=(dt,I)=>{g.t+=dt;g.shake=Math.max(0,g.shake-dt);g.inv=Math.max(0,g.inv-dt);g.P=stepP(g.P,dt,300);
+  if(!g.started){g.y=270+Math.sin(g.t*3)*10;if(I.tap||I.keys.U)g.started=true;else return}
+  if(I.tap)g.vy=-320;g.vy+=880*dt;g.y+=g.vy*dt;if(g.y>H-34){g.y=H-34;g.vy=-260}if(g.y<22){g.y=22;g.vy=40};
+  const boost=1+.08*Math.min(4,R.streak),sp=140*(R.pace||1)*boost;CL.forEach(c=>{c.x-=sp*.2*c.s*dt;if(c.x<-120)c.x=W+40});
+  for(const c of g.cols){c.x-=sp*dt;const over=Math.abs(c.x-BX)<CW/2+16;
+   if(over){const inGap=GY.some(gy=>Math.abs(g.y-gy)<GH/2-14);if(!inGap&&g.inv<=0){g.sh--;g.inv=1.1;g.shake=.3;beep(120,.15,'sawtooth');boom(g.P,BX,g.y,'#ffb84a',14);R.flash('Bumped a pillar: aim for the gap with the right answer.');if(g.sh<=0)g.over=true}}
+   if(Math.abs(c.x-BX)<10&&c.lane<0)c.lane=GY.map((gy,i)=>[Math.abs(g.y-gy),i]).sort((a,b)=>a[0]-b[0])[0][1];
+   if(!c.done&&c.x<BX-CW/2-20){c.done=true;const ok=c.lane===c.it.ci;if(ok){g.passed++;R.score+=Math.round((120+R.streak*20)*boost);R.answer(c.it,true);boom(g.P,BX,g.y,['#c6ff4a','#fff'],24)}else{g.sh--;g.shake=.3;R.answer(c.it,false);if(g.sh<=0)g.over=true}}}
+  if(g.cols.length&&g.cols[g.cols.length-1].done&&g.cols[g.cols.length-1].x<BX-120&&!g.over)col();
+  g.cols=g.cols.filter(c=>c.x>-120)};
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*14,(Math.random()-.5)*14);
+  let gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3a2a7a');gr.addColorStop(.6,'#ff7aa8');gr.addColorStop(1,'#ffcf8a');c.fillStyle=gr;c.fillRect(-20,-20,W+40,H+40);
+  CL.forEach(cl=>{c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(cl.x,cl.y,60*cl.s,18*cl.s,0,0,6.283);c.ellipse(cl.x+30*cl.s,cl.y-10*cl.s,40*cl.s,16*cl.s,0,0,6.283);c.fill()});
+  c.fillStyle='rgba(58,42,122,.5)';SKY.forEach(s=>c.fillRect((s.x-g.t*15)%(W+120)+(s.x-g.t*15<0?W+120:0)-60,H-30-s.h*.5,s.w,s.h*.5));
+  c.fillStyle='#4a2a6a';c.fillRect(-20,H-12,W+40,20);
+  for(const cl of g.cols){const segs=[[0,GY[0]-GH/2],[GY[0]+GH/2,GY[1]-GH/2],[GY[1]+GH/2,GY[2]-GH/2],[GY[2]+GH/2,H]];
+   segs.forEach(([a,b])=>{gr=c.createLinearGradient(cl.x-CW/2,0,cl.x+CW/2,0);gr.addColorStop(0,'#2e3a6e');gr.addColorStop(.5,'#5a6ab0');gr.addColorStop(1,'#2e3a6e');c.fillStyle=gr;c.fillRect(cl.x-CW/2,a,CW,b-a);c.fillStyle='#3ee6ff';c.fillRect(cl.x-CW/2-4,a===0?b-8:a,CW+8,8);if(a!==0&&b!==H)c.fillRect(cl.x-CW/2-4,b-8,CW+8,8)});
+   GY.forEach((gy,i)=>{const rev=cl.done&&i===cl.it.ci,bad=cl.done&&i===cl.lane&&i!==cl.it.ci;label(c,cl.it.opts[i],cl.x,gy,{size:15,maxW:180,bd:rev?'#c6ff4a':bad?'#ff5a6b':'#ffe066',lw:rev||bad?3:2})})}
+  const y=g.y,blink=g.inv>0&&Math.floor(g.t*14)%2;if(!blink){c.save();c.translate(BX,y);c.rotate(clamp(g.vy/900,-.5,.6));
+   c.fillStyle='rgba(255,200,80,.85)';c.beginPath();c.moveTo(-22,-4);c.lineTo(-36-Math.random()*10,0);c.lineTo(-22,6);c.fill();
+   c.fillStyle='#3ee6ff';rr(c,-20,-16,40,32,12);c.fill();c.fillStyle='#e9ecff';c.beginPath();c.moveTo(-6,-14);c.lineTo(-30,-28+Math.sin(g.t*20)*6);c.lineTo(4,-14);c.fill();c.fillStyle='#0b0d1c';c.fillRect(6,-6,7,8);c.fillStyle='#ffe066';c.fillRect(14,0,10,4);c.restore()}
+  drawP(c,g.P);c.restore();
+  for(let i=0;i<5;i++){heart(c,18+i*28,H-36,i<g.sh)}if(R.streak>=2)nt(c,'BOOST x'+(1+.08*Math.min(4,R.streak)).toFixed(2),W-20,H-26,18,'#c6ff4a','right');
+  if(!g.started)startCard(c,'SPACE / TAP TO FLAP · FLY THROUGH THE RIGHT GAP')};
+ return g}
+
+/* ---------- 12. Hoop Shot: basketball ---------- */
+function gHoops(R){const HX=[170,375,585,790],HY=[205,165,185,150];
+ const CROWD=Array.from({length:420},()=>({x:Math.random()*W,y:10+Math.random()*70,c:pick(['#ff4fa3','#3ee6ff','#ffe066','#ffffff','#c6ff4a','#8a92c8']),p:Math.random()*6}));
+ const g={over:false,t:0,lives:3,state:'aim',sel:0,hover:-1,clock:12,max:12,item:null,ball:{x:480,y:455},P:[],meter:0,mdir:1,msg:'',msgT:0,made:0,anim:0,pick:-1,perfect:false,net:-1,netT:0};
+ function setup(){g.item=R.deck.next(4);R.ask(g.item,['1','2','3','4'],LCOL);g.state='aim';g.max=g.clock=12/(R.pace||1);g.pick=-1;g.ball={x:480,y:455};g.anim=0}
+ function shoot(i){if(g.state!=='aim')return;g.state='shot';g.pick=i;g.anim=0;g.ok=i===g.item.ci;g.perfect=g.meter>.62&&g.meter<.88;beep(300,.05)}
+ setup();
+ g.update=(dt,I)=>{g.t+=dt;g.msgT=Math.max(0,g.msgT-dt);g.netT=Math.max(0,g.netT-dt);g.P=stepP(g.P,dt,500);
+  if(g.state==='aim'){g.clock-=dt;g.meter+=g.mdir*dt*1.3;if(g.meter>1){g.meter=1;g.mdir=-1}if(g.meter<0){g.meter=0;g.mdir=1}
+   if(I.px!=null){const h=HX.findIndex((x,i)=>Math.abs(I.px-x)<90&&I.py>HY[i]-110&&I.py<HY[i]+60);g.hover=h}
+   const m=I.q.shift();if(m==='L'){g.sel=(g.sel+3)%4;g.hover=-1}if(m==='R'){g.sel=(g.sel+1)%4;g.hover=-1}
+   if(I.num)shoot(I.num-1);else if(I.tap){if(I.tapPtr){if(g.hover>=0)shoot(g.hover)}else shoot(g.sel)}
+   if(g.state==='aim'&&g.clock<=0){g.state='after';g.anim=0;g.lives--;g.msg='SHOT CLOCK!';g.msgT=1.6;R.answer(g.item,false,'Out of time!')}}
+  else if(g.state==='shot'){g.anim+=dt/.85;const t=Math.min(1,g.anim),tx=HX[g.pick],ty=HY[g.pick]+(g.ok?6:-6),cx=(480+tx)/2,cy=Math.min(HY[g.pick],455)-200;g.ball.x=(1-t)*(1-t)*480+2*(1-t)*t*cx+t*t*tx;g.ball.y=(1-t)*(1-t)*455+2*(1-t)*t*cy+t*t*ty;
+   if(t>=1){g.state='after';g.anim=0;if(g.ok){g.made++;const pts=100+(g.perfect?50:0)+R.streak*20;R.score+=pts;R.answer(g.item,true);g.msg=g.perfect?'SWISH! +'+pts:'SCORE! +'+pts;g.msgT=1.6;g.net=g.pick;g.netT=.8;boom(g.P,tx,ty,['#ffe066','#ff7a3d','#fff'],40,300);beep(800,.1);setTimeout(()=>beep(1100,.12),90)}
+    else{g.lives--;R.answer(g.item,false);g.msg='WRONG HOOP';g.msgT=1.6;g.bounce={vx:(Math.random()-.5)*300,vy:-260}}}}
+  else{g.anim+=dt;if(g.bounce){g.bounce.vy+=900*dt;g.ball.x+=g.bounce.vx*dt;g.ball.y+=g.bounce.vy*dt}if(g.ok&&g.anim<.5)g.ball.y+=120*dt;if(g.anim>1.8){g.bounce=null;if(g.lives<=0)g.over=true;else setup()}}};
+ g.draw=c=>{let gr=c.createLinearGradient(0,0,0,100);gr.addColorStop(0,'#0a0c22');gr.addColorStop(1,'#1c2147');c.fillStyle=gr;c.fillRect(0,0,W,100);
+  CROWD.forEach(p=>{c.fillStyle=p.c;c.fillRect(p.x,p.y+(g.msgT>0&&g.ok?Math.sin(g.t*20+p.p)*3:0),3,4)});
+  gr=c.createLinearGradient(0,100,0,H);gr.addColorStop(0,'#5a3418');gr.addColorStop(1,'#c47a3a');c.fillStyle=gr;c.fillRect(0,100,W,H-100);
+  c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1;for(let i=-12;i<=12;i++){c.beginPath();c.moveTo(W/2+i*30,100);c.lineTo(W/2+i*110,H);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=3;c.beginPath();c.ellipse(480,500,230,60,0,Math.PI,0);c.stroke();
+  for(let i=0;i<4;i++){const x=HX[i],y=HY[i],hl=g.state==='aim'&&(g.hover===i||(g.hover<0&&g.sel===i)),rev=g.state!=='aim'&&i===g.item.ci,bad=g.state!=='aim'&&i===g.pick&&!g.ok;
+   c.fillStyle='#d9dcef';c.fillRect(x-3,y+10,6,H-y);c.fillStyle='rgba(255,255,255,.92)';rr(c,x-58,y-78,116,72,6);c.fill();c.strokeStyle=rev?'#c6ff4a':bad?'#ff5a6b':hl?'#ffb84a':'#c0392b';c.lineWidth=hl||rev||bad?5:3;c.strokeRect(x-24,y-40,48,32);rr(c,x-58,y-78,116,72,6);c.stroke();
+   c.strokeStyle='#ff6a1a';c.lineWidth=4;c.beginPath();c.ellipse(x,y,28,7,0,0,6.283);c.stroke();
+   c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.5;const sw=g.net===i&&g.netT>0?Math.sin(g.t*30)*4:0;for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(x+k*8,y+2);c.lineTo(x+k*5+sw,y+34);c.stroke()}c.beginPath();c.moveTo(x-20,y+18);c.lineTo(x+20,y+18);c.stroke();
+   c.fillStyle=LCOL[i];c.beginPath();c.arc(x-48,y-88,13,0,6.283);c.fill();c.fillStyle='#0b0d1c';c.font='800 14px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),x-48,y-87);
+   label(c,g.item.opts[i],x,y-110,{size:14,maxW:180,bd:rev?'#c6ff4a':bad?'#ff5a6b':hl?'#ffb84a':LCOL[i],lw:hl||rev||bad?3:2})}
+  c.fillStyle='#1a1f40';c.beginPath();c.arc(480,470,22,0,6.283);c.fill();c.fillRect(462,486,36,60);
+  const b=g.ball;if(R.streak>=3&&g.state==='shot')boom(g.P,b.x,b.y,['#ff7a3d','#ffe066'],2,60);
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(b.x,Math.min(H-8,b.y+60),14,4,0,0,6.283);c.fill();c.fillStyle='#ff8a2a';c.beginPath();c.arc(b.x,b.y,15,0,6.283);c.fill();c.strokeStyle='#5a2a0a';c.lineWidth=1.5;c.beginPath();c.moveTo(b.x-15,b.y);c.lineTo(b.x+15,b.y);c.moveTo(b.x,b.y-15);c.lineTo(b.x,b.y+15);c.stroke();
+  drawP(c,g.P);
+  if(g.state==='aim'){hudBox(c,W-56,250,40,200);c.fillStyle='#2a3366';c.fillRect(W-46,262,20,176);c.fillStyle='rgba(198,255,74,.5)';c.fillRect(W-46,262+176*(1-.88),20,176*.26);c.fillStyle='#ffe066';c.fillRect(W-50,262+176*(1-g.meter)-3,28,6);c.font='600 11px Inter, sans-serif';c.fillStyle='#a7afd8';c.textAlign='center';c.fillText('BONUS',W-36,462)}
+  hudBox(c,W/2-46,8,92,46);nt(c,g.state==='aim'?String(Math.max(0,Math.ceil(g.clock))):'–',W/2,32,26,g.clock<4&&g.state==='aim'?'#ff5a6b':'#ffe066');
+  hearts(c,g.lives,3);hudBox(c,W-200,H-56,184,44);nt(c,'BASKETS '+g.made,W-30,H-34,20,'#ffe066','right');
+  if(g.msgT>0)nt(c,g.msg,W/2,330,46,g.ok?'#c6ff4a':'#ff5a6b')};
+ return g}
+
+/* ---------- 13. Nebula Run: side-scrolling shooter ---------- */
+function gRtype(R){const CY=[135,270,405];
+ const ST=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,v:30+Math.random()*160}));
+ const g={over:false,t:0,x:130,y:270,sh:4,wl:1,bul:[],eb:[],en:[],caps:null,P:[],cool:0,spawnT:2,capWait:1,inv:0,got:0,shake:0};
+ function capWave(){const it=R.deck.next(3);R.ask(it,['TOP','MIDDLE','BOTTOM']);g.caps={it,x:W+60,done:false,pick:-1}}
+ function hurt(why){if(g.inv>0)return;g.sh--;g.inv=1.4;g.shake=.35;g.wl=Math.max(1,g.wl-1);beep(110,.25,'sawtooth');boom(g.P,g.x,g.y,['#ff5a6b','#ffb84a'],24);if(why)R.flash(why);if(g.sh<=0)g.over=true}
+ g.update=(dt,I)=>{g.t+=dt;g.inv=Math.max(0,g.inv-dt);g.shake=Math.max(0,g.shake-dt);g.cool-=dt;const pace=R.pace||1;
+  ST.forEach(s=>{s.x-=s.v*dt;if(s.x<0){s.x=W;s.y=Math.random()*H}});
+  const k=I.keys,v=300*dt;if(k.L)g.x-=v;if(k.R)g.x+=v;if(k.U)g.y-=v;if(k.D)g.y+=v;if(I.down&&I.px!=null){g.x+=(I.px-60-g.x)*Math.min(1,dt*8);g.y+=(I.py-g.y)*Math.min(1,dt*8)}g.x=clamp(g.x,40,W*.55);g.y=clamp(g.y,40,H-40);
+  if(g.cool<=0){g.cool=.22;const sp=g.wl>=3?[-.18,0,.18]:g.wl===2?[-.06,.06]:[0];sp.forEach(a=>g.bul.push({x:g.x+30,y:g.y+(g.wl===2?a*90:0),vx:Math.cos(a)*780,vy:Math.sin(a)*780}))}
+  g.spawnT-=dt;if(g.spawnT<=0){g.spawnT=(2.6+Math.random())/pace;const y0=80+Math.random()*(H-160),n=3;for(let i=0;i<n;i++)g.en.push({x:W+40+i*60,y0,y:y0,ph:i*.6,hp:2,v:120*pace})}
+  for(const e of g.en){e.x-=e.v*dt;e.y=e.y0+Math.sin(g.t*2+e.ph)*50;if(Math.random()<.004*pace)g.eb.push({x:e.x,y:e.y,vx:-200*pace,vy:(g.y-e.y)*.3});if(Math.hypot(e.x-g.x,e.y-g.y)<34){e.hp=0;hurt('Hit by a drone.')}}
+  for(const b of g.bul){b.x+=b.vx*dt;b.y+=b.vy*dt;for(const e of g.en)if(e.hp>0&&Math.abs(b.x-e.x)<24&&Math.abs(b.y-e.y)<20){e.hp--;b.dead=1;if(e.hp<=0){R.score+=10;boom(g.P,e.x,e.y,['#a98bff','#3ee6ff'],14,200);beep(260,.04)}break}}
+  g.bul=g.bul.filter(b=>!b.dead&&b.x<W+20);g.en=g.en.filter(e=>e.hp>0&&e.x>-60);
+  for(const e of g.eb){e.x+=e.vx*dt;e.y+=e.vy*dt;if(Math.hypot(e.x-g.x,e.y-g.y)<18){e.dead=1;hurt('Hit by enemy fire.')}}g.eb=g.eb.filter(e=>!e.dead&&e.x>-20);
+  if(!g.caps){g.capWait-=dt;if(g.capWait<=0)capWave()}else{const cp=g.caps;cp.x-=105*pace*dt;
+   if(!cp.done){for(let i=0;i<3;i++)if(Math.hypot(cp.x-g.x,CY[i]-g.y)<46){cp.done=true;cp.pick=i;const ok=i===cp.it.ci;if(ok){g.got++;g.wl=Math.min(3,g.wl+1);if(R.streak>0&&R.streak%3===2)g.sh=Math.min(5,g.sh+1);R.score+=150+R.streak*20;R.answer(cp.it,true);boom(g.P,cp.x,CY[i],['#c6ff4a','#fff'],40,300);beep(1000,.12)}else{R.answer(cp.it,false);g.inv=0;hurt()}cp.t=1.3;break}
+    if(!cp.done&&cp.x<g.x-60){cp.done=true;cp.pick=-1;R.answer(cp.it,false,'Missed it!');g.inv=0;hurt();cp.t=1.3}}
+   else{cp.t-=dt;if(cp.t<=0){g.caps=null;g.capWait=1.2}}}
+  g.P=stepP(g.P,dt,0)};
+ g.draw=c=>{c.save();if(g.shake)c.translate((Math.random()-.5)*16,(Math.random()-.5)*16);
+  let gr=c.createLinearGradient(0,0,W,0);gr.addColorStop(0,'#05061a');gr.addColorStop(1,'#1a0a33');c.fillStyle=gr;c.fillRect(-20,-20,W+40,H+40);
+  gr=c.createRadialGradient(700,180,10,700,180,300);gr.addColorStop(0,'rgba(62,230,255,.18)');gr.addColorStop(1,'rgba(62,230,255,0)');c.fillStyle=gr;c.fillRect(0,0,W,H);
+  ST.forEach(s=>{c.fillStyle=s.v>120?'#fff':'rgba(255,255,255,.5)';c.fillRect(s.x,s.y,s.v>120?3:1,1)});
+  const off=(g.t*60)%80;c.fillStyle='#1e1440';c.beginPath();c.moveTo(-20,0);for(let x=-80;x<=W+80;x+=40)c.lineTo(x-off,24+Math.abs(Math.sin((x-off+g.t*60)/90))*30);c.lineTo(W+20,0);c.fill();c.beginPath();c.moveTo(-20,H);for(let x=-80;x<=W+80;x+=40)c.lineTo(x-off,H-24-Math.abs(Math.cos((x-off+g.t*60)/110))*34);c.lineTo(W+20,H);c.fill();
+  if(g.caps){const cp=g.caps;for(let i=0;i<3;i++){if(cp.done&&i!==cp.it.ci&&i!==cp.pick)continue;const rev=cp.done&&i===cp.it.ci,bad=cp.done&&i===cp.pick&&!rev,x=cp.x,y=CY[i];
+   c.shadowColor=rev?'#c6ff4a':bad?'#ff5a6b':'#ffe066';c.shadowBlur=20;c.fillStyle=rev?'#c6ff4a':bad?'#ff5a6b':'#ffe066';c.beginPath();c.ellipse(x,y,26,20,0,0,6.283);c.fill();c.shadowBlur=0;c.fillStyle='#0b0d1c';c.beginPath();c.ellipse(x,y,14,10,0,0,6.283);c.fill();
+   label(c,cp.it.opts[i],x+(x>W-130?-120:0),y-40,{size:15,maxW:200,bd:rev?'#c6ff4a':bad?'#ff5a6b':'#ffe066'})}}
+  for(const e of g.en){c.fillStyle='#a98bff';c.beginPath();c.ellipse(e.x,e.y,22,14,0,0,6.283);c.fill();c.fillStyle='#ff4fa3';c.beginPath();c.arc(e.x-8,e.y,5,0,6.283);c.fill();c.strokeStyle='#5a3a9a';c.lineWidth=3;c.beginPath();c.moveTo(e.x+10,e.y-12);c.lineTo(e.x+22,e.y-20);c.moveTo(e.x+10,e.y+12);c.lineTo(e.x+22,e.y+20);c.stroke()}
+  for(const b of g.bul){c.fillStyle='#3ee6ff';c.fillRect(b.x-8,b.y-2,16,4)}for(const e of g.eb){c.fillStyle='#ff4fa3';c.beginPath();c.arc(e.x,e.y,5,0,6.283);c.fill()}
+  if(!(g.inv>0&&Math.floor(g.t*14)%2)){const x=g.x,y=g.y;c.fillStyle='rgba(255,180,80,.9)';c.beginPath();c.moveTo(x-26,y-6);c.lineTo(x-44-Math.random()*12,y);c.lineTo(x-26,y+6);c.fill();
+   c.fillStyle='#d9dcef';c.beginPath();c.moveTo(x+34,y);c.lineTo(x-20,y-16);c.lineTo(x-28,y-6);c.lineTo(x-28,y+6);c.lineTo(x-20,y+16);c.closePath();c.fill();c.fillStyle='#3ee6ff';c.beginPath();c.ellipse(x+6,y-3,10,5,0,0,6.283);c.fill();c.fillStyle='#ff4fa3';c.fillRect(x-22,y-20,14,6);c.fillRect(x-22,y+14,14,6);
+   if(g.wl>=2){c.fillStyle='#c6ff4a';c.beginPath();c.arc(x+38,y,4+g.wl,0,6.283);c.fill()}}
+  drawP(c,g.P);c.restore();
+  for(let i=0;i<5;i++)heart(c,18+i*28,H-36,i<g.sh);hudBox(c,W-210,H-50,194,38);nt(c,'WEAPON LV '+g.wl,W-30,H-31,18,'#3ee6ff','right');
+  if(!g.caps&&g.t<1.2)startCard(c,'FLY INTO THE POD WITH THE RIGHT ANSWER')};
+ return g}
+
+/* ---------- 14. Code Breach: first-person maze shooter ---------- */
+function gDoom(R){const MAP=["################","#......#.......#","#.##...#..###..#","#.#....#....#..#","#.#.####.##.#..#","#......#..#....#","###.##.#..#.####","#...#......#...#","#.#.#.####.#.#.#","#.#...#......#.#","#.###.#.####.#.#","#.....#....#...#","#.####.###.#.###","#......#.......#","#..##.....##...#","################"];
+ const N=16,wall=(x,y)=>x<0||y<0||x>=N||y>=N||MAP[y|0][x|0]==='#',FOV=Math.PI/3,COLS=320,zb=new Float32Array(COLS);
+ const g={over:false,t:0,x:1.5,y:1.5,a:0,hp:100,term:[],bugs:[],q:null,P:[],flash:0,fire:0,cool:0,msg:'',msgT:0,hits:0,found:0,spawnT:8};
+ function dist(ax,ay,bx,by){const K=(x,y)=>y*N+x,prev=new Int16Array(N*N).fill(-1),q=[K(ax|0,ay|0)];prev[q[0]]=q[0];let h=0;while(h<q.length){const c=q[h++],x=c%N,y=c/N|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(!wall(nx,ny)&&prev[K(nx,ny)]<0){prev[K(nx,ny)]=c;q.push(K(nx,ny))}}}
+  const d={};let k=K(bx|0,by|0),n=0;if(prev[k]<0)return 99;while(k!==K(ax|0,ay|0)&&n<300){k=prev[k];n++}return n}
+ function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);const cells=[];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++)if(!wall(x,y)&&dist(g.x,g.y,x+.5,y+.5)>=5)cells.push([x+.5,y+.5]);
+  g.term=[];for(const [x,y] of shuffle(cells)){if(g.term.every(t=>Math.abs(t.x-x)+Math.abs(t.y-y)>=4))g.term.push({x,y,k:g.term.length});if(g.term.length===4)break}}
+ function spawnBug(){const cells=[];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++)if(!wall(x,y)&&Math.hypot(x+.5-g.x,y+.5-g.y)>6)cells.push([x+.5,y+.5]);const c=pick(cells);if(c)g.bugs.push({x:c[0],y:c[1],hp:2,hit:0})}
+ placeQ();
+ g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);g.fire=Math.max(0,g.fire-dt*6);g.cool-=dt;g.msgT=Math.max(0,g.msgT-dt);const k=I.keys,pace=R.pace||1;
+  if(k.L)g.a-=2.4*dt;if(k.R)g.a+=2.4*dt;let mv=(k.U?1:0)-(k.D?1:0);const sp=2.6*dt*mv,nx=g.x+Math.cos(g.a)*sp,ny=g.y+Math.sin(g.a)*sp;if(!wall(nx+Math.sign(nx-g.x)*.2,g.y))g.x=nx;if(!wall(g.x,ny+Math.sign(ny-g.y)*.2))g.y=ny;
+  if((I.tap||k.F)&&g.cool<=0){g.cool=.3;g.fire=1;beep(160,.08,'sawtooth');let best=null;for(const b of g.bugs){const dx=b.x-g.x,dy=b.y-g.y,d=Math.hypot(dx,dy);let an=Math.atan2(dy,dx)-g.a;an=Math.atan2(Math.sin(an),Math.cos(an));if(Math.abs(an)<.12+.25/d){let clear=true;for(let s=.2;s<d;s+=.1)if(wall(g.x+dx/d*s,g.y+dy/d*s)){clear=false;break}if(clear&&(!best||d<best.d))best={b,d}}}
+   if(best){best.b.hp--;best.b.hit=.2;if(best.b.hp<=0){g.hits++;R.score+=25;beep(500,.06)}}}
+  for(const b of g.bugs){b.hit=Math.max(0,b.hit-dt);const dx=g.x-b.x,dy=g.y-b.y,d=Math.hypot(dx,dy),s=1.3*pace*dt;if(d>.5){const mx=b.x+dx/d*s,my=b.y+dy/d*s;if(!wall(mx,b.y))b.x=mx;if(!wall(b.x,my))b.y=my}else{g.hp-=18*dt*pace;g.flash=Math.min(1,g.flash+dt*3)}}
+  g.bugs=g.bugs.filter(b=>b.hp>0);
+  g.spawnT-=dt;if(g.spawnT<=0){g.spawnT=14/pace;if(g.bugs.length<3)spawnBug()}
+  for(const t of g.term){if(Math.hypot(t.x-g.x,t.y-g.y)<.55){const ok=t.k===g.q.ci;if(ok){g.found++;R.score+=150+R.streak*20;g.hp=Math.min(100,g.hp+10);R.answer(g.q,true);g.msg='ACCESS GRANTED';beep(1000,.12)}else{g.hp-=25;g.flash=1;R.answer(g.q,false);g.msg='ALARM! WRONG TERMINAL';spawnBug();spawnBug();beep(120,.3,'sawtooth')}g.msgT=1.6;placeQ();break}}
+  if(g.hp<=0){g.hp=0;g.over=true}};
+ g.draw=c=>{let gr=c.createLinearGradient(0,0,0,H/2);gr.addColorStop(0,'#0a0d22');gr.addColorStop(1,'#232a52');c.fillStyle=gr;c.fillRect(0,0,W,H/2);gr=c.createLinearGradient(0,H/2,0,H);gr.addColorStop(0,'#1a1426');gr.addColorStop(1,'#3a2a3a');c.fillStyle=gr;c.fillRect(0,H/2,W,H/2);
+  const cw=W/COLS;for(let i=0;i<COLS;i++){const ra=g.a-FOV/2+FOV*i/COLS,dx=Math.cos(ra),dy=Math.sin(ra);let mx=g.x|0,my=g.y|0;const ddx=Math.abs(1/dx),ddy=Math.abs(1/dy);let sx,sy,sdx,sdy,side=0;
+   if(dx<0){sx=-1;sdx=(g.x-mx)*ddx}else{sx=1;sdx=(mx+1-g.x)*ddx}if(dy<0){sy=-1;sdy=(g.y-my)*ddy}else{sy=1;sdy=(my+1-g.y)*ddy}
+   for(let n=0;n<64;n++){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}if(wall(mx,my))break}
+   const pd=(side===0?sdx-ddx:sdy-ddy)*Math.cos(ra-g.a),h=Math.min(H*2,H/pd*.95);zb[i]=pd;const hitf=side===0?g.y+pd/Math.cos(ra-g.a)*dy:g.x+pd/Math.cos(ra-g.a)*dx,tx=(hitf%1+1)%1;
+   const sh=clamp(1-pd/12,0.15,1)*(side?0.75:1),brick=(Math.floor(tx*4)%2)?1:.86;c.fillStyle=`rgb(${Math.round(70*sh*brick)},${Math.round(90*sh*brick)},${Math.round(170*sh*brick)})`;c.fillRect(i*cw,H/2-h/2,cw+1,h);
+   if(Math.floor(tx*8)%4===0){c.fillStyle=`rgba(62,230,255,${.35*sh})`;c.fillRect(i*cw,H/2-h*.05,cw+1,h*.04)}}
+  const spr=[...g.term.map(t=>({...t,type:'t'})),...g.bugs.map(b=>({...b,type:'b'}))].map(s=>{const dx=s.x-g.x,dy=s.y-g.y;let an=Math.atan2(dy,dx)-g.a;an=Math.atan2(Math.sin(an),Math.cos(an));return{...s,d:Math.hypot(dx,dy),an}}).filter(s=>Math.abs(s.an)<FOV/1.6&&s.d>.2).sort((a,b)=>b.d-a.d);
+  for(const s of spr){const pd=s.d*Math.cos(s.an),sx=(.5+s.an/FOV)*W,col=Math.floor(sx/cw);if(col>=0&&col<COLS&&zb[col]<pd)continue;const sz=H/pd*(s.type==='t'?.8:.6);
+   if(s.type==='t'){c.fillStyle='#14182e';c.fillRect(sx-sz*.22,H/2-sz*.2,sz*.44,sz*.7);c.shadowColor=LCOL[s.k];c.shadowBlur=20;c.fillStyle=LCOL[s.k];c.fillRect(sx-sz*.18,H/2-sz*.15,sz*.36,sz*.3);c.shadowBlur=0;c.fillStyle='#0b0d1c';c.font=`800 ${Math.max(10,sz*.24)}px Inter, sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(LET[s.k],sx,H/2);if(pd<5)label(c,g.q.opts[s.k],sx,H/2-sz*.32-14,{size:clamp(16-pd,11,15),maxW:180,bd:LCOL[s.k]})}
+   else{c.fillStyle=s.hit>0?'#fff':'#ff4fa3';const by=H/2+sz*.1;c.beginPath();for(let k=0;k<14;k++){const an=k/14*6.283+g.t*3,r=(k%2?.18:.28)*sz;c.lineTo(sx+Math.cos(an)*r,by+Math.sin(an)*r)}c.fill();c.fillStyle='#fff';c.beginPath();c.arc(sx-sz*.08,by-sz*.04,sz*.05,0,6.283);c.arc(sx+sz*.08,by-sz*.04,sz*.05,0,6.283);c.fill()}}
+  const gx=W/2+Math.sin(g.t*6)*(g.fire?0:4),gy=H-10+g.fire*14;if(g.fire>.6){c.fillStyle='rgba(255,220,120,.9)';c.beginPath();c.arc(gx,gy-150,26,0,6.283);c.fill()}
+  c.fillStyle='#2a3266';c.beginPath();c.moveTo(gx-40,gy);c.lineTo(gx-22,gy-140);c.lineTo(gx+22,gy-140);c.lineTo(gx+40,gy);c.fill();c.fillStyle='#3ee6ff';c.fillRect(gx-6,gy-150,12,40);c.fillStyle='#151a38';c.fillRect(gx-30,gy-60,60,60);
+  c.strokeStyle='#c6ff4a';c.lineWidth=2;c.beginPath();c.moveTo(W/2-12,H/2);c.lineTo(W/2-4,H/2);c.moveTo(W/2+4,H/2);c.lineTo(W/2+12,H/2);c.moveTo(W/2,H/2-12);c.lineTo(W/2,H/2-4);c.moveTo(W/2,H/2+4);c.lineTo(W/2,H/2+12);c.stroke();
+  const ms=8,mx0=W-N*ms-12,my0=12;c.fillStyle='rgba(6,8,20,.75)';c.fillRect(mx0-4,my0-4,N*ms+8,N*ms+8);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(MAP[y][x]==='#'){c.fillStyle='#3a4580';c.fillRect(mx0+x*ms,my0+y*ms,ms,ms)}
+  g.term.forEach(t=>{c.fillStyle=LCOL[t.k];c.fillRect(mx0+t.x*ms-3,my0+t.y*ms-3,7,7)});g.bugs.forEach(b=>{c.fillStyle='#ff4fa3';c.fillRect(mx0+b.x*ms-2,my0+b.y*ms-2,4,4)});
+  c.save();c.translate(mx0+g.x*ms,my0+g.y*ms);c.rotate(g.a);c.fillStyle='#fff';c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-4,4);c.fill();c.restore();
+  hudBox(c,12,H-58,260,46);c.fillStyle='#2a3366';c.fillRect(24,H-44,170,18);c.fillStyle=g.hp<30?'#ff5a6b':'#c6ff4a';c.fillRect(24,H-44,170*g.hp/100,18);nt(c,Math.ceil(g.hp)+'%',210,H-35,18,'#fff','left');
+  if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(0,0,W,H)}if(g.msgT>0)nt(c,g.msg,W/2,110,30,g.msg.startsWith('ACCESS')?'#c6ff4a':'#ff5a6b');
+  if(g.t<3)startCard(c,'FIND THE TERMINAL WITH THE RIGHT LETTER · MAP TOP RIGHT')};
+ return g}
+
+const ENG3=[
+ {id:'flap',name:'Sky Hopper',genre:'Flappy-style flyer',desc:'Each pillar has three gaps. Fly through the gap with the right answer.',ctrl:'Space, Up or tap to flap. Bumping a pillar costs a heart.',pad:'',make:gFlap,test:(R,g)=>g.passed>=12,bid:'flap'},
+ {id:'hoops',name:'Hoop Shot',genre:'Basketball',desc:'Four hoops, four answers. Shoot at the right one; time the meter for bonus points.',ctrl:'Keys 1–4, click a hoop, or arrows + Space.',pad:'',make:gHoops,test:(R,g)=>g.made>=10,bid:'hoops'},
+ {id:'rtype',name:'Nebula Run',genre:'Side-scrolling shooter',desc:'Fly into the pod with the right answer to power up your weapons. Dodge the drones.',ctrl:'Arrow keys or drag to fly. Fires automatically.',pad:'dir',make:gRtype,test:(R,g)=>g.got>=10,bid:'rtype'},
+ {id:'doom',name:'Code Breach',genre:'First-person maze shooter',desc:'Find the terminal with the right letter. Wrong ones set off the alarm and release bugs.',ctrl:'Up/Down to move, Left/Right to turn, Space to fire.',pad:'dirfire',make:gDoom,test:(R,g)=>g.found>=8,bid:'doom'}];
+
+const ENG=['fight','strike','race','galaxy','pens','ninja','flap','hoops','rtype','doom','maze','city','mine','snake'].map(id=>ENG1.concat(ENG2,ENG3).find(e=>e.id===id));
 
 /* ===== TEACHER SETTINGS ===== */
 const LOG_URL='https://script.google.com/macros/s/AKfycbyXMokOzS51MvkCZ52PjY2CMfEEYbW_URSNrneAkc26rfEQpETX2cGTsKgoGdWyyZrPbg/exec';                  // paste your Year 11 Google Apps Script web app URL here (ends in /exec)
-const GROUPS=['11A','11B','11C'];  // suggestions for the Group box; pupils can type their own
-const UNLOCK=[0,0,8,16,28,40];    // right answers in a topic needed to unlock games 1–6
+const GROUPS=['10A','10B','10C','11A','11B','11C'];  // starting class list; change it any time in the Teacher tab once logging is set up
+const UNLOCK=[0,0,0,0,5,10,15,20,25,30,36,42,48,55];  // right answers in a topic needed to unlock each game in its arcade
 const PROMOTE=[8,10];              // level up after 8 right out of the last 10 at that level
 /* ============================ */
 const KEY='bytearena-j277-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const def=()=>({name:'',group:'',exams:[],v2:0,tl:{},th:{},xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
+const def=()=>({name:'',group:'',classes:null,exams:[],v2:0,tl:{},th:{},xp:0,stats:{},tc:{},best:{},badges:{},played:{},topic:'',queue:[],mute:false,tkey:''});
 let S=def();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let AC=null;
 function beep(f=440,d=.08,type='square'){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const APP_VERSION='2026-12-07e';
+const APP_VERSION='2026-12-08d';
 /* stable question ids: based on the question text, so adding or reordering questions never breaks old data */
 const hid=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
 const qid=(t,q)=>t.id+'-'+hid(q[0]);
@@ -1295,7 +1778,11 @@ const BADGES=[
 ['galaxy','Space Ace','Clear 10 waves in Galaxy Defender','#3ee6ff','GD'],
 ['maze','Maze Master','10 right letters in Maze Muncher','#ffe066','MM'],
 ['ninja','Slice of Genius','12 right slices in Data Ninja','#4ad9a0','DN'],
-['elite','Elite','Reach Level 4 in any topic','#c6ff4a','L4']];
+['elite','Elite','Reach Level 4 in any topic','#c6ff4a','L4'],
+['flap','High Flyer','12 right gaps in Sky Hopper','#ff7aa8','SH'],
+['hoops','Nothing but Net','10 baskets in Hoop Shot','#ff8a2a','HS'],
+['rtype','Pod Collector','10 right pods in Nebula Run','#a98bff','NR'],
+['doom','System Breaker','8 right terminals in Code Breach','#3e6bff','CB']];
 
 /* ---------- progress helpers ---------- */
 const lvl=()=>1+Math.floor(S.xp/200);
@@ -1311,13 +1798,18 @@ function award(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>
 function addXP(n){const b=lvl();S.xp+=n;if(lvl()>b){toast('Level up! Level '+lvl());beep(1200,.12)}if(lvl()>=10)award('lvl10')}
 function checkMastery(){const ps=[1,2].map(p=>TOPICS.filter(t=>t.paper===p).every(t=>tstat(t).pct>=50));if(ps[0])award('p1');if(ps[1])award('p2');if(TOPICS.some(t=>tstat(t).pct>=100))award('gold');if(TOPICS.some(t=>(S.tl[t.id]||1)>=4))award('elite');if(Object.keys(S.played).length>=5)award('explore')}
 const curTopic=()=>TOPICS.find(t=>t.id===S.topic);
-const gamesFor=t=>{const i=TOPICS.indexOf(t);return[0,1,2,3,4,5].map(k=>ENG[(i*3+k)%ENG.length])};
+const gamesFor=t=>{const i=TOPICS.indexOf(t);return ENG.map((_,k)=>ENG[(i*3+k)%ENG.length])};
 
 /* ---------- adaptive question deck ---------- */
 /* The deck serves questions at the topic's level, with about 1 in 5 from the level below for review.
    Questions are not repeated until the whole level has been used; generators make new numbers every time. */
 function makeDeck(t){const items=itemsOf(t),pools={},recent=[];
- const refill=lv=>{const st=S.stats[t.id]||{};const L=items.filter(it=>it.lv===lv);const list=[];L.forEach(it=>{const s=st[it.id];const wt=!s?2.2:s[2]===0?3:1;list.push({it,k:Math.random()*wt});if(it.gen){list.push({it,k:Math.random()*wt});list.push({it,k:Math.random()*wt})}});pools[lv]=list.sort((a,b)=>b.k-a.k).map(o=>o.it)};
+ /* order: never-seen questions first, then ones last answered wrongly, then the rest, oldest first.
+    This order is remembered between games, so a pupil sees every question at a level before any repeat. */
+ const refill=lv=>{const st=S.stats[t.id]||{};const L=items.filter(it=>it.lv===lv&&!it.gen),G=items.filter(it=>it.lv===lv&&it.gen);
+  const seenOK=L.filter(it=>st[it.id]&&st[it.id][2]!==0).sort((a,b)=>(st[a.id][3]||0)-(st[b.id][3]||0));
+  const list=[...shuffle(L.filter(it=>!st[it.id])).map(it=>({it,k:Math.random()})),...L.filter(it=>st[it.id]&&st[it.id][2]===0).sort((a,b)=>(st[a.id][3]||0)-(st[b.id][3]||0)).map((it,i,a)=>({it,k:1+i/(a.length||1)})),...seenOK.map((it,i)=>({it,k:2+i/(seenOK.length||1)}))];
+  const n=list.length;G.forEach(it=>{for(let c=0;c<3;c++)list.push({it,k:Math.random()*(n?3:1)})});pools[lv]=list.sort((a,b)=>a.k-b.k).map(o=>o.it)};
  const d={level:tlevel(t),recover:0,
   next(n=4){let lv=Math.min(d.level,3);if(d.recover&&lv>1){lv--;d.recover=0}else if(lv>1&&Math.random()<.2)lv--;if(!items.some(i=>i.lv===lv))lv=1;
    if(!pools[lv]||!pools[lv].length)refill(lv);let it=pools[lv].shift(),tries=0;while(!it.gen&&recent.includes(it.id)&&pools[lv].length&&tries++<pools[lv].length){pools[lv].push(it);it=pools[lv].shift()}
@@ -1331,7 +1823,7 @@ let fbT=0;function fb(msg,cls=''){const e=$('#gfb');e.className='gfb '+cls;e.tex
 const LVN=['','Level 1 · core','Level 2 · apply it','Level 3 · exam hard','Level 4 · elite'];
 function newRun(t,E){const deck=makeDeck(t);const r={t,E,deck,pace:1+(deck.level-1)*.12,score:0,correct:0,wrong:0,streak:0,best:0,missed:[],wrongRow:0,maxLv:deck.level,
  ask(it,labels,cols){const shown=r.deck.level===4&&it.lv===3?4:it.lv;$('#gq').innerHTML=`<p><span class="lvl l${shown}">${LVN[shown]}</span>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
- answer(it,ok,note){const st=S.stats[t.id]||(S.stats[t.id]={}),s=st[it.id]||[0,0,0];
+ answer(it,ok,note){const st=S.stats[t.id]||(S.stats[t.id]={}),s=st[it.id]||[0,0,0,0];s[3]=Date.now();
   const D=r.deck;let lvMsg='';
   const th=S.th[t.id]||(S.th[t.id]={}),hist=th[it.lv]||(th[it.lv]=[]);hist.push(ok?1:0);if(hist.length>PROMOTE[1])hist.shift();
   const cur=tlevel(t),h=th[Math.min(cur,3)]||[];
@@ -1364,7 +1856,7 @@ function endRun(silent){if(!G||G.ended)return;G.ended=true;G.over=true;const r=R
  ge.hidden=false;$('#gAgain').onclick=()=>play(r.E.id);$('#gBack').onclick=exitGame;$('#gAgain').focus()}
 function exitGame(){if(G&&!G.ended&&RUN&&RUN.correct+RUN.wrong>0)endRun(true);G=null;cancelAnimationFrame(raf);$('#gov').hidden=true;document.body.style.overflow='';renderAll()}
 function buildPad(type){const p=$('#pad');const b=(d,l,a)=>`<button data-d="${d}" aria-label="${a}">${l}</button>`;
- p.innerHTML=type==='lr'?b('L','◀','Steer left')+b('R','▶','Steer right'):type==='lrfire'?b('L','◀','Move left')+`<button data-d="F" aria-label="Fire" style="width:auto;padding:0 26px;font:700 14px 'Chakra Petch',sans-serif">FIRE</button>`+b('R','▶','Move right'):type==='dir'?b('L','◀','Left')+b('U','▲','Up')+b('D','▼','Down')+b('R','▶','Right'):'';
+ p.innerHTML=type==='lr'?b('L','◀','Steer left')+b('R','▶','Steer right'):type==='lrfire'?b('L','◀','Move left')+`<button data-d="F" aria-label="Fire" style="width:auto;padding:0 26px;font:700 14px 'Chakra Petch',sans-serif">FIRE</button>`+b('R','▶','Move right'):type==='dir'?b('L','◀','Left')+b('U','▲','Up')+b('D','▼','Down')+b('R','▶','Right'):type==='dirfire'?b('L','◀','Turn left')+b('U','▲','Forward')+b('D','▼','Back')+b('R','▶','Turn right')+`<button data-d="F" aria-label="Fire" style="width:auto;padding:0 22px;font:700 14px 'Chakra Petch',sans-serif">FIRE</button>`:'';
  p.querySelectorAll('button').forEach(x=>{const d=x.dataset.d;x.addEventListener('pointerdown',e=>{e.preventDefault();if(d==='F'){I.tap=true;I.tapPtr=false;I.keys.F=true;return}I.keys[d]=true;I.q.push(d);I.px=null;I.tap=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>x.addEventListener(ev,()=>{I.keys[d]=false}))})}
 const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();[I.px,I.py]=cpos(e);I.tap=true;I.tapPtr=true;I.down=true});
@@ -1384,10 +1876,17 @@ async function flush(){if(flushing||!LOG_URL||!S.queue.length||!navigator.onLine
  flushing=false;if(ok){S.queue.splice(0,batch.length);save();if(S.queue.length)setTimeout(flush,500)}}
 window.addEventListener('online',flush);
 
+/* ---------- class list and teacher corrections, shared through the Google Sheet ---------- */
+const classList=()=>(S.classes&&S.classes.length?S.classes:GROUPS);
+async function syncConfig(){if(!LOG_URL||!navigator.onLine)return;try{const u=LOG_URL+'?action=config&name='+encodeURIComponent(S.name||'')+'&group='+encodeURIComponent(S.group||'');const j=await(await fetch(u)).json();if(!j||!j.ok)return;
+ let changed=false;if(Array.isArray(j.classes)&&j.classes.length&&JSON.stringify(j.classes)!==JSON.stringify(S.classes)){S.classes=j.classes;changed=true}
+ if(j.fix&&S.name&&(j.fix.group!==S.group||j.fix.name!==S.name)){S.name=j.fix.name||S.name;S.group=j.fix.group||S.group;changed=true;toast('Your teacher updated your details: '+S.name+' · '+S.group)}
+ if(changed){save();renderAll()}}catch(e){}}
+
 /* ---------- views ---------- */
 function showTab(t){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='teacher')renderTeacher();if(t==='exam')renderExam();window.scrollTo({top:0})}
-function renderHeader(){$('#who').textContent=S.name?S.name+' · '+S.group:'Not signed in';$('#lvl').textContent=lvl();$('#xpb').style.width=(S.xp%200)/2+'%';$('#mute').textContent=S.mute?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',S.mute)}
-function renderTopics(){$('#joinBox').innerHTML=S.name?'':`<div class="join"><b class="d" style="font-size:20px">Sign in to start</b><form id="joinF" novalidate><div><label for="jn">First name</label><input id="jn" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div><label for="jg">Group</label><input id="jg" maxlength="6" list="jgl" autocomplete="off" placeholder="e.g. 11A"><datalist id="jgl">${GROUPS.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div><button class="btn">Start</button></form><p class="err" id="jerr" role="alert"></p><p class="meta">Only your first name and group are saved, so your teacher can see your progress.</p></div>`;
+function renderHeader(){document.querySelector('.logo small').textContent='OCR J277 · v'+APP_VERSION.slice(5);$('#who').textContent=S.name?S.name+' · '+S.group:'Not signed in';$('#lvl').textContent=lvl();$('#xpb').style.width=(S.xp%200)/2+'%';$('#mute').textContent=S.mute?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',S.mute)}
+function renderTopics(){$('#joinBox').innerHTML=S.name?'':`<div class="join"><b class="d" style="font-size:20px">Sign in to start</b><form id="joinF" novalidate><div><label for="jn">First name</label><input id="jn" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div><label for="jg">Class</label><select id="jg"><option value="">Choose…</option>${classList().map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></div><button class="btn">Start</button></form><p class="err" id="jerr" role="alert"></p><p class="meta">Only your first name and group are saved, so your teacher can see your progress.</p></div>`;
  [1,2].forEach(p=>{$('#p'+p).innerHTML=TOPICS.filter(t=>t.paper===p).map(t=>{const s=tstat(t);return `<button class="tile" data-topic="${t.id}" style="--tc:${t.col}"><span class="code">${t.code}</span><b>${esc(t.title)}</b><span class="mbar"><i style="width:${s.pct}%"></i></span><span class="row"><span class="meta">${s.pct}% mastered · ${s.n} answered</span>${medals(s.pct)}</span></button>`}).join('')})}
 function renderArcade(){const t=curTopic();if(!t){$('#arcHead').innerHTML=`<h1>No topic chosen yet</h1><p class="lede">Pick a topic to load its arcade.</p><button class="btn" data-tab="topics">Choose a topic</button>`;$('#games').innerHTML='';return}
  const s=tstat(t),tc=S.tc[t.id]||0;
@@ -1420,7 +1919,7 @@ function renderTeacher(){const tb=$('#tbody');if(DATA){renderDash();return}
  if(!LOG_URL){tb.innerHTML=`<div class="login"><b class="d" style="font-size:20px">Results logging is not set up yet</b><p class="meta">Create a Google Sheet, paste in the Apps Script, deploy it as a web app, then put the link in LOG_URL at the top of the script. Pupils' results will then appear here.</p><button class="btn gh" id="sampleB">Preview the dashboard with sample data</button></div>`;$('#sampleB').onclick=()=>{SAMPLE=true;DATA=parse(sampleRows());renderDash()};return}
  tb.innerHTML=`<form class="login" id="tlog"><b class="d" style="font-size:20px">Teacher sign in</b><label for="tk">Teacher key (the TEACHER_KEY you set in Apps Script)</label><input id="tk" type="password" autocomplete="off" value="${esc(S.tkey||'')}"><label class="row" style="font-size:14px"><input type="checkbox" id="trem" style="width:auto;min-height:auto" ${S.tkey?'checked':''}> Remember on this device</label><div class="row"><button class="btn">Sign in</button><button class="btn gh" type="button" id="sampleB">Sample data</button></div><p class="err" id="terr" role="alert"></p></form>`;
  $('#sampleB').onclick=()=>{SAMPLE=true;DATA=parse(sampleRows());renderDash()};
- $('#tlog').onsubmit=async e=>{e.preventDefault();const k=$('#tk').value.trim();if(!k)return;$('#terr').textContent='Loading…';try{const res=await fetch(LOG_URL+'?key='+encodeURIComponent(k));const j=await res.json();if(!j.ok)throw new Error(j.error||'Wrong key');S.tkey=$('#trem').checked?k:'';save();SAMPLE=false;DATA=parse(j.rows||[]);DATA.key=k;renderDash()}catch(err){$('#terr').textContent='Could not load results: '+(err.message==='Wrong key'?'that key is not right.':'check the key, and that you deployed a new version of the script.')}}}
+ $('#tlog').onsubmit=async e=>{e.preventDefault();const k=$('#tk').value.trim();if(!k)return;$('#terr').textContent='Loading…';try{const res=await fetch(LOG_URL+'?key='+encodeURIComponent(k));const j=await res.json();if(!j.ok)throw new Error(j.error||'Wrong key');S.tkey=$('#trem').checked?k:'';save();SAMPLE=false;if(Array.isArray(j.classes)&&j.classes.length){S.classes=j.classes;save()}DATA=parse(j.rows||[]);DATA.key=k;renderDash()}catch(err){$('#terr').textContent='Could not load results: '+(err.message==='Wrong key'?'that key is not right.':'check the key, and that you deployed a new version of the script.')}}}
 function renderDash(){const all=DATA,now=Date.now(),days=DF.days==='all'?Infinity:+DF.days;
  const groups=[...new Set(all.map(r=>r.group))].sort(),inG=all.filter(r=>(!DF.group||r.group===DF.group)&&(now-r.t)<=days*864e5),pupils=[...new Set(inG.map(r=>r.name+'|'+r.group))].sort();
  const rows=inG.filter(r=>!DF.pupil||r.name+'|'+r.group===DF.pupil),runs=rows.filter(r=>r.ev==='run');
@@ -1443,8 +1942,25 @@ function renderDash(){const all=DATA,now=Date.now(),days=DF.days==='all'?Infinit
  <div class="card" style="margin-top:18px"><h3>Recent games</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Pupil</th><th>Topic</th><th>Game</th><th class="n">Score</th><th class="n">Right / wrong</th><th class="n">Accuracy</th></tr></thead><tbody>${runs.slice().sort((a,b)=>b.t-a.t).slice(0,25).map(r=>`<tr><td data-l="When">${fdate(r.t)}</td><td data-l="Pupil">${esc(r.name)} <span class="meta">${esc(r.group)}</span></td><td data-l="Topic">${esc(r.topic)}</td><td data-l="Game">${esc(r.game)}</td><td class="n" data-l="Score">${r.score}</td><td class="n" data-l="Right / wrong">${r.c} / ${r.w}</td><td class="n" data-l="Accuracy">${r.acc}%</td></tr>`).join('')||'<tr><td colspan="7" class="meta">Nothing yet.</td></tr>'}</tbody></table></div></div>`;
  $('#fG').onchange=e=>{DF.group=e.target.value;DF.pupil='';renderDash()};$('#fP').onchange=e=>{DF.pupil=e.target.value;renderDash()};$('#fD').onchange=e=>{DF.days=e.target.value;renderDash()};
  $('#fX').onclick=()=>{DATA=null;SAMPLE=false;renderTeacher()};
- $('#fR').onclick=async()=>{if(SAMPLE||!DATA.key){DATA=parse(sampleRows());renderDash();return}const k=DATA.key;try{const j=await(await fetch(LOG_URL+'?key='+encodeURIComponent(k))).json();if(j.ok){DATA=parse(j.rows||[]);DATA.key=k;renderDash();toast('Results refreshed')}}catch(e){toast('Could not refresh')}};
- document.querySelectorAll('tr[data-p]').forEach(tr=>tr.onclick=()=>{DF.pupil=tr.dataset.p;renderDash()})}
+ $('#fR').onclick=async()=>{if(SAMPLE||!DATA.key){DATA=parse(sampleRows());renderDash();return}const k=DATA.key;try{const j=await(await fetch(LOG_URL+'?key='+encodeURIComponent(k))).json();if(j.ok){if(Array.isArray(j.classes)&&j.classes.length){S.classes=j.classes;save()}DATA=parse(j.rows||[]);DATA.key=k;renderDash();toast('Results refreshed')}}catch(e){toast('Could not refresh')}};
+ document.querySelectorAll('tr[data-p]').forEach(tr=>tr.onclick=()=>{DF.pupil=tr.dataset.p;renderDash()});
+ renderAdmin(all)}
+function renderAdmin(all){const box=document.createElement('div');box.className='dgrid';box.style.marginTop='18px';
+ const pupils=[...new Set(all.map(r=>r.name+'|'+r.group))].sort((a,b)=>a.split('|')[1].localeCompare(b.split('|')[1])||a.localeCompare(b));
+ box.innerHTML=`<div class="card"><h3>Classes in the sign-in dropdown</h3><p class="meta" style="margin-bottom:8px">One class per line, e.g. 10A. Pupils choose from this list when they sign in. Changes reach every device the next time the game is opened.</p>
+  <textarea id="clsT" rows="7" style="width:100%;font:16px ui-monospace,Menlo,Consolas,monospace;background:#0a0d1d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px">${esc(classList().join('\n'))}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="clsSave"${SAMPLE?' disabled':''}>Save classes</button><span class="meta" id="clsMsg">${SAMPLE?'Sign in with your key to change this.':''}</span></div></div>
+  <div class="card"><h3>Fix a pupil's class or name</h3><p class="meta" style="margin-bottom:8px">For a pupil who picked the wrong class or mistyped their name. All their past results move too, and their device updates next time they open the game.</p>
+  <div class="dtool" style="margin:0 0 10px"><label>Pupil<select id="fxP">${pupils.map(p=>`<option value="${esc(p)}">${esc(p.replace('|',' · '))}</option>`).join('')}</select></label><label>Correct class<select id="fxG">${classList().map(g=>`<option>${esc(g)}</option>`).join('')}</select></label><label>Correct first name<input id="fxN" maxlength="20" autocomplete="off"></label></div>
+  <div class="row"><button class="btn sm" id="fxSave"${SAMPLE||!pupils.length?' disabled':''}>Save change</button><span class="meta" id="fxMsg">${SAMPLE?'Sign in with your key to use this.':''}</span></div></div>`;
+ $('#tbody').append(box);
+ const syncFx=()=>{const v=$('#fxP').value;if(!v)return;const [n,g]=v.split('|');$('#fxN').value=n;if(classList().includes(g))$('#fxG').value=g};$('#fxP').onchange=syncFx;syncFx();
+ $('#clsSave').onclick=async()=>{const list=[...new Set($('#clsT').value.split(/[\n,]+/).map(x=>x.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,10)).filter(Boolean))];if(!list.length){$('#clsMsg').textContent='Add at least one class.';return}
+  $('#clsMsg').textContent='Saving…';try{const j=await(await fetch(LOG_URL+'?key='+encodeURIComponent(DATA.key)+'&action=setClasses&classes='+encodeURIComponent(list.join(',')))).json();if(!j.ok)throw 0;S.classes=j.classes;save();$('#clsMsg').textContent='Saved: '+j.classes.join(', ');renderTopics()}catch(e){$('#clsMsg').textContent='Could not save. Check the script is updated and deployed as a new version.'}};
+ $('#fxSave').onclick=async()=>{const [n,g]=$('#fxP').value.split('|'),ng=$('#fxG').value,nnRaw=$('#fxN').value.trim(),nn=nnRaw.charAt(0).toUpperCase()+nnRaw.slice(1).toLowerCase();
+  if(!/^[\p{L}'-]{1,20}$/u.test(nnRaw)){$('#fxMsg').textContent='First name: letters only, no spaces.';return}if(nn===n&&ng===g){$('#fxMsg').textContent='Nothing to change.';return}
+  $('#fxMsg').textContent='Saving…';try{const q='&action=fix&name='+encodeURIComponent(n)+'&group='+encodeURIComponent(g)+'&newName='+encodeURIComponent(nn)+'&newGroup='+encodeURIComponent(ng);const j=await(await fetch(LOG_URL+'?key='+encodeURIComponent(DATA.key)+q)).json();if(!j.ok)throw 0;
+   $('#fxMsg').textContent=`Done: ${n} (${g}) is now ${nn} (${ng}). ${j.changed} result rows updated.`;const k=DATA.key;const d=await(await fetch(LOG_URL+'?key='+encodeURIComponent(k))).json();if(d.ok){DATA=parse(d.rows||[]);DATA.key=k;const msg=$('#fxMsg').textContent;renderDash();$('#fxMsg').textContent=msg}}catch(e){$('#fxMsg').textContent='Could not save. Check the script is updated and deployed as a new version.'}}}
 
 
 /* ---------- Exam Hall ---------- */
@@ -1503,13 +2019,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
  else if(t.dataset.topic){if(!S.name){toast('Sign in with your first name and group first');const j=$('#jn');j&&j.focus();return}S.topic=t.dataset.topic;save();renderArcade();showTab('arcade')}
  else if(t.dataset.play)play(t.dataset.play)});
 document.addEventListener('submit',e=>{if(e.target.id!=='joinF')return;e.preventDefault();const raw=$('#jn').value.trim(),gp=$('#jg').value.trim().toUpperCase().replace(/\s+/g,''),er=$('#jerr');
- if(!raw){er.textContent='Type your first name.';return}if(/\s/.test(raw)){er.textContent='Just your first name, please. No surname.';return}if(!/^[\p{L}'-]{1,20}$/u.test(raw)){er.textContent='Use letters only for your first name.';return}if(!/^[A-Z0-9-]{1,6}$/.test(gp)){er.textContent='Type your group, for example 11A.';return}
+ if(!raw){er.textContent='Type your first name.';return}if(/\s/.test(raw)){er.textContent='Just your first name, please. No surname.';return}if(!/^[\p{L}'-]{1,20}$/u.test(raw)){er.textContent='Use letters only for your first name.';return}if(!gp||!classList().includes(gp)){er.textContent='Choose your class from the list.';return}
  S.name=raw.charAt(0).toUpperCase()+raw.slice(1).toLowerCase();S.group=gp;save();log('join',{});renderAll();toast('Welcome, '+S.name+'. Pick a topic to load its arcade.')});
 $('#mute').onclick=()=>{S.mute=!S.mute;save();renderHeader()};
 $('#copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('#copyMsg').textContent='Copied!'}catch(e){$('#copyMsg').textContent='Copy failed. Select the text and copy it.'}};
 $('#iov').addEventListener('click',e=>{if(e.target.id==='iov')closeIntel()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-renderAll();showTab(S.topic&&S.name?'arcade':'topics');flush();
+renderAll();showTab(S.topic&&S.name?'arcade':'topics');flush();syncConfig();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$('#v-arcade').hidden)renderArcade()});
 
 }
