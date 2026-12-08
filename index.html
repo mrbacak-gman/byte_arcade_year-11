@@ -1130,13 +1130,13 @@ function gStrike(R){const HZ=250,LX=[-1.5,-.5,.5,1.5],LY=[-.55,.35,-.35,.55];
  return g}
 
 /* ---------- 2. Neon Overdrive: pseudo-3D racer ---------- */
-function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180),DRAW=170,N=600,PZ=CAMH*camD,GAP=230;
+function gRace(R){const SEG=200,RW=2000,CAMH=1000,camD=1/Math.tan(50*Math.PI/180),DRAW=170,N=600,PZ=CAMH*camD,GAP=185;
  const segs=[];for(let i=0;i<N;i++){const ph=Math.floor(i/60)%6;segs.push({curve:[0,2.5,0,-3,1.5,-2.2][ph]*Math.sin((i%60)/60*Math.PI)})}
  const g={over:false,t:0,pos:0,speed:0,max:SEG*27*(R.pace||1),x:0,time:60,gate:null,P:[],shake:0,boost:0,sky:0,started:false,gates:0};
  function newGate(){const it=R.deck.next(3);R.ask(it,['LEFT','MIDDLE','RIGHT']);const first=!g.gate;g.gate={it,k:Math.floor((g.pos+PZ)/SEG)+(first?130:GAP),done:false,len:first?130:GAP}}
  newGate();
  g.update=(dt,I)=>{g.t+=dt;const k=I.keys;if(I.tap||k.L||k.R||k.U)g.started=true;if(!g.started)return;
-  const mult=1+.1*Math.min(5,R.streak);g.mult=mult;const tgt=k.D?g.max*.3:g.max*mult*(g.boost>0?1.2:1);g.speed+=(tgt-g.speed)*Math.min(1,dt*(k.D?3:.8));g.boost=Math.max(0,g.boost-dt);g.shake=Math.max(0,g.shake-dt);
+  g.max=SEG*27*(R.pace||1);const mult=1+.1*Math.min(5,R.streak);g.mult=mult;const tgt=k.D?g.max*.3:g.max*mult*(g.boost>0?1.2:1);g.speed+=(tgt-g.speed)*Math.min(1,dt*(k.D?3:.8));g.boost=Math.max(0,g.boost-dt);g.shake=Math.max(0,g.shake-dt);
   const sp=g.speed/g.max,dx=dt*2.4*Math.min(1,sp+.35);let steer=(k.L?-1:0)+(k.R?1:0);if(I.down&&I.px!=null)steer=I.px<W*.42?-1:I.px>W*.58?1:0;g._s=steer;g.x+=steer*dx;
   const seg=segs[Math.floor(g.pos/SEG)%N];g.x-=dx*sp*seg.curve*.1;g.sky+=seg.curve*sp*dt*12;
   if(Math.abs(g.x)>1.05)g.speed*=1-dt*1.6;g.x=clamp(g.x,-1.25,1.25);
@@ -1305,14 +1305,14 @@ function gCity(R){const T=72,M=31,road=(x,y)=>x>=0&&y>=0&&x<M&&y<M&&(x%5===0||y%
 
 /* ---------- 6. Data Snake ---------- */
 function gSnake(R){const C=40,GW=24,GH=13,OY=10;
- const g={over:false,t:0,lives:3,dir:[1,0],body:[],grow:0,acc:0,rate:.14/(R.pace||1),foods:[],q:null,P:[],flash:0,eaten:0};
+ const g={over:false,t:0,lives:3,dir:[1,0],body:[],grow:0,acc:0,rate:.14,foods:[],q:null,P:[],flash:0,eaten:0};
  const reset=()=>{g.body=[[6,6],[5,6],[4,6]];g.dir=[1,0];g.nd=[1,0]};reset();
  const free=(x,y)=>!g.body.some(b=>b[0]===x&&b[1]===y)&&!g.foods.some(f=>f.x===x&&f.y===y);
  function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);g.foods=[];const h=g.body[0];for(let k=0;k<4;k++){let x,y,n=0;do{x=1+(Math.random()*(GW-2)|0);y=1+(Math.random()*(GH-2)|0);n++}while((!free(x,y)||Math.abs(x-h[0])+Math.abs(y-h[1])<4)&&n<200);g.foods.push({x,y,k})}}
  placeQ();
  g.started=false;
  g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);g.P=stepP(g.P,dt,0);const m=I.q.shift();if(m){g.started=true;const d={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[m];if(d[0]!==-g.dir[0]||d[1]!==-g.dir[1])g.nd=d}
-  if(!g.started)return;g.acc+=dt;while(g.acc>=g.rate){g.acc-=g.rate;g.dir=g.nd;const h=g.body[0],nh=[h[0]+g.dir[0],h[1]+g.dir[1]];
+  if(!g.started)return;g.acc+=dt;const step=g.rate/(R.pace||1);while(g.acc>=step){g.acc-=step;g.dir=g.nd;const h=g.body[0],nh=[h[0]+g.dir[0],h[1]+g.dir[1]];
    nh[0]=(nh[0]+GW)%GW;nh[1]=(nh[1]+GH)%GH;
    if(g.body.some(b=>b[0]===nh[0]&&b[1]===nh[1])){g.lives--;g.flash=1;beep(110,.3);R.flash('You ran into your own tail.');if(g.lives<=0){g.over=true;return}reset();g.started=false;return}
    g.body.unshift(nh);const f=g.foods.find(f=>f.x===nh[0]&&f.y===nh[1]);
@@ -1472,7 +1472,7 @@ function gGalaxy(R){const SH=H-46,CXS=[150,370,590,810];
   ST.forEach(s=>{s.y+=s.v*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}});
   const k=I.keys;if(k.L)g.x-=480*dt;if(k.R)g.x+=480*dt;if(I.px!=null&&!k.L&&!k.R)g.x+=(I.px-g.x)*Math.min(1,dt*10);g.x=clamp(g.x,30,W-30);
   if((I.tap||k.F||k.U)&&g.cool<=0){g.bul.push({x:g.x,y:SH-26});g.cool=.26;beep(900,.03)}
-  if(!g.wave.done){g.ox+=g.dir*42*pace*dt;if(Math.abs(g.ox)>70){g.dir*=-1;g.ox=clamp(g.ox,-70,70);g.oy+=16*pace}
+  if(!g.wave.done){g.ox+=g.dir*50*pace*dt;if(Math.abs(g.ox)>50){g.dir*=-1;g.ox=clamp(g.ox,-50,50);g.oy+=36*pace}
    const cr=g.al.find(a=>a.c&&a.alive);if(cr&&pos(cr).y>SH-170){g.wave.done=true;hurt();R.answer(g.wave.it,false,'Too slow!');g.reveal=g.wave.it.ci;g.next=2}
    g.fireT-=dt;if(g.fireT<=0){const sh=pick(g.al.filter(a=>a.alive));if(sh){const p=pos(sh);g.eb.push({x:p.x,y:p.y+16,v:230*pace})}g.fireT=(.9+Math.random()*.9)/pace}}
   for(const b of g.bul){b.y-=720*dt;for(const a of g.al){if(!a.alive||b.hit)continue;const p=pos(a),hw=a.c?44:22,hh=a.c?22:16;if(Math.abs(b.x-p.x)<hw&&Math.abs(b.y-p.y)<hh){b.hit=1;a.alive=false;
@@ -1507,7 +1507,7 @@ function gMaze(R){const MZ=["###################","#........#........#","#.##.##
  const C=48,OX=(W-19*C)/2,OY=(H-11*C)/2,DIR={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]},OPPd={L:'R',R:'L',U:'D',D:'U'},GS=[[1,1],[17,1],[1,9],[17,9]],GC=['#ff5a6b','#ff4fa3','#ffb84a','#a98bff'];
  const open=(x,y)=>y>=0&&y<11&&x>=0&&x<19&&MZ[y][x]!=='#';
  const g={over:false,t:0,lives:3,dots:new Set(),pl:null,gh:[],fr:0,q:null,ans:[],P:[],flash:0,eaten:0,ready:1.2};
- const nG=()=>Math.min(4,2+Math.round(((R.pace||1)-1)/.12));
+ const nG=()=>clamp(2+Math.round(((R.lp||1)-1)/.12),2,4);
  function reset(){g.pl={x:9,y:7,tx:9,ty:7,p:0,mv:false,dir:null,nd:null};g.gh=GS.slice(0,nG()).map(([x,y],i)=>({x,y,tx:x,ty:y,p:0,mv:false,dir:null,i,dead:0,hx:x,hy:y}));g.ready=1.2}
  function fill(){g.dots=new Set();for(let y=0;y<11;y++)for(let x=0;x<19;x++)if(open(x,y))g.dots.add(x+','+y)}
  function placeQ(){g.q=R.deck.next(4);R.ask(g.q,LET,LCOL);const cells=[];for(let y=0;y<11;y++)for(let x=0;x<19;x++)if(open(x,y)&&Math.abs(x-g.pl.x)+Math.abs(y-g.pl.y)>=6)cells.push([x,y]);
@@ -1543,7 +1543,7 @@ function gMaze(R){const MZ=["###################","#........#........#","#.##.##
 /* ---------- 10. Data Ninja: slicing game ---------- */
 function gNinja(R){const g={over:false,t:0,lives:3,items:[],halves:[],P:[],trail:[],q:null,wait:.4,done:true,slices:0,flash:0,prev:null,started:false};
  function volley(){g.q=R.deck.next(4);R.ask(g.q,['1','2','3','4'],LCOL);g.done=false;const sp=Math.sqrt(R.pace||1);
-  g.items=shuffle([0,1,2,3]).map((k,j)=>({k,txt:g.q.opts[k],ok:k===g.q.ci,x:150+j*220+(Math.random()-.5)*50,y:H+60,vx:(Math.random()-.5)*50,vy:-(505+Math.random()*40)*sp,d:j*.6/sp,alive:true,r:48,dud:false}))}
+  g.items=shuffle([0,1,2,3]).map((k,j)=>({k,txt:g.q.opts[k],ok:k===g.q.ci,x:150+j*220+(Math.random()-.5)*50,y:H+60,vx:(Math.random()-.5)*50,vy:-(505+Math.random()*40)*sp,d:1.1+j*.65/sp,alive:true,r:48,dud:false}))}
  function lose(){g.lives--;g.flash=1;beep(110,.3,'sawtooth');if(g.lives<=0)g.over=true}
  function slice(it){if(!it.alive||it.d>0||it.y>H+40)return;it.alive=false;const col=LCOL[it.k];g.halves.push({x:it.x-8,y:it.y,vx:-120,vy:-80,rot:0,vr:-4,col,s:-1},{x:it.x+8,y:it.y,vx:120,vy:-60,rot:0,vr:4,col,s:1});boom(g.P,it.x,it.y,col,26,260);beep(500,.05,'triangle');
   if(g.done){R.score+=5;return}g.done=true;g.items.forEach(i=>{if(i.d>0)i.alive=false});
@@ -1552,7 +1552,7 @@ function gNinja(R){const g={over:false,t:0,lives:3,items:[],halves:[],P:[],trail
  const segHit=(a,b,it)=>{const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=clamp(((it.x-a.x)*dx+(it.y-a.y)*dy)/l,0,1);return Math.hypot(a.x+dx*t-it.x,a.y+dy*t-it.y)<it.r};
  g.update=(dt,I)=>{g.t+=dt;g.flash=Math.max(0,g.flash-dt*2);const pace=R.pace||1;
   if(g.wait>0){g.wait-=dt;if(g.wait<=0){if(g.items.some(i=>i.alive&&!i.dud&&i.d<=0&&i.y<H+60))g.wait=.1;else volley()}}
-  for(const it of g.items){if(it.d>0){it.d-=dt;continue}const hang=Math.abs(it.vy)<200?.3+.7*Math.abs(it.vy)/200:1,t2=dt*hang;it.vy+=320*pace*t2;it.x+=it.vx*t2;it.y+=it.vy*t2}
+  for(const it of g.items){if(it.d>0){it.d-=dt;continue}const hang=Math.abs(it.vy)<220?.25+.75*Math.abs(it.vy)/220:1,t2=dt*hang;it.vy+=320*pace*t2;it.x+=it.vx*t2;it.y+=it.vy*t2}
   if(I.down&&I.px!=null){const cur={x:I.px,y:I.py,t:.22};g.trail.push(cur);if(g.prev)for(const it of g.items)if(it.alive&&it.d<=0&&segHit(g.prev,cur,it))slice(it);g.prev=cur}else g.prev=null;
   if(I.tapPtr&&I.px!=null)for(const it of g.items)if(it.alive&&it.d<=0&&Math.hypot(it.x-I.px,it.y-I.py)<it.r)slice(it);
   if(I.num){const it=g.items.find(i=>i.k===I.num-1);if(it)slice(it)}
@@ -1568,7 +1568,7 @@ function gNinja(R){const g={over:false,t:0,lives:3,items:[],halves:[],P:[],trail
    label(c,it.txt,it.x,it.y+4,{size:15,maxW:170,bd:reveal?'#c6ff4a':LCOL[it.k]});c.globalAlpha=1}
   if(g.trail.length>1){c.lineCap='round';for(let i=1;i<g.trail.length;i++){const a=g.trail[i-1],b=g.trail[i];c.strokeStyle=`rgba(255,255,255,${b.t*4})`;c.lineWidth=2+b.t*30;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}
   drawP(c,g.P);if(g.flash){c.fillStyle=`rgba(255,40,80,${g.flash*.3})`;c.fillRect(0,0,W,H)}hearts(c,g.lives,3);
-  if(!g.items.length)nt(c,'SWIPE OR TAP THE RIGHT ANSWER · KEYS 1–4',W/2,H/2,22,'#4ad9a0')};
+  if(!g.items.length||(!g.done&&g.items.every(i=>i.d>0)))nt(c,g.items.length?'GET READY…':'SWIPE OR TAP THE RIGHT ANSWER · KEYS 1–4',W/2,H/2,22,'#4ad9a0')};
  return g}
 
 const ENG2=[
@@ -1749,7 +1749,7 @@ let S=def();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSO
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let AC=null;
 function beep(f=440,d=.08,type='square'){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-const APP_VERSION='2026-12-08d';
+const APP_VERSION='2026-12-08e';
 /* stable question ids: based on the question text, so adding or reordering questions never breaks old data */
 const hid=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
 const qid=(t,q)=>t.id+'-'+hid(q[0]);
@@ -1821,7 +1821,7 @@ function makeDeck(t){const items=itemsOf(t),pools={},recent=[];
 /* ---------- a game run ---------- */
 let fbT=0;function fb(msg,cls=''){const e=$('#gfb');e.className='gfb '+cls;e.textContent=msg;clearTimeout(fbT);fbT=setTimeout(()=>{e.className='gfb';e.textContent='Pick the right answer to score.'},cls==='ok'?1800:5500)}
 const LVN=['','Level 1 · core','Level 2 · apply it','Level 3 · exam hard','Level 4 · elite'];
-function newRun(t,E){const deck=makeDeck(t);const r={t,E,deck,pace:1+(deck.level-1)*.12,score:0,correct:0,wrong:0,streak:0,best:0,missed:[],wrongRow:0,maxLv:deck.level,
+function newRun(t,E){const deck=makeDeck(t);const r={t,E,deck,lp:1+(deck.level-1)*.12,score:0,correct:0,wrong:0,streak:0,best:0,missed:[],wrongRow:0,maxLv:deck.level,
  ask(it,labels,cols){const shown=r.deck.level===4&&it.lv===3?4:it.lv;$('#gq').innerHTML=`<p><span class="lvl l${shown}">${LVN[shown]}</span>${esc(it.q)}</p>${labels?`<div class="opts">${it.opts.map((o,i)=>`<span${cols?` style="border-color:${cols[i]}"`:''}><b${cols?` style="color:${cols[i]}"`:''}>${esc(labels[i])}</b>${esc(o)}</span>`).join('')}</div>`:''}`},
  answer(it,ok,note){const st=S.stats[t.id]||(S.stats[t.id]={}),s=st[it.id]||[0,0,0,0];s[3]=Date.now();
   const D=r.deck;let lvMsg='';
@@ -1832,7 +1832,9 @@ function newRun(t,E){const deck=makeDeck(t);const r={t,E,deck,pace:1+(deck.level
    beep(660,.06);setTimeout(()=>beep(990,.08),70);fb('Correct: '+it.a+(r.streak>=3?`  ·  streak x${r.streak}`:'')+lvMsg,'ok')}
   else{r.wrong++;r.streak=0;s[1]++;s[2]=0;r.wrongRow++;if(r.wrongRow>=2){D.recover=1;r.wrongRow=0}if(!r.missed.some(m=>m.id===it.id))r.missed.push(it);beep(170,.2);fb((note?note+' ':'')+'Answer: '+it.a+'. '+it.e,'bad')}
   st[it.id]=s;save()},
- flash(m){fb(m,'bad')}};return r}
+ flash(m){fb(m,'bad')}};
+ /* game speed: starts at 65% and ramps up to full speed (for the pupil's level) over the first 8 right answers */
+ Object.defineProperty(r,'pace',{get(){return r.lp*Math.min(1,.65+.044*r.correct)},set(v){r.lp=v}});return r}
 
 /* ---------- game engine ---------- */
 const cv=$('#gcv'),cx=cv.getContext('2d');let G=null,RUN=null,raf=0,last=0;
